@@ -1,0 +1,1066 @@
+/* =====================================================================
+   Trang giới thiệu — tiền tố haiphongtech_media_intro_
+   Vùng @critical được nhúng thẳng vào <head> (màn hình đầu tiên).
+   ===================================================================== */
+/*@critical*/
+:root {
+  --hpti-blue: #0b4fd9;
+  --hpti-blue-deep: #08379c;
+  --hpti-blue-bright: #1d64f2;
+  --hpti-cyan: #0ea5e9;
+  --hpti-cyan-soft: #e0f2fe;
+  --hpti-orange: #f97316;
+  --hpti-coral: #f43f5e;
+  --hpti-teal: #10b981;
+  --hpti-navy: #071226;
+  --hpti-navy-2: #0f2042;
+  --hpti-bg: #ffffff;
+  --hpti-surface: #f5f8ff;
+  --hpti-surface-2: #eaf1ff;
+  --hpti-text: #1e293b;
+  --hpti-text-soft: #475569;
+  --hpti-text-muted: #64748b;
+  --hpti-border: rgba(11, 79, 217, 0.12);
+  --hpti-shadow-sm: 0 6px 20px rgba(7, 18, 38, 0.06);
+  --hpti-shadow-md: 0 14px 36px rgba(11, 79, 217, 0.12);
+  --hpti-shadow-lg: 0 22px 54px rgba(7, 18, 38, 0.16);
+  --hpti-font: 'Be Vietnam Pro', 'HPT Sans Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
+  --hpti-display: 'Plus Jakarta Sans', 'HPT Display Fallback', 'Be Vietnam Pro', sans-serif;
+}
+
+body.haiphongtech_media_intro_body {
+  font-family: var(--hpti-font);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--hpti-text);
+  background: var(--hpti-bg);
+  overflow-x: hidden;
+}
+
+/* Ảnh khung: <img> phủ kín (tương đương background-size: cover) */
+.haiphongtech_media_intro_crop_left > .haiphongtech_media_layout_photo_img { object-position: 18% center; }
+.haiphongtech_media_intro_crop_right > .haiphongtech_media_layout_photo_img { object-position: 82% center; }
+.haiphongtech_media_intro_crop_top > .haiphongtech_media_layout_photo_img { object-position: center 22%; }
+.haiphongtech_media_intro_crop_bottom > .haiphongtech_media_layout_photo_img { object-position: center 78%; }
+.haiphongtech_media_intro_container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Typography Helpers — Airy, Light, Refined (300-600 max) */
+.haiphongtech_media_intro_pill_blue {
+  display: inline-block;
+  background: var(--hpti-blue);
+  color: #fff;
+  font-weight: 500;
+  padding: 2px 14px 4px;
+  border-radius: 8px;
+  line-height: 1.3;
+}
+.haiphongtech_media_intro_pill_orange {
+  display: inline-block;
+  background: var(--hpti-orange);
+  color: #fff;
+  font-weight: 500;
+  padding: 3px 16px 5px;
+  border-radius: 8px;
+  line-height: 1.3;
+}
+.haiphongtech_media_intro_pill_coral {
+  display: inline-block;
+  background: linear-gradient(135deg, #f97316, #f43f5e);
+  color: #fff;
+  font-weight: 500;
+  padding: 3px 16px 5px;
+  border-radius: 8px;
+  line-height: 1.3;
+}
+.haiphongtech_media_intro_pill_cyan {
+  display: inline-block;
+  background: var(--hpti-cyan);
+  color: #fff;
+  font-weight: 500;
+  padding: 2px 14px 4px;
+  border-radius: 8px;
+  line-height: 1.3;
+}
+
+/* Scroll Reveal */
+.haiphongtech_media_intro_reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.haiphongtech_media_intro_reveal.haiphongtech_media_intro_visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================== 2. DIAGONAL SPLIT HERO (DIAGONAL HERO) ==================== */
+.haiphongtech_media_intro_hero {
+  position: relative;
+  background: linear-gradient(135deg, #0b4fd9 0%, #1d4ed8 52%, #08379c 100%);
+  color: #fff;
+  overflow: hidden;
+  min-height: 490px;
+  display: flex;
+  align-items: stretch;
+}
+.haiphongtech_media_intro_hero_right_photo {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 50%;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0% 100%);
+  z-index: 1;
+}
+.haiphongtech_media_intro_hero_right_photo::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(11, 79, 217, 0.45) 0%, rgba(7, 18, 38, 0.18) 55%, rgba(7, 18, 38, 0.35) 100%);
+}
+/* Geometric Diagonal Shards at Bottom */
+.haiphongtech_media_intro_hero_shard_1 {
+  position: absolute; bottom: -26px; left: -2%; width: 22%; height: 90px;
+  background: var(--hpti-orange); transform: skewY(-12deg); z-index: 4; opacity: 0.94;
+}
+.haiphongtech_media_intro_hero_shard_2 {
+  position: absolute; bottom: -20px; left: 12%; width: 24%; height: 80px;
+  background: linear-gradient(135deg, #1d64f2, #0ea5e9); transform: skewY(11deg); z-index: 3;
+}
+.haiphongtech_media_intro_hero_shard_3 {
+  position: absolute; bottom: -32px; left: 32%; width: 28%; height: 95px;
+  background: var(--hpti-cyan); transform: skewY(-10deg); z-index: 3; opacity: 0.92;
+}
+.haiphongtech_media_intro_hero_shard_4 {
+  position: absolute; bottom: -1px; right: 0; width: 46%; height: 64px;
+  background: #f5f8ff; clip-path: polygon(18% 100%, 100% 0, 100% 100%); z-index: 4;
+}
+
+.haiphongtech_media_intro_hero_inner {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 28px;
+  padding: 58px 20px 84px;
+}
+.haiphongtech_media_intro_hero_left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.haiphongtech_media_intro_hero_kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 5px 14px; border-radius: 999px;
+}
+.haiphongtech_media_intro_hero_dot { width: 7px; height: 7px; border-radius: 50%; background: var(--hpti-orange); }
+.haiphongtech_media_intro_hero_big {
+  font-family: var(--hpti-display);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.haiphongtech_media_intro_hero_about {
+  display: block;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 6px;
+}
+.haiphongtech_media_intro_hero_brand {
+  display: block;
+  font-size: clamp(44px, 6.4vw, 76px);
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 10px 30px rgba(7, 18, 38, 0.24);
+}
+.haiphongtech_media_intro_hero_sub {
+  font-size: 15.5px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 470px;
+  line-height: 1.7;
+}
+.haiphongtech_media_intro_hero_badges {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;
+}
+.haiphongtech_media_intro_hero_chip {
+  font-size: 12.5px; font-weight: 400; padding: 6px 13px; border-radius: 999px;
+  background: rgba(7, 18, 38, 0.28); border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.haiphongtech_media_intro_hero_center_card {
+  justify-self: center;
+  width: 100%;
+  max-width: 340px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--hpti-navy);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: var(--hpti-shadow-lg);
+  transform: translateY(10px);
+}
+.haiphongtech_media_intro_hero_center_img {
+  width: 100%; height: 220px; border-radius: 14px; position: relative; overflow: hidden;
+}
+.haiphongtech_media_intro_hero_center_tag {
+  position: absolute; bottom: 10px; left: 10px;
+  background: rgba(7, 18, 38, 0.78); color: #fff;
+  font-size: 11.5px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
+}
+.haiphongtech_media_intro_hero_center_meta {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 4px 2px; font-size: 12.5px; color: var(--hpti-text-soft);
+}
+.haiphongtech_media_intro_hero_center_meta strong { font-weight: 500; color: var(--hpti-blue); }
+
+@media (max-width: 1024px) {
+  .haiphongtech_media_intro_hero_inner { grid-template-columns: 1fr; padding: 42px 20px 76px; }
+  .haiphongtech_media_intro_hero_right_photo { width: 100%; clip-path: none; opacity: 0.22; }
+}
+@media (max-width: 720px) {
+  body.haiphongtech_media_intro_body { padding-bottom: 62px; }
+}
+/*@endcritical*/
+.haiphongtech_media_intro_cta_btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 15px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--hpti-orange), #ea580c);
+  color: #fff; font-size: 12.5px; font-weight: 500; white-space: nowrap;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.haiphongtech_media_intro_cta_btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3); }
+
+/* ==================== 3. 2018 -> 2026 VIDEO STAGE & 3-ERA STRIP ==================== */
+.haiphongtech_media_intro_stage_section {
+  background: linear-gradient(180deg, #f5f8ff 0%, #ffffff 100%);
+  padding: 56px 0 46px;
+  position: relative;
+}
+.haiphongtech_media_intro_stage_grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1.44fr 0.78fr;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.haiphongtech_media_intro_stage_side {
+  height: 210px;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--hpti-shadow-sm);
+  border: 3px solid #fff;
+}
+.haiphongtech_media_intro_stage_side_cap {
+  position: absolute; bottom: 10px; left: 10px; right: 10px;
+  background: rgba(7, 18, 38, 0.72); color: #fff;
+  font-size: 11.5px; font-weight: 400; padding: 5px 10px; border-radius: 8px;
+  text-align: center;
+}
+.haiphongtech_media_intro_video_card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  height: 268px;
+  box-shadow: 0 20px 48px rgba(11, 79, 217, 0.22);
+  border: 4px solid #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.haiphongtech_media_intro_video_card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(7, 18, 38, 0.35), rgba(7, 18, 38, 0.62));
+  transition: opacity 0.25s;
+}
+.haiphongtech_media_intro_video_card:hover::after { opacity: 0.85; }
+.haiphongtech_media_intro_video_overlay {
+  position: relative; z-index: 2; text-align: center; color: #fff; padding: 16px;
+}
+.haiphongtech_media_intro_video_years {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-family: var(--hpti-display); font-size: clamp(32px, 4.4vw, 52px);
+  font-weight: 600; letter-spacing: -0.02em;
+  color: #fde047;
+  text-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+}
+.haiphongtech_media_intro_video_arrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--hpti-orange), var(--hpti-coral));
+  color: #fff; box-shadow: 0 0 0 8px rgba(249, 115, 22, 0.28);
+  transition: transform 0.25s;
+}
+.haiphongtech_media_intro_video_card:hover .haiphongtech_media_intro_video_arrow { transform: scale(1.1); }
+.haiphongtech_media_intro_video_caption {
+  margin-top: 10px; font-size: 13px; font-weight: 400; color: rgba(255, 255, 255, 0.92);
+}
+
+.haiphongtech_media_intro_stage_quote {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 30px;
+  font-size: 15.5px;
+  font-weight: 300;
+  color: var(--hpti-text-soft);
+  line-height: 1.75;
+}
+.haiphongtech_media_intro_stage_quote strong { font-weight: 500; color: var(--hpti-navy); }
+
+/* 3-Era Strip (2018 | 2021 | HIỆN TẠI) */
+.haiphongtech_media_intro_era_strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.haiphongtech_media_intro_era_item {
+  position: relative;
+  height: 195px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--hpti-shadow-sm);
+}
+.haiphongtech_media_intro_era_item::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(7, 18, 38, 0.78) 100%);
+}
+.haiphongtech_media_intro_era_label {
+  position: absolute; bottom: 12px; left: 14px; right: 14px; z-index: 2;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: #fff;
+}
+.haiphongtech_media_intro_era_year {
+  font-family: var(--hpti-display); font-size: 20px; font-weight: 600; letter-spacing: 0.04em;
+}
+.haiphongtech_media_intro_era_desc { font-size: 12px; font-weight: 300; color: rgba(255, 255, 255, 0.88); }
+
+/* ==================== 4. ORIGIN SPLIT ("dân thuần kỹ thuật") ==================== */
+.haiphongtech_media_intro_origin_section {
+  padding: 64px 0 40px;
+  background: #fff;
+}
+.haiphongtech_media_intro_origin_grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 40px;
+}
+.haiphongtech_media_intro_origin_collage {
+  position: relative;
+  min-height: 310px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: center;
+}
+.haiphongtech_media_intro_origin_photo {
+  height: 145px;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--hpti-shadow-sm);
+  border: 3px solid #fff;
+}
+.haiphongtech_media_intro_origin_photo_tall {
+  grid-row: span 2;
+  height: 304px;
+}
+.haiphongtech_media_intro_origin_yr {
+  position: absolute; top: 10px; left: 10px;
+  background: rgba(7, 18, 38, 0.75); color: #fff;
+  font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 6px;
+}
+.haiphongtech_media_intro_origin_copy {
+  display: flex; flex-direction: column; gap: 14px; align-items: flex-start;
+}
+.haiphongtech_media_intro_hand_note {
+  font-style: italic; font-weight: 300; font-size: 14px; color: var(--hpti-blue);
+  background: var(--hpti-surface); padding: 6px 14px; border-radius: 999px;
+  border: 1px dashed rgba(11, 79, 217, 0.35);
+}
+.haiphongtech_media_intro_origin_title {
+  font-family: var(--hpti-display);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--hpti-navy);
+}
+.haiphongtech_media_intro_origin_desc {
+  font-size: 15px; font-weight: 300; color: var(--hpti-text-soft); line-height: 1.75;
+}
+
+/* ==================== 5. CURVED DASHED TIMELINE (2018 -> 2019 -> 2020 -> 2021) ==================== */
+.haiphongtech_media_intro_timeline_section {
+  padding: 46px 0 68px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%);
+  position: relative;
+}
+.haiphongtech_media_intro_section_head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 44px;
+}
+.haiphongtech_media_intro_section_h2 {
+  font-family: var(--hpti-display);
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--hpti-navy);
+}
+.haiphongtech_media_intro_section_sub {
+  margin-top: 12px; font-size: 15px; font-weight: 300; color: var(--hpti-text-soft);
+}
+
+.haiphongtech_media_intro_curve_wrap {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.haiphongtech_media_intro_curve_svg {
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.haiphongtech_media_intro_milestone_list {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+.haiphongtech_media_intro_milestone_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+}
+.haiphongtech_media_intro_milestone_row_rev .haiphongtech_media_intro_milestone_card { order: 2; }
+.haiphongtech_media_intro_milestone_row_rev .haiphongtech_media_intro_milestone_text { order: 1; text-align: right; }
+
+.haiphongtech_media_intro_milestone_card {
+  position: relative;
+  height: 235px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 6px solid #fff;
+  box-shadow: var(--hpti-shadow-md);
+  transition: transform 0.3s ease;
+}
+.haiphongtech_media_intro_milestone_card:hover { transform: translateY(-4px); }
+.haiphongtech_media_intro_milestone_year_stamp {
+  position: absolute; bottom: 10px; left: 16px;
+  font-family: var(--hpti-display); font-size: 42px; font-weight: 600;
+  color: #fff; line-height: 1;
+  text-shadow: 0 4px 18px rgba(7, 18, 38, 0.55);
+  letter-spacing: -0.02em;
+}
+.haiphongtech_media_intro_milestone_text { padding: 8px 6px; }
+.haiphongtech_media_intro_milestone_badge {
+  display: inline-block; font-size: 12px; font-weight: 500; color: var(--hpti-blue);
+  background: var(--hpti-surface-2); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+}
+.haiphongtech_media_intro_milestone_h3 {
+  font-family: var(--hpti-display); font-size: 20px; font-weight: 500; color: var(--hpti-navy); margin-bottom: 8px;
+}
+.haiphongtech_media_intro_milestone_p {
+  font-size: 14.5px; font-weight: 300; color: var(--hpti-text-soft); line-height: 1.7;
+}
+
+/* ==================== 6. 5-COLUMN BENTO PHOTO + COLORED STATEMENT MOSAIC ==================== */
+.haiphongtech_media_intro_bento_section {
+  padding: 36px 0 64px;
+  background: #fff;
+}
+.haiphongtech_media_intro_bento_grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-auto-rows: 155px;
+  gap: 12px;
+}
+.haiphongtech_media_intro_bento_tile {
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--hpti-shadow-sm);
+}
+.haiphongtech_media_intro_bento_tall { grid-row: span 2; }
+.haiphongtech_media_intro_bento_statement {
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.haiphongtech_media_intro_bento_statement strong { font-weight: 600; }
+.haiphongtech_media_intro_tile_blue { background: linear-gradient(145deg, #0b4fd9, #1d4ed8); }
+.haiphongtech_media_intro_tile_orange { background: linear-gradient(145deg, #f97316, #ea580c); }
+.haiphongtech_media_intro_tile_cyan { background: linear-gradient(145deg, #0ea5e9, #0284c7); }
+.haiphongtech_media_intro_tile_coral { background: linear-gradient(145deg, #f43f5e, #e11d48); }
+
+/* ==================== 7. 2021 TURNING POINT WAVE BANNER ==================== */
+.haiphongtech_media_intro_turning_band {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0b4fd9 100%);
+  color: #fff;
+  padding: 44px 0 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.haiphongtech_media_intro_turning_flex {
+  display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 16px;
+  margin-bottom: 14px;
+}
+.haiphongtech_media_intro_turning_year {
+  font-family: var(--hpti-display); font-size: clamp(44px, 6vw, 68px);
+  font-weight: 600; line-height: 1; letter-spacing: -0.02em;
+}
+.haiphongtech_media_intro_turning_sub {
+  max-width: 680px; margin: 0 auto; font-size: 15px; font-weight: 300; color: rgba(255, 255, 255, 0.92);
+}
+
+/* ==================== 8. 2026 CORE STRUCTURE (MIRRORING 2025 HỘI ĐỒNG QUẢN TRỊ) ==================== */
+.haiphongtech_media_intro_board_section {
+  padding: 64px 0 56px;
+  background: #fff;
+  text-align: center;
+}
+.haiphongtech_media_intro_big_2026 {
+  font-family: var(--hpti-display);
+  font-size: clamp(54px, 8vw, 92px);
+  font-weight: 600;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--hpti-blue), var(--hpti-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+}
+.haiphongtech_media_intro_board_company {
+  margin: 10px 0 6px; font-size: 18px; font-weight: 500; color: var(--hpti-navy);
+}
+.haiphongtech_media_intro_board_subpill {
+  display: inline-block; font-size: 12px; font-weight: 500; color: var(--hpti-orange);
+  border: 1px solid rgba(249, 115, 22, 0.35); background: #fff7ed;
+  padding: 4px 14px; border-radius: 999px; margin-bottom: 32px;
+}
+.haiphongtech_media_intro_board_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.haiphongtech_media_intro_board_card {
+  background: linear-gradient(160deg, #071226 0%, #122a5c 100%);
+  color: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: var(--hpti-shadow-md);
+  transition: transform 0.25s ease;
+}
+.haiphongtech_media_intro_board_card:hover { transform: translateY(-5px); }
+.haiphongtech_media_intro_board_photo { height: 175px; position: relative; }
+.haiphongtech_media_intro_board_tag {
+  position: absolute; top: 10px; left: 10px;
+  background: rgba(11, 79, 217, 0.9); color: #fff;
+  font-size: 10.5px; font-weight: 500; padding: 3px 9px; border-radius: 6px;
+}
+.haiphongtech_media_intro_board_body { padding: 14px 16px 18px; }
+.haiphongtech_media_intro_board_name { font-size: 15px; font-weight: 500; margin-bottom: 4px; color: #fff; }
+.haiphongtech_media_intro_board_role { font-size: 12.5px; font-weight: 300; color: rgba(255, 255, 255, 0.78); line-height: 1.5; }
+
+/* ==================== 9. TRANSPARENT ENGINEERING SHOWCASE (SEO/TRAFFIC MIRROR) ==================== */
+.haiphongtech_media_intro_method_section {
+  padding: 58px 0;
+  background: var(--hpti-surface);
+}
+.haiphongtech_media_intro_method_grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 36px;
+}
+.haiphongtech_media_intro_method_h2 {
+  font-family: var(--hpti-display); font-size: clamp(23px, 2.8vw, 32px);
+  font-weight: 400; line-height: 1.38; color: var(--hpti-navy); margin-bottom: 14px;
+}
+.haiphongtech_media_intro_method_em { color: var(--hpti-blue); font-style: italic; font-weight: 500; }
+.haiphongtech_media_intro_method_p { font-size: 14.5px; font-weight: 300; color: var(--hpti-text-soft); margin-bottom: 18px; }
+.haiphongtech_media_intro_mini_stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px;
+}
+.haiphongtech_media_intro_mini_stat {
+  background: #fff; border: 1px solid var(--hpti-border); border-radius: 12px; padding: 12px;
+}
+.haiphongtech_media_intro_mini_num { font-family: var(--hpti-display); font-size: 20px; font-weight: 600; color: var(--hpti-blue); }
+.haiphongtech_media_intro_mini_lbl { font-size: 11.5px; font-weight: 400; color: var(--hpti-text-muted); }
+
+.haiphongtech_media_intro_method_visual {
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid var(--hpti-border);
+  box-shadow: var(--hpti-shadow-md);
+}
+.haiphongtech_media_intro_float_badges {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+}
+.haiphongtech_media_intro_fbadge {
+  font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 8px; color: #fff;
+}
+.haiphongtech_media_intro_fbadge_orange { background: var(--hpti-orange); }
+.haiphongtech_media_intro_fbadge_blue { background: var(--hpti-blue); }
+.haiphongtech_media_intro_fbadge_cyan { background: var(--hpti-cyan); }
+.haiphongtech_media_intro_method_screen {
+  height: 220px; border-radius: 14px; position: relative; overflow: hidden;
+}
+.haiphongtech_media_intro_method_overlay_bar {
+  position: absolute; bottom: 12px; left: 12px; right: 12px;
+  background: rgba(255, 255, 255, 0.94); border-radius: 12px; padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between; font-size: 12.5px;
+}
+
+/* ==================== 10. PANORAMIC TEAM SECTION ==================== */
+.haiphongtech_media_intro_team_section {
+  padding: 64px 0;
+  background: #fff;
+}
+.haiphongtech_media_intro_team_hero {
+  height: 330px; border-radius: 22px; overflow: hidden; position: relative;
+  box-shadow: var(--hpti-shadow-md); margin-bottom: 14px;
+}
+.haiphongtech_media_intro_team_strip {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+}
+.haiphongtech_media_intro_team_thumb {
+  height: 118px; border-radius: 12px; overflow: hidden; box-shadow: var(--hpti-shadow-sm);
+}
+
+/* ==================== 11. MARKET LEADERSHIP & TRUST SHOWCASE ==================== */
+.haiphongtech_media_intro_market_section {
+  padding: 60px 0;
+  background: linear-gradient(180deg, #f5f8ff 0%, #ffffff 100%);
+}
+.haiphongtech_media_intro_market_grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px;
+}
+.haiphongtech_media_intro_market_card {
+  background: #fff; border: 1px solid var(--hpti-border); border-radius: 20px;
+  padding: 22px; box-shadow: var(--hpti-shadow-sm);
+}
+.haiphongtech_media_intro_market_img { height: 210px; border-radius: 14px; margin-bottom: 16px; position: relative; overflow: hidden; }
+.haiphongtech_media_intro_market_card h3 { font-size: 18px; font-weight: 500; color: var(--hpti-navy); margin-bottom: 6px; }
+.haiphongtech_media_intro_market_card p { font-size: 14px; font-weight: 300; color: var(--hpti-text-soft); }
+
+/* ==================== 12. SUPPLY CHAIN / WAREHOUSE RESILIENCE (2020-2022 DARK CARD) ==================== */
+.haiphongtech_media_intro_resilience_section {
+  padding: 46px 0 64px;
+  background: #fff;
+}
+.haiphongtech_media_intro_resilience_box {
+  background: var(--hpti-navy);
+  color: #fff;
+  border-radius: 24px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: center;
+  box-shadow: var(--hpti-shadow-lg);
+}
+.haiphongtech_media_intro_resilience_img { height: 270px; border-radius: 16px; overflow: hidden; }
+.haiphongtech_media_intro_resilience_callout {
+  background: linear-gradient(145deg, #f97316, #ea580c);
+  border-radius: 18px;
+  padding: 26px 24px;
+  color: #fff;
+}
+.haiphongtech_media_intro_resilience_yr {
+  font-family: var(--hpti-display); font-size: 32px; font-weight: 600; margin-bottom: 8px;
+}
+.haiphongtech_media_intro_resilience_text { font-size: 14.5px; font-weight: 300; line-height: 1.7; }
+
+/* ==================== 13. GIANT 2022 -> NOW TRANSITION ==================== */
+.haiphongtech_media_intro_now_section {
+  padding: 48px 0 56px;
+  background: #fff;
+  text-align: center;
+}
+.haiphongtech_media_intro_now_display {
+  display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+  font-family: var(--hpti-display);
+  font-size: clamp(46px, 8vw, 96px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+.haiphongtech_media_intro_now_2022 { color: var(--hpti-blue); }
+.haiphongtech_media_intro_now_arrow { color: var(--hpti-orange); }
+.haiphongtech_media_intro_now_word { color: var(--hpti-orange); }
+.haiphongtech_media_intro_now_banner {
+  height: 290px; border-radius: 22px; overflow: hidden; box-shadow: var(--hpti-shadow-md);
+  position: relative;
+}
+
+/* ==================== 14. HPT LOGISTICS & MEDIA LAB DEEP BLUE BAND ==================== */
+.haiphongtech_media_intro_subbrand_section {
+  padding: 54px 0 42px;
+  background: #fff;
+  text-align: center;
+}
+.haiphongtech_media_intro_subbrand_pills {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px;
+}
+.haiphongtech_media_intro_sub_pill {
+  font-size: 12px; font-weight: 500; padding: 5px 14px; border-radius: 999px; color: #fff;
+}
+
+.haiphongtech_media_intro_lab_band {
+  background: linear-gradient(160deg, #0b4fd9 0%, #08379c 55%, #071226 100%);
+  color: #fff;
+  padding: 64px 0 70px;
+  position: relative;
+  overflow: hidden;
+}
+.haiphongtech_media_intro_lab_head {
+  text-align: center; max-width: 740px; margin: 0 auto 36px;
+}
+.haiphongtech_media_intro_lab_h2 {
+  font-family: var(--hpti-display); font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 400; line-height: 1.38; margin-top: 10px;
+}
+.haiphongtech_media_intro_lab_stage {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.haiphongtech_media_intro_lab_main_img { height: 270px; border-radius: 16px; position: relative; overflow: hidden; }
+.haiphongtech_media_intro_lab_kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.haiphongtech_media_intro_lab_kpi {
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px; padding: 16px;
+}
+.haiphongtech_media_intro_lab_kpi_val { font-family: var(--hpti-display); font-size: 24px; font-weight: 600; color: #fde047; }
+.haiphongtech_media_intro_lab_kpi_lbl { font-size: 12.5px; font-weight: 300; color: rgba(255, 255, 255, 0.85); margin-top: 4px; }
+
+.haiphongtech_media_intro_lab_videos {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px;
+}
+.haiphongtech_media_intro_lab_vid_card {
+  background: rgba(7, 18, 38, 0.55); border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform 0.25s;
+}
+.haiphongtech_media_intro_lab_vid_card:hover { transform: translateY(-4px); }
+.haiphongtech_media_intro_lab_vid_thumb { height: 118px; position: relative; }
+.haiphongtech_media_intro_lab_vid_play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 38px; height: 38px; border-radius: 50%; background: rgba(249, 115, 22, 0.92);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+}
+.haiphongtech_media_intro_lab_vid_title { padding: 10px 12px; font-size: 12.5px; font-weight: 400; color: rgba(255, 255, 255, 0.92); }
+
+/* ==================== 15. ECOSYSTEM ARCHITECTURE MATRIX & HPT 2.0 ==================== */
+.haiphongtech_media_intro_matrix_section {
+  padding: 64px 0;
+  background: #fff;
+}
+.haiphongtech_media_intro_matrix_card {
+  border: 2px solid rgba(11, 79, 217, 0.22);
+  border-radius: 22px;
+  padding: 26px;
+  background: #fff;
+  box-shadow: var(--hpti-shadow-md);
+  margin-bottom: 48px;
+}
+.haiphongtech_media_intro_matrix_top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--hpti-border);
+}
+.haiphongtech_media_intro_matrix_row {
+  display: grid; grid-template-columns: 150px 1fr 1fr; gap: 18px;
+  padding: 18px 0; border-bottom: 1px dashed var(--hpti-border); align-items: start;
+}
+.haiphongtech_media_intro_matrix_row:last-child { border-bottom: none; padding-bottom: 0; }
+.haiphongtech_media_intro_matrix_group {
+  font-family: var(--hpti-display); font-size: 15px; font-weight: 600; color: var(--hpti-blue); letter-spacing: 0.04em;
+}
+.haiphongtech_media_intro_matrix_list { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 300; color: var(--hpti-text-soft); }
+.haiphongtech_media_intro_matrix_list li::before { content: "• "; color: var(--hpti-orange); font-weight: 600; }
+
+/* HPT 2.0 Upgrade Pills */
+.haiphongtech_media_intro_v2_box {
+  text-align: center; max-width: 820px; margin: 0 auto 44px;
+}
+.haiphongtech_media_intro_v2_pills {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px;
+}
+.haiphongtech_media_intro_v2_pill {
+  font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 8px;
+  background: var(--hpti-surface-2); color: var(--hpti-blue);
+}
+
+/* ==================== 16. ROYAL BLUE CULTURE MOSAIC BAND ==================== */
+.haiphongtech_media_intro_culture_band {
+  background: linear-gradient(155deg, #0b4fd9 0%, #1d4ed8 100%);
+  padding: 58px 0;
+}
+.haiphongtech_media_intro_culture_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 160px;
+  gap: 12px;
+}
+.haiphongtech_media_intro_culture_tile {
+  border-radius: 14px; overflow: hidden; position: relative;
+  box-shadow: 0 10px 26px rgba(7, 18, 38, 0.22);
+}
+.haiphongtech_media_intro_culture_card {
+  padding: 20px; color: #fff; display: flex; flex-direction: column; justify-content: center;
+  font-size: 14px; font-weight: 300; line-height: 1.55;
+}
+.haiphongtech_media_intro_culture_big {
+  font-family: var(--hpti-display); font-size: 30px; font-weight: 600; line-height: 1.1; margin-bottom: 6px;
+}
+
+/* ==================== 17. 3-COLUMN TALL SOLUTION CARDS ==================== */
+.haiphongtech_media_intro_solutions_section {
+  padding: 64px 0;
+  background: #fff;
+}
+.haiphongtech_media_intro_sol_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.haiphongtech_media_intro_sol_card {
+  border-radius: 20px;
+  overflow: hidden;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--hpti-shadow-md);
+  transition: transform 0.25s ease;
+}
+.haiphongtech_media_intro_sol_card:hover { transform: translateY(-5px); }
+.haiphongtech_media_intro_sol_blue { background: linear-gradient(165deg, #0b4fd9 0%, #08379c 100%); }
+.haiphongtech_media_intro_sol_cobalt { background: linear-gradient(165deg, #1d4ed8 0%, #0f172a 100%); }
+.haiphongtech_media_intro_sol_cyan { background: linear-gradient(165deg, #0ea5e9 0%, #0369a1 100%); }
+.haiphongtech_media_intro_sol_body { padding: 26px 22px 20px; }
+.haiphongtech_media_intro_sol_title {
+  font-family: var(--hpti-display); font-size: 19px; font-weight: 500;
+  padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.haiphongtech_media_intro_sol_list { display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; font-weight: 300; color: rgba(255, 255, 255, 0.92); }
+.haiphongtech_media_intro_sol_list li::before { content: "✓ "; color: #fde047; font-weight: 600; }
+.haiphongtech_media_intro_sol_photo { height: 150px; margin: 0 14px 14px; border-radius: 12px; overflow: hidden; }
+
+/* ==================== 18. 5-COLUMN FIELD MASONRY + PARTNER LOGO WALL (image_a19e77.png) ==================== */
+.haiphongtech_media_intro_gallery_section {
+  padding: 40px 0 56px;
+  background: var(--hpti-surface);
+}
+.haiphongtech_media_intro_masonry_5 {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+}
+.haiphongtech_media_intro_masonry_item {
+  height: 155px; border-radius: 12px; overflow: hidden; box-shadow: var(--hpti-shadow-sm);
+}
+
+.haiphongtech_media_intro_partners_section {
+  padding: 64px 0;
+  background: #fff;
+}
+.haiphongtech_media_intro_logo_wall {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--hpti-border);
+  border-left: 1px solid var(--hpti-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.haiphongtech_media_intro_logo_cell {
+  border-right: 1px solid var(--hpti-border);
+  border-bottom: 1px solid var(--hpti-border);
+  padding: 22px 14px;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: #fff;
+  transition: background 0.2s;
+}
+.haiphongtech_media_intro_logo_cell:hover { background: var(--hpti-surface); }
+.haiphongtech_media_intro_logo_brand {
+  font-family: var(--hpti-display); font-size: 16px; font-weight: 600; color: var(--hpti-navy); letter-spacing: 0.03em;
+}
+.haiphongtech_media_intro_logo_cat { font-size: 11px; font-weight: 300; color: var(--hpti-text-muted); }
+
+.haiphongtech_media_intro_more_heading {
+  text-align: center;
+  font-family: var(--hpti-display);
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 500;
+  color: var(--hpti-blue);
+  letter-spacing: 0.03em;
+  margin: 48px 0 28px;
+}
+
+/* ==================== 19. CLOSING VIVID BLUE CTA BAND (MIRRORING PURPLE BOTTOM CTA) ==================== */
+.haiphongtech_media_intro_closing_cta {
+  background: linear-gradient(155deg, #0b4fd9 0%, #08379c 60%, #071226 100%);
+  color: #fff;
+  padding: 68px 0 74px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.haiphongtech_media_intro_closing_top_note {
+  font-size: 13.5px; font-weight: 300; color: rgba(255, 255, 255, 0.86); margin-bottom: 12px;
+}
+.haiphongtech_media_intro_btn_orange_lg {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, #f97316, #ea580c); color: #fff;
+  font-size: 14px; font-weight: 500; padding: 12px 26px; border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(249, 115, 22, 0.35);
+  transition: transform 0.2s;
+}
+.haiphongtech_media_intro_btn_orange_lg:hover { transform: translateY(-2px); }
+.haiphongtech_media_intro_closing_quote_wrap {
+  max-width: 720px; margin: 44px auto 0;
+}
+.haiphongtech_media_intro_closing_lead {
+  font-size: 17px; font-weight: 300; color: rgba(255, 255, 255, 0.92); line-height: 1.75;
+}
+.haiphongtech_media_intro_closing_qmark {
+  font-family: Georgia, serif; font-size: 56px; line-height: 0.7; color: var(--hpti-orange);
+  margin: 22px 0 12px; display: block;
+}
+.haiphongtech_media_intro_closing_h2 {
+  font-family: var(--hpti-display); font-size: clamp(24px, 3.4vw, 36px);
+  font-weight: 500; line-height: 1.38; margin-bottom: 28px;
+}
+.haiphongtech_media_intro_btn_coral_xl {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #f97316, #f43f5e); color: #fff;
+  font-size: 16px; font-weight: 500; padding: 14px 34px; border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(244, 63, 94, 0.36);
+  transition: transform 0.2s;
+}
+.haiphongtech_media_intro_btn_coral_xl:hover { transform: translateY(-2px); }
+
+/* ==================== Tinh chỉnh ==================== */
+.haiphongtech_media_intro_accent_text { color: var(--hpti-orange); font-weight: 500; }
+.haiphongtech_media_intro_stage_side_cap, .haiphongtech_media_intro_origin_yr,
+.haiphongtech_media_intro_milestone_year_stamp, .haiphongtech_media_intro_board_tag,
+.haiphongtech_media_intro_hero_center_tag, .haiphongtech_media_intro_method_overlay_bar { z-index: 2; }
+.haiphongtech_media_intro_lab_vid_card { display: block; text-align: left; width: 100%; }
+
+@media (max-width: 1024px) {
+  .haiphongtech_media_intro_stage_grid { grid-template-columns: 1fr; }
+  .haiphongtech_media_intro_stage_side { display: none; }
+  .haiphongtech_media_intro_board_grid,
+  .haiphongtech_media_intro_lab_videos { grid-template-columns: repeat(2, 1fr); }
+  .haiphongtech_media_intro_bento_grid,
+  .haiphongtech_media_intro_culture_grid { grid-template-columns: repeat(2, 1fr); }
+  .haiphongtech_media_intro_sol_grid { grid-template-columns: 1fr; }
+  .haiphongtech_media_intro_logo_wall { grid-template-columns: repeat(3, 1fr); }
+  .haiphongtech_media_intro_masonry_5 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 720px) {
+  .haiphongtech_media_intro_era_strip,
+  .haiphongtech_media_intro_origin_grid,
+  .haiphongtech_media_intro_milestone_row,
+  .haiphongtech_media_intro_method_grid,
+  .haiphongtech_media_intro_market_grid,
+  .haiphongtech_media_intro_resilience_box,
+  .haiphongtech_media_intro_lab_stage,
+  .haiphongtech_media_intro_matrix_row { grid-template-columns: 1fr; }
+  .haiphongtech_media_intro_milestone_row_rev .haiphongtech_media_intro_milestone_card { order: 0; }
+  .haiphongtech_media_intro_milestone_row_rev .haiphongtech_media_intro_milestone_text { order: 0; text-align: left; }
+  .haiphongtech_media_intro_curve_svg { display: none; }
+  .haiphongtech_media_intro_team_strip { grid-template-columns: repeat(2, 1fr); }
+  .haiphongtech_media_intro_logo_wall { grid-template-columns: repeat(2, 1fr); }
+  .haiphongtech_media_intro_masonry_5 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ==================== MOBILE GỌN: lưới dài chuyển thành dải vuốt ngang ==================== */
+@media (max-width: 720px) {
+  .haiphongtech_media_intro_stage_section, .haiphongtech_media_intro_origin_section, .haiphongtech_media_intro_timeline_section,
+  .haiphongtech_media_intro_board_section, .haiphongtech_media_intro_method_section, .haiphongtech_media_intro_team_section,
+  .haiphongtech_media_intro_market_section, .haiphongtech_media_intro_resilience_section, .haiphongtech_media_intro_now_section,
+  .haiphongtech_media_intro_subbrand_section, .haiphongtech_media_intro_lab_band, .haiphongtech_media_intro_matrix_section,
+  .haiphongtech_media_intro_culture_band, .haiphongtech_media_intro_solutions_section, .haiphongtech_media_intro_partners_section,
+  .haiphongtech_media_intro_closing_cta { padding-top: 36px; padding-bottom: 36px; }
+  .haiphongtech_media_intro_bento_section { padding: 20px 0 32px; }
+  .haiphongtech_media_intro_gallery_section { padding: 24px 0; }
+
+  .haiphongtech_media_intro_milestone_list,
+  .haiphongtech_media_intro_board_grid,
+  .haiphongtech_media_intro_team_strip,
+  .haiphongtech_media_intro_lab_videos,
+  .haiphongtech_media_intro_sol_grid,
+  .haiphongtech_media_intro_masonry_5,
+  .haiphongtech_media_intro_bento_grid,
+  .haiphongtech_media_intro_culture_grid {
+    display: grid; grid-auto-flow: column; grid-template-columns: none; gap: 10px;
+    overflow-x: auto; scroll-snap-type: x mandatory; margin-left: -20px; margin-right: -20px;
+    padding: 2px 20px 12px; scroll-padding-inline: 20px; scrollbar-width: none;
+  }
+  .haiphongtech_media_intro_milestone_list::-webkit-scrollbar,
+  .haiphongtech_media_intro_board_grid::-webkit-scrollbar,
+  .haiphongtech_media_intro_team_strip::-webkit-scrollbar,
+  .haiphongtech_media_intro_lab_videos::-webkit-scrollbar,
+  .haiphongtech_media_intro_sol_grid::-webkit-scrollbar,
+  .haiphongtech_media_intro_masonry_5::-webkit-scrollbar,
+  .haiphongtech_media_intro_bento_grid::-webkit-scrollbar,
+  .haiphongtech_media_intro_culture_grid::-webkit-scrollbar { display: none; }
+  .haiphongtech_media_intro_milestone_list > *, .haiphongtech_media_intro_board_grid > *, .haiphongtech_media_intro_team_strip > *,
+  .haiphongtech_media_intro_lab_videos > *, .haiphongtech_media_intro_sol_grid > *, .haiphongtech_media_intro_masonry_5 > *,
+  .haiphongtech_media_intro_bento_grid > *, .haiphongtech_media_intro_culture_grid > * { scroll-snap-align: start; min-width: 0; opacity: 1; transform: none; }
+
+  .haiphongtech_media_intro_milestone_list { grid-auto-columns: 82%; align-items: start; }
+  .haiphongtech_media_intro_milestone_row { grid-template-columns: 1fr; gap: 10px; align-content: start; }
+  .haiphongtech_media_intro_milestone_card { height: 170px; border-width: 4px; }
+  .haiphongtech_media_intro_board_grid { grid-auto-columns: 68%; }
+  .haiphongtech_media_intro_board_photo { height: 140px; }
+  .haiphongtech_media_intro_team_hero { height: 200px; margin-bottom: 10px; }
+  .haiphongtech_media_intro_team_strip { grid-auto-columns: 40%; }
+  .haiphongtech_media_intro_team_thumb { height: 90px; }
+  .haiphongtech_media_intro_lab_videos { grid-auto-columns: 62%; margin-bottom: 18px; }
+  .haiphongtech_media_intro_sol_grid { grid-auto-columns: 84%; }
+  .haiphongtech_media_intro_masonry_5 { grid-auto-columns: 62%; }
+  .haiphongtech_media_intro_masonry_item { height: 140px; }
+  .haiphongtech_media_intro_bento_grid,
+  .haiphongtech_media_intro_culture_grid { grid-template-rows: repeat(2, 132px); grid-auto-rows: 132px; grid-auto-columns: 46%; grid-auto-flow: column dense; }
+  .haiphongtech_media_intro_bento_tall { grid-row: span 2; }
+  .haiphongtech_media_intro_bento_statement { padding: 14px 12px; font-size: 13px; }
+  .haiphongtech_media_intro_culture_card { padding: 12px; font-size: 12.5px; }
+  .haiphongtech_media_intro_culture_big { font-size: 22px; }
+  .haiphongtech_media_intro_logo_wall { grid-template-columns: repeat(3, 1fr); }
+  .haiphongtech_media_intro_logo_cell { padding: 12px 6px; min-width: 0; }
+  .haiphongtech_media_intro_logo_brand { font-size: 12.5px; letter-spacing: 0; }
+  .haiphongtech_media_intro_logo_cat { font-size: 10px; line-height: 1.35; }
+  .haiphongtech_media_intro_matrix_card { padding: 16px 14px; margin-bottom: 26px; }
+  .haiphongtech_media_intro_matrix_row { gap: 8px; padding: 12px 0; }
+}

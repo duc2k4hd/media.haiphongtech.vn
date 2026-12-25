@@ -1,0 +1,64 @@
+# Cấu hình Nginx mẫu cho media.haiphongtech.vn (PHP-FPM 8.4+)
+server {
+    listen 80;
+    server_name media.haiphongtech.vn;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name media.haiphongtech.vn;
+
+    ssl_certificate     /etc/letsencrypt/live/media.haiphongtech.vn/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/media.haiphongtech.vn/privkey.pem;
+
+    root /var/www/media.haiphongtech.vn;
+    index index.php;
+    charset utf-8;
+    client_max_body_size 32m;
+
+    gzip on;
+    gzip_comp_level 6;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml application/xml;
+
+    add_header X-Content-Type-Options "nosniff" always;
+
+    # Chặn thư mục nội bộ, file ẩn, file nhạy cảm
+    location ~* ^/(app|config|core|database|storage)(/|$) { deny all; }
+    location ~ /\.(?!well-known) { deny all; }
+    location ~* \.(sql|log|md|example|lock|ini|sh|bak)$ { deny all; }
+
+    # Uploads: tuyệt đối không thực thi PHP
+    location ^~ /uploads/ {
+        location ~* \.(php\d?|phtml|phar|cgi|pl|py|sh|html?)$ { deny all; }
+        location ~* \.svg$ {
+            add_header Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox" always;
+            add_header X-Content-Type-Options "nosniff" always;
+        }
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        add_header X-Content-Type-Options "nosniff" always;
+        try_files $uri =404;
+    }
+
+    location ^~ /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        add_header X-Content-Type-Options "nosniff" always;
+        try_files $uri =404;
+    }
+
+    location / {
+        rewrite ^ /index.php last;
+    }
+
+    location = /index.php {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+    }
+
+    location ~ \.php$ { deny all; }
+}

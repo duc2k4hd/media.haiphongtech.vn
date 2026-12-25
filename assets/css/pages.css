@@ -1,0 +1,108 @@
+/* =====================================================================
+   Video · Giải pháp · Thương hiệu · Trang lỗi — tiền tố haiphongtech_media_layout_page_
+   ===================================================================== */
+/*@critical*/
+.haiphongtech_media_layout_page_hero { background: linear-gradient(145deg, #071226 0%, #0b3a9c 55%, #0b4fd9 100%); color: #fff; padding: 40px 0 46px; }
+.haiphongtech_media_layout_page_hero_compact { padding: 30px 0 36px; }
+.haiphongtech_media_layout_page_crumbs { font-size: 12.5px; font-weight: 300; color: rgba(255, 255, 255, 0.75); margin-bottom: 10px; }
+.haiphongtech_media_layout_page_crumbs a:hover { color: #fff; }
+.haiphongtech_media_layout_page_h1 { font-family: var(--hptl-display); font-size: clamp(25px, 3.4vw, 40px); font-weight: 400; line-height: 1.3; letter-spacing: -0.01em; max-width: 860px; }
+.haiphongtech_media_layout_page_sub { margin-top: 10px; max-width: 720px; font-size: 15px; font-weight: 300; color: rgba(255, 255, 255, 0.86); }
+.haiphongtech_media_layout_page_meta { margin-top: 10px; font-size: 13px; font-weight: 300; color: rgba(255, 255, 255, 0.82); }
+.haiphongtech_media_layout_page_meta a { text-decoration: underline; text-underline-offset: 3px; }
+.haiphongtech_media_layout_page_actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.haiphongtech_media_layout_page_btn, .haiphongtech_media_layout_page_btn_ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 12px;
+  font-size: 14px; font-weight: 500; line-height: 1.5; transition: transform 0.2s ease;
+}
+.haiphongtech_media_layout_page_btn { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; }
+.haiphongtech_media_layout_page_btn:hover { transform: translateY(-2px); }
+.haiphongtech_media_layout_page_btn_ghost { border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.12); color: #fff; }
+.haiphongtech_media_layout_page_btn_block { width: 100%; margin-top: 16px; }
+.haiphongtech_media_layout_page_search { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; max-width: 760px; }
+.haiphongtech_media_layout_page_search input[type="search"] { flex: 1 1 320px; }
+.haiphongtech_media_layout_page_search input, .haiphongtech_media_layout_page_search select { padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.25); background: #fff; color: var(--hptl-text); font: inherit; font-size: 14px; }
+/*@endcritical*/
+
+.haiphongtech_media_layout_page_section { padding: 48px 0; }
+.haiphongtech_media_layout_page_tint { background: var(--hptl-surface); }
+.haiphongtech_media_layout_page_hidden { display: none !important; }
+.haiphongtech_media_layout_page_h2 { font-family: var(--hptl-display); font-size: clamp(20px, 2.4vw, 27px); font-weight: 500; color: var(--hptl-navy); margin-bottom: 20px; }
+.haiphongtech_media_layout_page_h3 { font-family: var(--hptl-display); font-size: 16px; font-weight: 500; line-height: 1.45; color: var(--hptl-navy); }
+.haiphongtech_media_layout_page_h3 a:hover { color: var(--hptl-blue); }
+.haiphongtech_media_layout_page_text { display: block; font-size: 14px; font-weight: 300; color: var(--hptl-text-soft); }
+.haiphongtech_media_layout_page_badge { align-self: flex-start; font-size: 11.5px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: var(--hptl-surface-2); color: var(--hptl-blue); }
+.haiphongtech_media_layout_page_codes { display: flex; flex-wrap: wrap; gap: 6px; }
+.haiphongtech_media_layout_page_codes span { font-size: 11.5px; padding: 2px 8px; border-radius: 6px; background: var(--hptl-surface); color: var(--hptl-blue); }
+.haiphongtech_media_layout_page_more { font-size: 13.5px; font-weight: 500; color: var(--hptl-blue); margin-top: auto; }
+
+.haiphongtech_media_layout_page_toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 26px; }
+.haiphongtech_media_layout_page_tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.haiphongtech_media_layout_page_tab { padding: 8px 18px; border-radius: 999px; font-size: 13.5px; background: var(--hptl-surface); color: var(--hptl-text-soft); border: 1px solid var(--hptl-border); transition: background 0.2s, color 0.2s; }
+.haiphongtech_media_layout_page_tab:hover, .haiphongtech_media_layout_page_tab_active { background: var(--hptl-blue); color: #fff; }
+.haiphongtech_media_layout_page_count { font-size: 13px; color: var(--hptl-text-muted); }
+.haiphongtech_media_layout_page_group + .haiphongtech_media_layout_page_group { margin-top: 44px; }
+
+.haiphongtech_media_layout_page_grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.haiphongtech_media_layout_page_grid_4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.haiphongtech_media_layout_page_grid_short { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.haiphongtech_media_layout_page_video, .haiphongtech_media_layout_page_card {
+  display: flex; flex-direction: column; background: #fff; border: 1px solid var(--hptl-border); border-radius: 16px; overflow: hidden;
+  box-shadow: var(--hptl-shadow-sm); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.haiphongtech_media_layout_page_video:hover, .haiphongtech_media_layout_page_card:hover { transform: translate3d(0, -5px, 0); }
+.haiphongtech_media_layout_page_thumb { display: block; aspect-ratio: 16 / 10; cursor: pointer; background: var(--hptl-navy); }
+.haiphongtech_media_layout_page_video_short .haiphongtech_media_layout_page_thumb { aspect-ratio: 9 / 14; }
+.haiphongtech_media_layout_page_play { position: absolute; top: 50%; left: 50%; z-index: 2; transform: translate(-50%, -50%); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(249, 115, 22, 0.94); color: #fff; }
+.haiphongtech_media_layout_page_video_body, .haiphongtech_media_layout_page_card_body { display: flex; flex-direction: column; gap: 9px; padding: 14px 16px 18px; flex: 1; }
+.haiphongtech_media_layout_page_cover { display: block; aspect-ratio: 16 / 9; }
+.haiphongtech_media_layout_page_empty { text-align: center; padding: 40px 20px; border: 1px dashed var(--hptl-border); border-radius: 16px; background: #fff; }
+.haiphongtech_media_layout_page_empty p { margin-bottom: 16px; color: var(--hptl-text-soft); font-weight: 300; }
+
+.haiphongtech_media_layout_page_split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; }
+.haiphongtech_media_layout_page_aside { align-self: stretch; }
+.haiphongtech_media_layout_page_sticky { position: sticky; top: 86px; }
+.haiphongtech_media_layout_page_two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.haiphongtech_media_layout_page_box { background: #fff; border: 1px solid var(--hptl-border); border-radius: 18px; padding: 22px; box-shadow: var(--hptl-shadow-sm); }
+.haiphongtech_media_layout_page_box_title { font-family: var(--hptl-display); font-size: 16.5px; font-weight: 500; color: var(--hptl-navy); margin-bottom: 12px; }
+.haiphongtech_media_layout_page_linkbox { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; transition: transform 0.25s ease; }
+.haiphongtech_media_layout_page_linkbox:hover { transform: translate3d(0, -4px, 0); }
+.haiphongtech_media_layout_page_wordmark { font-family: var(--hptl-display); font-size: 20px; font-weight: 600; letter-spacing: 0.03em; color: var(--hptl-navy); }
+.haiphongtech_media_layout_page_logo { height: 34px; width: auto; max-width: 180px; object-fit: contain; }
+.haiphongtech_media_layout_page_checks { display: flex; flex-direction: column; gap: 9px; font-size: 14px; font-weight: 300; color: var(--hptl-text-soft); }
+.haiphongtech_media_layout_page_checks li::before { content: "✓ "; color: var(--hptl-orange); font-weight: 600; }
+.haiphongtech_media_layout_page_code_list { display: flex; flex-wrap: wrap; gap: 8px; }
+.haiphongtech_media_layout_page_code_list a { display: inline-block; font-size: 13px; font-weight: 500; padding: 5px 12px; border-radius: 8px; background: var(--hptl-surface-2); color: var(--hptl-blue); }
+.haiphongtech_media_layout_page_player { display: block; aspect-ratio: 16 / 9; border-radius: 18px; background: var(--hptl-navy); cursor: pointer; }
+.haiphongtech_media_layout_page_player_short { aspect-ratio: 9 / 16; max-width: 380px; margin: 0 auto; }
+.haiphongtech_media_layout_page_player iframe, .haiphongtech_media_layout_page_player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.haiphongtech_media_layout_page_pending { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px; color: #fff; background: rgba(7, 18, 38, 0.68); cursor: default; }
+.haiphongtech_media_layout_page_pending p { max-width: 460px; font-size: 14px; font-weight: 300; }
+.haiphongtech_media_layout_page_banner { aspect-ratio: 16 / 8; border-radius: 18px; margin-bottom: 24px; }
+.haiphongtech_media_layout_page_callout { border-left: 3px solid var(--hptl-orange); background: #fff7ed; border-radius: 0 14px 14px 0; padding: 18px 20px; margin-bottom: 24px; font-weight: 300; }
+.haiphongtech_media_layout_page_prose { margin: 20px 0 26px; font-weight: 300; color: var(--hptl-text-soft); }
+.haiphongtech_media_layout_page_prose h2, .haiphongtech_media_layout_page_prose h3 { font-family: var(--hptl-display); font-weight: 500; color: var(--hptl-navy); margin: 24px 0 10px; }
+.haiphongtech_media_layout_page_prose p { margin-bottom: 12px; }
+.haiphongtech_media_layout_page_prose ul { list-style: disc; padding-left: 20px; margin-bottom: 12px; }
+.haiphongtech_media_layout_page_prose ol { padding-left: 20px; margin-bottom: 12px; }
+.haiphongtech_media_layout_page_prose a { color: var(--hptl-blue); text-decoration: underline; }
+.haiphongtech_media_layout_page_prose table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+.haiphongtech_media_layout_page_prose th, .haiphongtech_media_layout_page_prose td { border: 1px solid var(--hptl-border); padding: 8px 10px; text-align: left; }
+.haiphongtech_media_layout_page_error { padding: 80px 0 100px; text-align: center; background: linear-gradient(145deg, #071226 0%, #0b3a9c 55%, #0b4fd9 100%); color: #fff; }
+.haiphongtech_media_layout_page_error_code { font-family: var(--hptl-display); font-size: clamp(64px, 12vw, 120px); font-weight: 600; line-height: 1; color: #fde047; margin-bottom: 14px; }
+.haiphongtech_media_layout_page_error .haiphongtech_media_layout_page_h1, .haiphongtech_media_layout_page_error .haiphongtech_media_layout_page_sub { margin-left: auto; margin-right: auto; }
+.haiphongtech_media_layout_page_error .haiphongtech_media_layout_page_actions { justify-content: center; }
+.haiphongtech_media_layout_page_error_detail { margin: 20px auto 0; max-width: 720px; white-space: pre-wrap; font-size: 12px; text-align: left; background: rgba(0, 0, 0, 0.3); padding: 12px; border-radius: 10px; }
+
+@media (max-width: 1024px) {
+  .haiphongtech_media_layout_page_grid, .haiphongtech_media_layout_page_grid_4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .haiphongtech_media_layout_page_grid_short { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .haiphongtech_media_layout_page_split { grid-template-columns: 1fr; }
+  .haiphongtech_media_layout_page_sticky { position: static; }
+}
+@media (max-width: 720px) {
+  body.haiphongtech_media_layout_body { padding-bottom: 62px; }
+  .haiphongtech_media_layout_page_grid, .haiphongtech_media_layout_page_grid_4, .haiphongtech_media_layout_page_two { grid-template-columns: 1fr; }
+  .haiphongtech_media_layout_page_grid_short { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .haiphongtech_media_layout_page_search select { flex: 1 1 100%; }
+}
