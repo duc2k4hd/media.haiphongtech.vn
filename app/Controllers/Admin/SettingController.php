@@ -4,16 +4,21 @@ declare(strict_types=1);
 
 namespace App\Controllers\Admin;
 
+use App\Models\ActivityLog;
 use App\Models\Setting;
 use App\Models\User;
+use App\Services\LeadNotificationService;
+use App\Services\MailSettings;
 use Core\Auth;
 use Core\Cache;
 use Core\Request;
+use Core\Secret;
 use Core\Session;
+use RuntimeException;
 
 defined('HPT_APP') or exit;
 
-/** Cài đặt hệ thống, cache, mật khẩu và tài khoản quản trị. */
+/** Cài đặt hệ thống, email báo giá, cache, mật khẩu và tài khoản quản trị. */
 final class SettingController extends AdminController
 {
     /** Khóa được phép sửa, theo nhóm: key => [nhãn, kiểu, có nhập theo 4 ngôn ngữ]. */
@@ -42,12 +47,21 @@ final class SettingController extends AdminController
 
     public function index(): void
     {
+        $mail = null;
+        if (Auth::isAdmin()) {
+            $mail = MailSettings::current();
+            $mail['problem'] = MailSettings::problem($mail);
+            $mail['has_password'] = $mail['password'] !== '';
+            $mail['last'] = MailSettings::lastResult();
+            unset($mail['password']); // Mật khẩu không bao giờ được đưa ra giao diện.
+        }
         $this->admin('settings/index', [
             'title'        => 'Cài đặt hệ thống',
             'values'       => Setting::values(),
             'cacheStats'   => Cache::stats(),
             'cacheEnabled' => Cache::enabled(),
             'users'        => Auth::isAdmin() ? User::all() : [],
+            'mail'         => $mail,
         ]);
     }
 
@@ -77,6 +91,88 @@ final class SettingController extends AdminController
         }
         $this->changed('update', 'site_settings');
         $this->respond('Đã lưu cài đặt.', '/admin/settings');
+    }
+
+    public function updateMail(): void
+    {
+        $this->requireAdmin();
+        $error = $this->saveMail();
+        if ($error !== null) {
+            $this->respond($error, '/admin/settings', false);
+            return;
+        }
+        $this->respond('Đã lưu cấu hình email.', '/admin/settings');
+    }
+
+    /** Lưu cấu hình đang nhập rồi gửi thử ngay, trả về đúng lỗi của máy chủ mail nếu có. */
+    public function testMail(): void
+    {
+        $this->requireAdmin();
+        $error = $this->saveMail();
+        if ($error !== null) {
+            $this->respond($error, '/admin/settings', false);
+            return;
+        }
+        set_time_limit(90);
+        try {
+            $recipients = implode(', ', (new LeadNotificationService())->sendTest());
+        } catch (RuntimeException $exception) {
+            MailSettings::recordResult(false, 'Gửi thử: ' . $exception->getMessage());
+            $this->respond('Đã lưu, nhưng gửi thử thất bại. ' . $exception->getMessage(), '/admin/settings', false, ['mail' => MailSettings::lastResult()]);
+            return;
+        }
+        MailSettings::recordResult(true, "Gửi thử → {$recipients}");
+        $this->respond("Đã gửi thư thử tới {$recipients}. Hãy kiểm tra hộp thư (cả mục Spam).", '/admin/settings', true, ['mail' => MailSettings::lastResult()]);
+    }
+
+    /** Kiểm tra và lưu form email. Trả về thông báo lỗi, hoặc null nếu đã lưu. */
+    private function saveMail(): ?string
+    {
+        $host = strtolower(trim((string) preg_replace('#^[a-z]+://#i', '', Request::input('mail_host')), " /"));
+        $port = filter_var(Request::input('mail_port'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 65535]]);
+        $encryption = Request::input('mail_encryption');
+        $username = Request::input('mail_username');
+        $password = Request::raw('mail_password');
+        $from = Request::input('mail_from');
+        $fromName = trim((string) preg_replace('/[\x00-\x1F\x7F]+/', ' ', Request::input('mail_from_name')));
+        $recipients = MailSettings::addresses(Request::input('mail_to'));
+        $isEmail = static fn (string $value): bool => strlen($value) <= 190 && filter_var($value, FILTER_VALIDATE_EMAIL) !== false;
+
+        $error = match (true) {
+            preg_match('/^[a-z0-9.\-]{1,190}$/', $host) !== 1 => 'Máy chủ SMTP chỉ gồm chữ, số, dấu chấm và gạch ngang (ví dụ mail.tenmien.vn).',
+            $port === false => 'Cổng SMTP phải là số từ 1 đến 65535.',
+            !isset(MailSettings::ENCRYPTIONS[$encryption]) => 'Kiểu mã hóa không hợp lệ.',
+            mb_strlen($username) > 190 || preg_match('/[\x00-\x1F]/', $username) === 1 => 'Tên đăng nhập SMTP không hợp lệ.',
+            strlen($password) > 255 || preg_match('/[\x00-\x1F]/', $password) === 1 => 'Mật khẩu SMTP không hợp lệ.',
+            !$isEmail($from) => 'Email gửi không hợp lệ.',
+            $recipients === [] || count($recipients) > 10 => 'Nhập từ 1 đến 10 email nhận, cách nhau bằng dấu phẩy.',
+            array_filter($recipients, static fn (string $r): bool => !$isEmail($r)) !== [] => 'Có email nhận không hợp lệ.',
+            default => null,
+        };
+        if ($error !== null) {
+            return $error;
+        }
+
+        $values = [
+            'mail_enabled' => Request::input('mail_enabled') === '1' ? '1' : '0',
+            'mail_host' => $host, 'mail_port' => (string) $port, 'mail_encryption' => $encryption,
+            'mail_username' => $username, 'mail_from' => $from,
+            'mail_from_name' => mb_substr($fromName !== '' ? $fromName : 'Hải Phòng Tech Media', 0, 100),
+            'mail_to' => implode(', ', $recipients),
+        ];
+        // Ô mật khẩu để trống nghĩa là giữ mật khẩu đã lưu.
+        if ($password !== '') {
+            try {
+                $values['mail_password'] = Secret::encrypt($password);
+            } catch (RuntimeException $exception) {
+                return $exception->getMessage();
+            }
+        }
+        foreach ($values as $key => $value) {
+            Setting::put($key, $value, MailSettings::GROUP);
+        }
+        ActivityLog::record('update', 'site_settings', null, 'mail');
+        return null;
     }
 
     public function clearCache(): void

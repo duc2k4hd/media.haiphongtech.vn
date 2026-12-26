@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Controllers\Admin\SettingController;
+use App\Services\MailSettings;
 use Core\Auth;
 use Core\Csrf;
 
@@ -12,11 +13,52 @@ $groups = ['general' => 'Thông tin chung', 'contact' => 'Liên hệ', 'seo' => 
 $isAdmin = Auth::isAdmin();
 ?>
 <div class="adm-head"><h1>Cài đặt hệ thống</h1>
-  <nav class="adm-chips" aria-label="Đi tới"><a class="adm-chip" href="#set-general">Chung</a><a class="adm-chip" href="#set-contact">Liên hệ</a><a class="adm-chip" href="#set-seo">SEO</a><a class="adm-chip" href="#set-social">Mạng xã hội</a><a class="adm-chip" href="#account">Mật khẩu</a></nav>
+  <nav class="adm-chips" aria-label="Đi tới"><?php if ($isAdmin): ?><a class="adm-chip" href="#set-mail">Email báo giá</a><?php endif; ?><a class="adm-chip" href="#set-general">Chung</a><a class="adm-chip" href="#set-contact">Liên hệ</a><a class="adm-chip" href="#set-seo">SEO</a><a class="adm-chip" href="#set-social">Mạng xã hội</a><a class="adm-chip" href="#account">Mật khẩu</a></nav>
 </div>
 
 <div class="adm-grid adm-grid-main">
-  <form class="adm-card" method="post" action="<?= e(url('/admin/settings')) ?>" data-save>
+  <div>
+<?php if ($mail !== null): ?>
+  <form class="adm-card adm-mail" id="set-mail" method="post" action="<?= e(url('/admin/settings/mail')) ?>" data-ajax>
+    <?= Csrf::field() ?>
+    <h2 class="adm-card-title">Email nhận yêu cầu báo giá</h2>
+    <?= adm_switch('mail_enabled', 'Gửi email mỗi khi khách gửi yêu cầu báo giá', $mail['enabled']) ?>
+    <p class="adm-mail-status<?= $mail['problem'] !== null ? ' is-bad' : ($mail['last'] === null ? '' : ($mail['last']['ok'] ? ' is-ok' : ' is-bad')) ?>" data-mail-status role="status">
+<?php if ($mail['problem'] !== null): ?>
+      Chưa gửi được: <?= e($mail['problem']) ?>
+<?php elseif ($mail['last'] !== null): ?>
+      Lần gửi gần nhất <?= format_date($mail['last']['at'], 'H:i d/m/Y') ?>: <?= $mail['last']['ok'] ? 'thành công' : 'thất bại' ?> — <?= e($mail['last']['detail']) ?>
+<?php else: ?>
+      Chưa gửi thư nào. Bấm “Lưu &amp; gửi thử” để kiểm tra.
+<?php endif; ?>
+    </p>
+    <div class="adm-grid adm-grid-2">
+      <?= adm_input('mail_to', 'Email nhận báo giá', implode(', ', $mail['to']), ['required' => true, 'maxlength' => 500, 'inputmode' => 'email'], null, 'Nhiều email cách nhau bằng dấu phẩy') ?>
+      <?= adm_input('mail_from', 'Email gửi', $mail['from'], ['type' => 'email', 'required' => true, 'maxlength' => 190]) ?>
+    </div>
+    <div class="adm-mail-presets" role="group" aria-label="Điền nhanh máy chủ">
+      <span class="adm-label">Điền nhanh:</span>
+      <button type="button" class="adm-btn adm-btn-sm" data-mail-preset="mail.haiphongtech.vn|465|ssl">Mail công ty · 465 SSL</button>
+      <button type="button" class="adm-btn adm-btn-sm" data-mail-preset="mail.haiphongtech.vn|587|tls">Mail công ty · 587 TLS</button>
+      <button type="button" class="adm-btn adm-btn-sm" data-mail-preset="smtp.gmail.com|587|tls">Gmail · 587 TLS</button>
+    </div>
+    <div class="adm-grid adm-mail-server">
+      <?= adm_input('mail_host', 'Máy chủ SMTP', $mail['host'], ['required' => true, 'maxlength' => 190, 'autocapitalize' => 'off', 'spellcheck' => 'false']) ?>
+      <?= adm_input('mail_port', 'Cổng', $mail['port'], ['type' => 'number', 'required' => true, 'min' => 1, 'max' => 65535]) ?>
+      <?= adm_select('mail_encryption', 'Mã hóa', MailSettings::ENCRYPTIONS, $mail['encryption']) ?>
+    </div>
+    <div class="adm-grid adm-grid-2">
+      <?= adm_input('mail_username', 'Tên đăng nhập SMTP', $mail['username'], ['maxlength' => 190, 'autocomplete' => 'off', 'autocapitalize' => 'off', 'spellcheck' => 'false'], null, 'Thường là chính email gửi') ?>
+      <?= adm_input('mail_password', 'Mật khẩu email', '', ['type' => 'password', 'maxlength' => 255, 'autocomplete' => 'new-password', 'placeholder' => $mail['has_password'] ? '••••••••  (đã lưu)' : 'Chưa có mật khẩu'], null, $mail['has_password'] ? 'Để trống nếu không đổi' : 'Mật khẩu của hộp thư gửi') ?>
+    </div>
+    <?= adm_input('mail_from_name', 'Tên người gửi', $mail['from_name'], ['maxlength' => 100]) ?>
+    <div class="adm-mail-actions">
+      <button type="submit" class="adm-btn adm-btn-primary">Lưu cấu hình email</button>
+      <button type="submit" class="adm-btn" formaction="<?= e(url('/admin/settings/mail/test')) ?>" data-busy="Đang gửi thử…">Lưu &amp; gửi thử mail</button>
+    </div>
+  </form>
+<?php endif; ?>
+  <form class="adm-card<?= $mail !== null ? ' adm-mt' : '' ?>" method="post" action="<?= e(url('/admin/settings')) ?>" data-save>
     <?= Csrf::field() ?>
 <?php foreach (SettingController::FIELDS as $group => $fields): ?>
     <fieldset class="adm-group" id="set-<?= e($group) ?>"<?= $isAdmin ? '' : ' disabled' ?>><legend><?= e($groups[$group]) ?></legend>
@@ -51,6 +93,7 @@ $isAdmin = Auth::isAdmin();
     <p class="adm-muted">Chỉ quản trị viên (admin) được sửa cài đặt.</p>
 <?php endif; ?>
   </form>
+  </div>
 
   <aside>
     <div class="adm-card">

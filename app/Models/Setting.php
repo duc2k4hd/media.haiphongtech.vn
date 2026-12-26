@@ -19,13 +19,25 @@ final class Setting extends Model
     /** @var array<string, string>|null */
     private static ?array $values = null;
 
-    /** @return array<string, string> */
+    /**
+     * Toàn bộ cấu hình trừ các khóa mail_*: chúng chứa mật khẩu và trạng thái gửi,
+     * không được ghi vào tệp cache.
+     *
+     * @return array<string, string>
+     */
     public static function values(): array
     {
         return self::$values ??= Cache::remember('settings', static function (): array {
-            $rows = self::db()->fetchAll('SELECT setting_key, setting_value FROM site_settings');
+            $rows = self::db()->fetchAll("SELECT setting_key, setting_value FROM site_settings WHERE setting_key NOT LIKE 'mail|_%' ESCAPE '|'");
             return array_column($rows, 'setting_value', 'setting_key');
         });
+    }
+
+    /** Cấu hình gửi mail (khóa mail_*), đọc trực tiếp từ CSDL, không qua cache. @return array<string, string> */
+    public static function mail(): array
+    {
+        $rows = self::db()->fetchAll("SELECT setting_key, setting_value FROM site_settings WHERE setting_key LIKE 'mail|_%' ESCAPE '|'");
+        return array_column($rows, 'setting_value', 'setting_key');
     }
 
     public static function get(string $key, string $default = ''): string

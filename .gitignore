@@ -3,5 +3,6 @@
 !/storage/cache/.gitkeep
 /storage/logs/*
 !/storage/logs/.gitkeep
+/storage/keys/
 /uploads/*
 !/uploads/.htaccess

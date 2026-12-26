@@ -43,7 +43,8 @@ Sau đó vào `/admin` bấm **Xóa Cache**.
 | `APP_URL` | Tên miền dùng cho canonical, hreflang, sitemap. Để trống = `https://media.haiphongtech.vn` |
 | `APP_DEBUG` | Production để `false` |
 | `CACHE_ENABLED`, `CACHE_TTL` | Full-Page Cache, mặc định bật, 3600 giây |
-| `TELEGRAM_*`, `SMTP_*` | Không bắt buộc: cảnh báo khi có yêu cầu mới |
+| `TELEGRAM_*` | Không bắt buộc: báo yêu cầu mới qua Telegram |
+| `SMTP_*`, `MAIL_*` | Không bắt buộc: email báo giá nên cấu hình trong admin (xem bên dưới) |
 | `TRUST_PROXY` | Chỉ `true` khi chạy sau Cloudflare / reverse proxy |
 
 **3. Quyền ghi** cho `storage/` và `uploads/`:
@@ -63,6 +64,22 @@ chown -R www-data:www-data storage uploads && chmod -R 775 storage uploads
 **VPS Nginx:** dùng `nginx.conf.example` (sửa đường dẫn, chứng chỉ, socket PHP-FPM).
 
 Sau khi cài, hãy thử `https://ten-mien/.env` và `https://ten-mien/database/seed.sql` — phải trả về **403**.
+
+## Email báo giá
+
+Mỗi yêu cầu từ form báo giá, Trợ lý HPT hoặc nút trên video được lưu vào **Lead** và gửi email.
+Cấu hình tại **/admin/settings → Email nhận yêu cầu báo giá** (chỉ tài khoản `admin`):
+
+| Mục | Mặc định |
+|---|---|
+| Email nhận | `haiphongtech.invoice@gmail.com` (nhiều địa chỉ cách nhau bằng dấu phẩy) |
+| Email gửi, tên đăng nhập | `no-reply@haiphongtech.vn` |
+| Máy chủ, cổng, mã hóa | `mail.haiphongtech.vn`, `465`, SSL/TLS |
+| Mật khẩu | nhập mật khẩu của hộp thư gửi |
+
+Bấm **Lưu & gửi thử mail** để kiểm tra; lỗi của máy chủ mail hiện ngay trên trang, cùng kết quả lần gửi gần nhất.
+Mật khẩu được mã hóa trong database bằng khóa `storage/keys/app.key`: khi chuyển máy chủ hãy chép cả tệp này,
+nếu không chỉ cần nhập lại mật khẩu. Hosting phải cho phép kết nối ra cổng 465 hoặc 587 và bật extension `openssl`.
 
 ## Đa ngôn ngữ & SEO
 

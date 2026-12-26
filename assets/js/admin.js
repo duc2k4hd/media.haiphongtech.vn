@@ -84,9 +84,15 @@
     if (!form.hasAttribute('data-ajax')) return;
     event.preventDefault();
     const button = event.submitter || $('[type="submit"]', form);
-    if (button) button.disabled = true;
+    const action = event.submitter?.getAttribute('formaction') || form.action;
+    const label = button?.dataset.busy ? button.textContent : '';
+    if (button) {
+      button.disabled = true;
+      if (label) button.textContent = button.dataset.busy;
+    }
     try {
-      const data = await request(form.action, { method: 'POST', body: new FormData(form) });
+      const data = await request(action, { method: 'POST', body: new FormData(form) });
+      if (form.id === 'set-mail') showMailStatus(form, data);
       toast(data.message, data.ok ? 'success' : 'error');
       if (!data.ok) return;
       if (form.hasAttribute('data-ajax-toggle') && typeof data.active === 'boolean') {
@@ -99,9 +105,42 @@
     } catch (error) {
       toast('Không kết nối được máy chủ.', 'error');
     } finally {
-      if (button) button.disabled = false;
+      if (button) {
+        button.disabled = false;
+        if (label) button.textContent = label;
+      }
     }
   });
+
+  /* ---------- Cấu hình email báo giá ---------- */
+  function showMailStatus(form, data) {
+    const status = $('[data-mail-status]', form);
+    // Có data.mail nghĩa là cấu hình đã được lưu, dù gửi thử thất bại.
+    if (data.ok || data.mail) {
+      const password = form.elements.mail_password;
+      if (password.value) {
+        password.value = '';
+        password.placeholder = '••••••••  (đã lưu)';
+      }
+    }
+    if (!data.mail && !data.ok) return;
+    status.className = 'adm-mail-status ' + (data.ok ? 'is-ok' : 'is-bad');
+    status.textContent = data.message;
+  }
+  const mailForm = $('#set-mail');
+  if (mailForm) {
+    const { mail_host: host, mail_port: port, mail_encryption: encryption } = mailForm.elements;
+    mailForm.addEventListener('click', (event) => {
+      const preset = event.target.closest('[data-mail-preset]');
+      if (!preset) return;
+      [host.value, port.value, encryption.value] = preset.dataset.mailPreset.split('|');
+    });
+    // Đổi kiểu mã hóa thì đổi luôn cổng mặc định tương ứng.
+    encryption.addEventListener('change', () => {
+      const standard = { ssl: '465', tls: '587' }[encryption.value];
+      if (standard && ['25', '465', '587'].includes(port.value)) port.value = standard;
+    });
+  }
 
   /* ---------- Đổi trạng thái Lead nhanh ---------- */
   document.addEventListener('change', async (event) => {

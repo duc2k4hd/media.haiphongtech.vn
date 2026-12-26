@@ -101,6 +101,8 @@ return static function (Router $router): void {
 
     $router->get('/admin/settings', [Admin\SettingController::class, 'index'], $auth);
     $router->post('/admin/settings', [Admin\SettingController::class, 'update'], $write);
+    $router->post('/admin/settings/mail', [Admin\SettingController::class, 'updateMail'], $write);
+    $router->post('/admin/settings/mail/test', [Admin\SettingController::class, 'testMail'], $write);
     $router->post('/admin/settings/password', [Admin\SettingController::class, 'password'], $write);
     $router->post('/admin/settings/users', [Admin\SettingController::class, 'storeUser'], $write);
     $router->post('/admin/settings/users/{id}/toggle', [Admin\SettingController::class, 'toggleUser'], $write);

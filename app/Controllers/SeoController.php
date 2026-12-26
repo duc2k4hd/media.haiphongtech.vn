@@ -8,12 +8,11 @@ use App\Models\Brand;
 use App\Models\Solution;
 use App\Models\Video;
 use Core\Cache;
-use Core\Config;
 use Core\Controller;
 
 defined('HPT_APP') or exit;
 
-/** sitemap.xml đa ngôn ngữ (kèm xhtml:link hreflang) và robots.txt. */
+/** sitemap.xml (URL của cả 4 ngôn ngữ) và robots.txt. */
 final class SeoController extends Controller
 {
     public function sitemap(): void
@@ -51,19 +50,15 @@ final class SeoController extends Controller
             $entries[] = [alternates('brand', $brand), $brand['updated_at'] ?? null];
         }
 
-        $default = (string) Config::get('app.x_default', 'en');
+        // hreflang khai báo trong <head> từng trang (SeoService). Không lặp lại bằng xhtml:link ở đây:
+        // namespace XHTML khiến trình duyệt hiển thị sitemap thành chữ thô thay vì cây XML.
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
-            . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
+            . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
         foreach ($entries as [$alternates, $modified]) {
-            $links = '';
-            foreach ($alternates as $code => $path) {
-                $links .= '    <xhtml:link rel="alternate" hreflang="' . e(locale_info($code)['hreflang']) . '" href="' . e(absolute_url($path)) . '"/>' . "\n";
-            }
-            $links .= '    <xhtml:link rel="alternate" hreflang="x-default" href="' . e(absolute_url($alternates[$default])) . '"/>' . "\n";
             foreach ($alternates as $path) {
                 $xml .= "  <url>\n    <loc>" . e(absolute_url($path)) . "</loc>\n"
                     . ($modified ? '    <lastmod>' . date('Y-m-d', (int) strtotime((string) $modified)) . "</lastmod>\n" : '')
-                    . $links . "  </url>\n";
+                    . "  </url>\n";
             }
         }
         return $xml . '</urlset>' . "\n";
