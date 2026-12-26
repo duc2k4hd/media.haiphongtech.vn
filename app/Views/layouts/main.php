@@ -22,7 +22,7 @@ $bodyClass = match ($page) {
 };
 $script = match ($page) {
     'home', 'intro'          => "assets/js/{$page}.js",
-    'videos', 'video_detail' => 'assets/js/pages.js',
+    'videos', 'video_detail', 'brands', 'brand_detail' => 'assets/js/pages.js',
     default                  => null,
 };
 $fonts = 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap';

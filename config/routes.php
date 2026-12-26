@@ -79,6 +79,7 @@ return static function (Router $router): void {
         'solutions'    => Admin\SolutionController::class,
         'brands'       => Admin\BrandController::class,
         'testimonials' => Admin\TestimonialController::class,
+        'products'     => Admin\ProductController::class,
     ] as $resource => $controller) {
         $router->get("/admin/{$resource}", [$controller, 'index'], $auth);
         $router->get("/admin/{$resource}/create", [$controller, 'create'], $auth);
@@ -89,6 +90,7 @@ return static function (Router $router): void {
         $router->post("/admin/{$resource}/{id}/delete", [$controller, 'destroy'], $write);
     }
 
+    $router->post('/admin/products/import', [Admin\ProductController::class, 'import'], $write);
     $router->post('/admin/videos/{id}/link', [Admin\VideoController::class, 'link'], $write);
 
     $router->get('/admin/media', [Admin\MediaController::class, 'index'], $auth);

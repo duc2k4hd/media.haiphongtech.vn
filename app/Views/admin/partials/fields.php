@@ -36,6 +36,7 @@ function adm_icon(string $name): string
         'up'       => '<path d="M6 15l6-6 6 6"/>',
         'down'     => '<path d="M6 9l6 6 6-6"/>',
         'download' => '<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>',
+        'products' => '<path d="M12 3l8 4.5v9L12 21l-8-4.500v-9z"/><path d="M4 7.5l8 4.500 8-4.500M12 12v9"/>',
         'phone'    => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2"/>',
     ];
     return '<svg class="adm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($paths[$name] ?? '') . '</svg>';
@@ -140,11 +141,11 @@ function adm_status_toggle(string $action, bool $active): string
         . '<button type="submit" class="adm-toggle' . ($active ? ' is-on' : '') . '" role="switch" aria-checked="' . ($active ? 'true' : 'false') . '" aria-label="Hiển thị ngoài website"><span></span></button></form>';
 }
 
-function adm_row_actions(string $resource, int $id, string $name): string
+function adm_row_actions(string $resource, int $id, string $name, string $warning = 'Thao tác này không thể hoàn tác.'): string
 {
     return '<div class="adm-row adm-row-end">'
         . '<a class="adm-icon-btn" href="' . e(url("/admin/{$resource}/{$id}/edit")) . '" aria-label="Sửa ' . e($name) . '" title="Sửa">' . adm_icon('edit') . '</a>'
-        . '<form method="post" action="' . e(url("/admin/{$resource}/{$id}/delete")) . '" data-ajax data-ajax-remove="tr" data-confirm="Xóa “' . e($name) . '”? Thao tác này không thể hoàn tác.">' . Csrf::field()
+        . '<form method="post" action="' . e(url("/admin/{$resource}/{$id}/delete")) . '" data-ajax data-ajax-remove="tr" data-confirm="Xóa “' . e($name) . '”? ' . e($warning) . '">' . Csrf::field()
         . '<button type="submit" class="adm-icon-btn adm-danger" aria-label="Xóa ' . e($name) . '" title="Xóa">' . adm_icon('trash') . '</button></form></div>';
 }
 
@@ -165,7 +166,8 @@ function adm_lang_ok(array $row, array $fields, string $lang): bool
     foreach ($fields as $field) {
         $vi = trim((string) ($row[$field . '_vi'] ?? ''));
         $value = trim((string) ($row[$field . '_' . $lang] ?? ''));
-        if ($value === '' && ($lang === 'vi' || $vi !== '')) {
+        // Bản tiếng Việt chỉ bắt buộc ở trường đầu (tên/tiêu đề); trường phụ để trống thì không cần dịch.
+        if ($value === '' && ($vi !== '' || ($lang === 'vi' && $field === $fields[0]))) {
             return false;
         }
     }
@@ -210,18 +212,22 @@ function adm_save_bar(string $label, string $back, ?string $view = null): string
  * @param array<string, array{0: string, 1: string}> $chips
  * @param array<string, int> $counts
  */
-function adm_toolbar(string $resource, string $query, string $addLabel, array $chips, array $counts, string $current): string
+function adm_toolbar(string $resource, string $query, string $addLabel, array $chips, array $counts, string $current, array $keep = []): string
 {
     $html = '<div class="adm-toolbar"><nav class="adm-chips" aria-label="Lọc nhanh">';
     foreach (['' => ['Tất cả', '']] + $chips as $key => [$label]) {
         $count = $counts[$key === '' ? 'total' : $key] ?? 0;
         $html .= '<a class="adm-chip' . ($current === $key ? ' is-active' : '') . ($count === 0 && $key !== '' ? ' is-zero' : '') . '" href="'
-            . e(url("/admin/{$resource}") . ($key === '' ? '' : '?f=' . $key)) . '">' . e($label) . '<b>' . $count . '</b></a>';
+            . e(url("/admin/{$resource}") . (($params = $keep + ($key === '' ? [] : ['f' => $key])) === [] ? '' : '?' . http_build_query($params))) . '">' . e($label) . '<b>' . $count . '</b></a>';
     }
-    return $html . '</nav><form class="adm-searchform" method="get" action="' . e(url("/admin/{$resource}")) . '" role="search">'
+    $html .= '</nav><form class="adm-searchform" method="get" action="' . e(url("/admin/{$resource}")) . '" role="search">';
+    foreach ($keep as $name => $value) {
+        $html .= '<input type="hidden" name="' . e($name) . '" value="' . e($value) . '">';
+    }
+    return $html
         . ($current !== '' ? '<input type="hidden" name="f" value="' . e($current) . '">' : '')
         . '<input class="adm-control adm-search" type="search" name="q" value="' . e($query) . '" placeholder="Tìm kiếm…" aria-label="Tìm kiếm"></form>'
-        . '<a class="adm-btn adm-btn-primary" href="' . e(url("/admin/{$resource}/create")) . '">' . adm_icon('plus') . '<span>' . e($addLabel) . '</span></a></div>';
+        . '<a class="adm-btn adm-btn-primary" href="' . e(url("/admin/{$resource}/create") . ($keep === [] ? '' : '?' . http_build_query($keep))) . '">' . adm_icon('plus') . '<span>' . e($addLabel) . '</span></a></div>';
 }
 
 /** Nút chép vào bộ nhớ tạm (số điện thoại, đường dẫn ảnh...). */

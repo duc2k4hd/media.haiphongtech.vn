@@ -57,12 +57,19 @@ abstract class ResourceController extends AdminController
         return ['draft' => ['Bản nháp', "status = 'draft'"]];
     }
 
+    /** Phạm vi cố định của danh sách (ví dụ một hãng). @return array{0: string, 1: array<string, mixed>, 2: array<string, string>} điều kiện, tham số, query giữ lại trên URL */
+    protected function scope(): array
+    {
+        return ['1', [], []];
+    }
+
     public function index(): void
     {
         $model = $this->model();
         $query = mb_substr(Request::query('q'), 0, 80);
-        $where = '1';
-        $params = [];
+        [$scope, $scopeParams, $keep] = $this->scope();
+        $where = $scope;
+        $params = $scopeParams;
         if ($query !== '') {
             $like = '%' . addcslashes($query, '%_\\') . '%';
             $parts = [];
@@ -70,7 +77,7 @@ abstract class ResourceController extends AdminController
                 $parts[] = "{$column} LIKE :q{$index}";
                 $params["q{$index}"] = $like;
             }
-            $where = '(' . implode(' OR ', $parts) . ')';
+            $where .= ' AND (' . implode(' OR ', $parts) . ')';
         }
         $chips = $this->chips();
         $current = Request::query('f');
@@ -78,7 +85,7 @@ abstract class ResourceController extends AdminController
         if ($current !== '') {
             $where .= ' AND ' . $chips[$current][1];
         }
-        $counts = $model::counts(array_map(static fn (array $chip): string => $chip[1], $chips));
+        $counts = $model::counts(array_map(static fn (array $chip): string => $chip[1], $chips), $scope, $scopeParams);
         $result = $model::paginate((int) Request::query('page', '1'), static::PER_PAGE, $where, $params);
         $this->admin($this->slug() . '/index', [
             'title'    => $this->title(),
@@ -88,6 +95,7 @@ abstract class ResourceController extends AdminController
             'chips'    => $chips,
             'counts'   => $counts,
             'current'  => $current,
+            'keep'     => $keep,
         ] + $this->indexData($result['rows']));
     }
 

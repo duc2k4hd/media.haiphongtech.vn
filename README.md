@@ -4,7 +4,7 @@ PHP MVC thuần (không framework, không Composer) + MySQL, `index.php` ở th�
 
 ## Yêu cầu
 
-- PHP **8.4+** với extension: `pdo_mysql`, `mbstring`, `gd` (có WebP), `fileinfo`, `openssl`; nên có `exif` (xoay ảnh), `intl`, `curl` (cảnh báo Telegram)
+- PHP **8.4+** với extension: `pdo_mysql`, `mbstring`, `gd` (có WebP), `fileinfo`, `openssl`; nên có `exif` (xoay ảnh), `intl`, `curl` (cảnh báo Telegram, nhập sản phẩm từ link)
 - MySQL **8.0+** hoặc MariaDB **10.6+**
 - Apache (`mod_rewrite`, `mod_headers`, `mod_deflate`) hoặc Nginx + PHP-FPM
 
@@ -26,7 +26,15 @@ Dùng phpMyAdmin: tạo database `utf8mb4_unicode_ci`, rồi Import lần lượ
 mysql -u root -p --default-character-set=utf8mb4 haiphongtech_media < database/migrations/002_multilingual.sql
 ```
 
-Sau đó vào `/admin` bấm **Xóa Cache**. File này chỉ thêm cột và điền bản dịch vào ô còn trống.
+File này chỉ thêm cột và điền bản dịch vào ô còn trống.
+
+**Thêm danh mục hãng từ haiphongtech.vn** (52 hãng, sản phẩm, video) cho bản đã cài: chạy tiếp **một lần**, và chép kèm thư mục `assets/images/catalog/`:
+
+```bash
+mysql -u root -p --default-character-set=utf8mb4 haiphongtech_media < database/migrations/003_brand_catalog.sql
+```
+
+Sau đó vào `/admin` bấm **Xóa Cache**.
 
 **2. Cấu hình**: sao chép `.env.example` thành `.env`, sửa `DB_*`.
 
@@ -72,6 +80,14 @@ Sau khi cài, hãy thử `https://ten-mien/.env` và `https://ten-mien/database/
 - Ô bản dịch để trống sẽ hiển thị bản tiếng Anh, rồi tiếng Việt. Tổng quan và các danh sách có bộ lọc **Thiếu bản dịch**.
 - Chuỗi giao diện nằm ở `app/Lang/{vi,en,zh,ko}.php`; đường dẫn theo ngôn ngữ ở `config/app.php`.
 
+## Hãng & sản phẩm
+
+- Trang `/vi/thuong-hieu` liệt kê mọi hãng; trang từng hãng có sản phẩm tiêu biểu, video và dòng sản phẩm.
+- Admin → **Hãng phân phối** và **Sản phẩm**: thêm, sửa, xóa, nhập nội dung theo 4 ngôn ngữ. Xóa hãng sẽ xóa luôn sản phẩm của hãng.
+- Thêm nhanh: ở trang **Sản phẩm**, dán link `https://haiphongtech.vn/product/…` rồi bấm **Nhập** (tạo bản nháp kèm ảnh, mã và tên 4 ngôn ngữ).
+- Công tắc **Đối tác tiêu biểu** quyết định hãng nào chạy trên dải logo ở Trang chủ và Giới thiệu.
+- Sản phẩm và số mã hàng là ảnh chụp tại thời điểm nhập (26/12/2026), không tự đồng bộ với haiphongtech.vn.
+
 ## Quản trị
 
 - Địa chỉ: `/admin`
@@ -92,7 +108,7 @@ Dán URL YouTube, TikTok (dạng `/video/ID`) hoặc MP4. Trang chỉ tải trì
 ## Việc cần làm trước khi đưa lên thật
 
 1. Đổi mật khẩu quản trị, đặt `APP_DEBUG=false` (và `APP_URL` nếu chạy tên miền khác).
-2. Gắn URL cho 9 video (dữ liệu seed chưa có URL).
+2. Gắn URL cho 9 video mẫu, hoặc ẩn chúng (31 video thật từ kênh YouTube đã có sẵn).
 3. Thay 4 ảnh minh họa lấy từ bản thiết kế bằng ảnh chụp thật (Thư viện Media → Nội dung trang).
 4. Thay 3 đánh giá mẫu bằng đánh giá thật đã được khách đồng ý, hoặc tắt section Đánh giá.
 5. Nhờ người bản ngữ đọc lại bản tiếng Trung và tiếng Hàn.

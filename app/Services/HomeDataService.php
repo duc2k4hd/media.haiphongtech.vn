@@ -21,7 +21,7 @@ final class HomeDataService
     {
         $raw = Cache::remember('page:home', static fn (): array => [
             'sections'     => PageSection::forPage('home'),
-            'brands'       => Brand::published(),
+            'brands'       => Brand::featured(),
             'solutions'    => Solution::published(),
             'shorts'       => Video::published(['type' => 'short'], 12),
             'testimonials' => Testimonial::published(),

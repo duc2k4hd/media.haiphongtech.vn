@@ -79,6 +79,7 @@ $tasks = array_values(array_filter([
     [(int) ($todo['video_missing'] ?? 0), 'video thiếu bản dịch', '/admin/videos?f=missing'],
     [(int) ($todo['solution_missing'] ?? 0), 'giải pháp thiếu bản dịch', '/admin/solutions?f=missing'],
     [(int) ($todo['brand_missing'] ?? 0), 'hãng thiếu bản dịch', '/admin/brands?f=missing'],
+    [(int) ($todo['product_missing'] ?? 0), 'sản phẩm thiếu bản dịch', '/admin/products?f=missing'],
     [(int) ($todo['testimonial_missing'] ?? 0), 'đánh giá thiếu bản dịch', '/admin/testimonials?f=missing'],
     [(int) ($todo['section_missing'] ?? 0), 'khối nội dung thiếu bản dịch', '/admin/sections'],
     [(int) ($todo['video_draft'] ?? 0), 'video còn là bản nháp', '/admin/videos?f=draft'],

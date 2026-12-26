@@ -91,14 +91,14 @@ abstract class Model
      * @param array<string, string> $conditions khóa => biểu thức SQL cố định trong mã, không lấy từ người dùng
      * @return array<string, int> có thêm khóa "total"
      */
-    public static function counts(array $conditions): array
+    public static function counts(array $conditions, string $where = '1', array $params = []): array
     {
         $select = ['COUNT(*) AS `total`'];
         foreach ($conditions as $key => $sql) {
             static::assertColumn($key);
             $select[] = "COALESCE(SUM({$sql}), 0) AS `{$key}`";
         }
-        $row = static::db()->fetch(sprintf('SELECT %s FROM `%s`', implode(', ', $select), static::TABLE)) ?? [];
+        $row = static::db()->fetch(sprintf('SELECT %s FROM `%s` WHERE %s', implode(', ', $select), static::TABLE, $where), $params) ?? [];
         return array_map('intval', $row);
     }
 

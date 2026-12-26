@@ -65,3 +65,45 @@
   });
   if (input.value || type.value || brand.value) apply();
 })();
+/* Trang hãng: lọc tức thì danh sách hãng và sản phẩm; mở rộng danh sách sản phẩm trên mobile. */
+(function () {
+  'use strict';
+
+  const P = 'haiphongtech_media_layout_';
+  const fold = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  const grid = document.getElementById(P + 'products');
+  const showAll = document.getElementById(P + 'show_all');
+
+  function openAll() {
+    grid?.classList.add(P + 'page_products_open');
+    showAll?.remove();
+  }
+  showAll?.addEventListener('click', openAll);
+
+  function bind(inputId, selector, emptyId, onType) {
+    const input = document.getElementById(P + inputId);
+    if (!input) return;
+    const items = Array.from(document.querySelectorAll(selector));
+    const empty = document.getElementById(P + emptyId);
+    const index = new Map(items.map((item) => [item, fold(item.dataset.search)]));
+    let frame = 0;
+    input.addEventListener('input', () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const needle = fold(input.value.trim());
+        const compact = needle.replace(/[\s-]/g, '');
+        if (needle && onType) onType();
+        let visible = 0;
+        items.forEach((item) => {
+          const text = index.get(item);
+          const match = !needle || text.includes(needle) || text.replace(/[\s-]/g, '').includes(compact);
+          item.classList.toggle(P + 'page_hidden', !match);
+          if (match) visible++;
+        });
+        empty?.classList.toggle(P + 'page_hidden', visible > 0);
+      });
+    });
+  }
+  bind('brand_search', '.' + P + 'page_brandcard', 'brand_empty');
+  bind('product_search', '.' + P + 'page_product', 'product_empty', openAll);
+})();

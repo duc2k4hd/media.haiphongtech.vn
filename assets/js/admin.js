@@ -415,6 +415,12 @@
     if (details) details.open = true;
   }, true);
 
+  /* ---------- Chọn nhanh để chuyển trang (lọc theo hãng) ---------- */
+  document.addEventListener('change', (event) => {
+    const jump = event.target.closest('select[data-jump]');
+    if (jump) location.href = jump.value;
+  });
+
   /* ---------- Phím tắt chung & đóng hộp thoại ---------- */
   document.addEventListener('keydown', (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {

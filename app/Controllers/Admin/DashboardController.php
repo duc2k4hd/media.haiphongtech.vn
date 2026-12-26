@@ -36,6 +36,7 @@ final class DashboardController extends AdminController
                 (SELECT COUNT(*) FROM solutions WHERE " . self::missingSql(['title', 'excerpt', 'content']) . ") AS solution_missing,
                 (SELECT COUNT(*) FROM brands WHERE " . self::missingSql(['summary', 'tagline', 'wall_note']) . ") AS brand_missing,
                 (SELECT COUNT(*) FROM testimonials WHERE " . self::missingSql(['quote']) . ") AS testimonial_missing,
+                (SELECT COUNT(*) FROM brand_products WHERE " . self::missingSql(['name', 'summary']) . ") AS product_missing,
                 (SELECT COUNT(*) FROM page_sections WHERE " . self::missingSql(['title']) . ") AS section_missing,
                 (SELECT COUNT(*) FROM videos WHERE status = 'draft') AS video_draft"
         ) ?? [];
@@ -77,10 +78,11 @@ final class DashboardController extends AdminController
             "(SELECT 'Video' AS kind, id, title_vi AS label FROM videos WHERE title_vi LIKE :a OR product_codes LIKE :b LIMIT 5)
              UNION ALL (SELECT 'Giải pháp', id, title_vi FROM solutions WHERE title_vi LIKE :c LIMIT 4)
              UNION ALL (SELECT 'Hãng', id, name FROM brands WHERE name LIKE :d LIMIT 4)
+             UNION ALL (SELECT 'Sản phẩm', id, name_vi FROM brand_products WHERE name_vi LIKE :g OR model_code LIKE :h LIMIT 5)
              UNION ALL (SELECT 'Lead', id, CONCAT(full_name, ' · ', phone) FROM leads WHERE full_name LIKE :e OR phone LIKE :f ORDER BY id DESC LIMIT 5)",
-            ['a' => $like, 'b' => $like, 'c' => $like, 'd' => $like, 'e' => $like, 'f' => $like]
+            ['a' => $like, 'b' => $like, 'c' => $like, 'd' => $like, 'e' => $like, 'f' => $like, 'g' => $like, 'h' => $like]
         );
-        $paths = ['Video' => 'videos', 'Giải pháp' => 'solutions', 'Hãng' => 'brands'];
+        $paths = ['Video' => 'videos', 'Giải pháp' => 'solutions', 'Hãng' => 'brands', 'Sản phẩm' => 'products'];
         $items = array_map(static fn (array $row): array => [
             'group' => $row['kind'],
             'label' => $row['label'],

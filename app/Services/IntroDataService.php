@@ -19,7 +19,7 @@ final class IntroDataService
     {
         $raw = Cache::remember('page:intro', static fn (): array => [
             'sections'  => PageSection::forPage('intro'),
-            'brands'    => Brand::published(),
+            'brands'    => Brand::featured(),
             'labVideos' => Video::published(['type' => 'long'], 4),
         ]);
         $raw['sections'] = array_map(PageSection::localize(...), $raw['sections']);

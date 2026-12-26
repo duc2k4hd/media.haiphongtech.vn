@@ -49,7 +49,7 @@ final class Video extends Model
             $params += ['q1' => $like, 'q2' => $like, 'q3' => $like, 'q4' => $like, 'q5' => $like, 'q6' => $like];
         }
         return self::db()->fetchAll(
-            self::SELECT . ' WHERE ' . implode(' AND ', $where) . ' ORDER BY v.sort_order, v.id DESC LIMIT ' . max(1, $limit),
+            self::SELECT . ' WHERE ' . implode(' AND ', $where) . " ORDER BY COALESCE(v.video_url, '') = '', v.sort_order, v.id DESC LIMIT " . max(1, $limit),
             $params
         );
     }

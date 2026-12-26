@@ -12,7 +12,14 @@ $action = $row === null ? '/admin/brands' : '/admin/brands/' . (int) $row['id'];
 $lines = static fn (string $key): string => isset($old[$key]) ? (string) $old[$key] : implode("\n", json_array($row[$key] ?? ''));
 $view = $row !== null && $row['status'] === 'published' ? page_url('brand', $row['slug'], 'vi') : null;
 ?>
-<div class="adm-head"><h1><?= e($title) ?></h1></div>
+<div class="adm-head"><h1><?= e($title) ?></h1>
+<?php if ($row !== null): ?>
+  <div class="adm-row">
+    <a class="adm-btn" href="<?= e(url('/admin/products') . '?brand=' . (int) $row['id']) ?>"><?= adm_icon('products') ?><?= (int) ($productCounts[$row['id']] ?? 0) ?> sản phẩm</a>
+    <a class="adm-btn adm-btn-primary" href="<?= e(url('/admin/products/create') . '?brand=' . (int) $row['id']) ?>"><?= adm_icon('plus') ?>Thêm sản phẩm</a>
+  </div>
+<?php endif; ?>
+</div>
 <?php if (!empty($errors['_form'])): ?><div class="adm-alert" role="alert"><?= e($errors['_form']) ?></div><?php endif; ?>
 <form method="post" action="<?= e(url($action)) ?>" enctype="multipart/form-data" data-save>
   <?= Csrf::field() ?>
@@ -47,6 +54,10 @@ $view = $row !== null && $row['status'] === 'published' ? page_url('brand', $row
           <?= adm_input('slug', 'Slug', $v('slug'), ['maxlength' => 160, 'placeholder' => 'Tự sinh nếu để trống']) ?>
           <?= adm_input('sort_order', 'Thứ tự', $v('sort_order', 0), ['type' => 'number'], $err('sort_order')) ?>
         </details>
+      </div>
+      <div class="adm-card">
+        <?= adm_input('catalog_url', 'Link danh mục trên haiphongtech.vn', $v('catalog_url'), ['maxlength' => 255, 'placeholder' => 'https://haiphongtech.vn/thuong-hieu/…']) ?>
+        <?= adm_input('catalog_count', 'Số mã hàng đang bán', $v('catalog_count'), ['type' => 'number', 'min' => 0], $err('catalog_count')) ?>
       </div>
       <div class="adm-card"><?= adm_image('logo_path', 'Logo (không bắt buộc)', $v('logo_path', '') ?: null) ?></div>
     </aside>

@@ -72,6 +72,8 @@ CREATE TABLE IF NOT EXISTS `brands` (
   `logo_path`        VARCHAR(255) NULL,
   `logo_w`           INT UNSIGNED NULL,
   `logo_h`           INT UNSIGNED NULL,
+  `catalog_url`      VARCHAR(255) NULL,
+  `catalog_count`    INT UNSIGNED NULL,
   `tagline_vi`       VARCHAR(160) NULL,
   `tagline_en`       VARCHAR(160) NULL,
   `wall_note_vi`     VARCHAR(160) NULL,
@@ -266,4 +268,30 @@ CREATE TABLE IF NOT EXISTS `activity_logs` (
   KEY `idx_logs_created` (`created_at`),
   KEY `idx_logs_user` (`user_id`, `created_at`),
   CONSTRAINT `fk_logs_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `brand_products` (
+  `id`         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `brand_id`   INT UNSIGNED NOT NULL,
+  `name_vi`    VARCHAR(255) NOT NULL,
+  `name_en`    VARCHAR(255) NULL,
+  `name_zh`    VARCHAR(255) NULL,
+  `name_ko`    VARCHAR(255) NULL,
+  `model_code` VARCHAR(160) NULL,
+  `summary_vi` TEXT NULL,
+  `summary_en` TEXT NULL,
+  `summary_zh` TEXT NULL,
+  `summary_ko` TEXT NULL,
+  `image_path` VARCHAR(255) NULL,
+  `image_w`    INT UNSIGNED NULL,
+  `image_h`    INT UNSIGNED NULL,
+  `link_url`   VARCHAR(500) NULL,
+  `sort_order` INT NOT NULL DEFAULT 0,
+  `status`     ENUM('published','draft') NOT NULL DEFAULT 'published',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_brand_products_link` (`link_url`),
+  KEY `idx_brand_products_list` (`brand_id`, `status`, `sort_order`),
+  CONSTRAINT `fk_brand_products_brand` FOREIGN KEY (`brand_id`) REFERENCES `brands` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

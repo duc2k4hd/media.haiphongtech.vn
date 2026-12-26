@@ -345,3 +345,11 @@ summary.adm-btn::-webkit-details-marker, .adm-fab > summary::-webkit-details-mar
   .adm-leadlist-actions { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- Sản phẩm: nhập nhanh từ link, ảnh giữ tỉ lệ ---------- */
+.adm-import { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.adm-import input { flex: 1 1 320px; width: auto; }
+.adm-import select { flex: 0 1 200px; width: auto; }
+.adm-jump { width: auto; max-width: 220px; }
+.adm-thumb-contain { object-fit: contain; background: #fff; }
+.adm-card + .adm-toolbar { margin-top: 10px; }

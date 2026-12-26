@@ -52,7 +52,7 @@
 }
 .haiphongtech_media_layout_page_video:hover, .haiphongtech_media_layout_page_card:hover { transform: translate3d(0, -5px, 0); }
 .haiphongtech_media_layout_page_thumb { display: block; aspect-ratio: 16 / 10; cursor: pointer; background: var(--hptl-navy); }
-.haiphongtech_media_layout_page_video_short .haiphongtech_media_layout_page_thumb { aspect-ratio: 9 / 14; }
+.haiphongtech_media_layout_page_video_short .haiphongtech_media_layout_page_thumb, .haiphongtech_media_layout_page_grid_short .haiphongtech_media_layout_page_thumb { aspect-ratio: 9 / 16; }
 .haiphongtech_media_layout_page_play { position: absolute; top: 50%; left: 50%; z-index: 2; transform: translate(-50%, -50%); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(249, 115, 22, 0.94); color: #fff; }
 .haiphongtech_media_layout_page_video_body, .haiphongtech_media_layout_page_card_body { display: flex; flex-direction: column; gap: 9px; padding: 14px 16px 18px; flex: 1; }
 .haiphongtech_media_layout_page_cover { display: block; aspect-ratio: 16 / 9; }
@@ -105,4 +105,73 @@
   .haiphongtech_media_layout_page_grid, .haiphongtech_media_layout_page_grid_4, .haiphongtech_media_layout_page_two { grid-template-columns: 1fr; }
   .haiphongtech_media_layout_page_grid_short { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .haiphongtech_media_layout_page_search select { flex: 1 1 100%; }
+}
+
+/* ==================== HÃNG: lưới logo ==================== */
+.haiphongtech_media_layout_page_brands { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.haiphongtech_media_layout_page_brandcard {
+  display: flex; flex-direction: column; gap: 6px; padding: 14px; background: #fff; border: 1px solid var(--hptl-border); border-radius: 16px;
+  box-shadow: var(--hptl-shadow-sm); transition: transform 0.25s ease, border-color 0.25s ease; content-visibility: auto; contain-intrinsic-size: auto 190px;
+}
+.haiphongtech_media_layout_page_brandcard:hover { transform: translate3d(0, -4px, 0); border-color: rgba(11, 79, 217, 0.4); }
+.haiphongtech_media_layout_page_brandcard strong { font-family: var(--hptl-display); font-size: 15px; font-weight: 500; color: var(--hptl-navy); line-height: 1.4; }
+.haiphongtech_media_layout_page_brandlogo { display: flex; align-items: center; justify-content: center; height: 66px; margin-bottom: 4px; overflow: hidden; }
+.haiphongtech_media_layout_page_brandlogo img { max-width: 100%; max-height: 62px; width: auto; height: auto; object-fit: contain; }
+.haiphongtech_media_layout_page_brandnote { font-size: 12.5px; font-weight: 300; color: var(--hptl-text-soft); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.haiphongtech_media_layout_page_brandmeta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: auto; font-size: 11.5px; color: var(--hptl-blue); }
+
+/* ==================== HÃNG: trang chi tiết ==================== */
+.haiphongtech_media_layout_page_brandhead { display: flex; align-items: center; gap: 18px; }
+.haiphongtech_media_layout_page_brandhead_logo { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 170px; height: 90px; padding: 10px 14px; background: #fff; border-radius: 16px; }
+.haiphongtech_media_layout_page_brandhead_logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.haiphongtech_media_layout_page_jump { background: #fff; border-bottom: 1px solid var(--hptl-border); }
+.haiphongtech_media_layout_page_jump .haiphongtech_media_layout_container { display: flex; gap: 8px; padding-top: 10px; padding-bottom: 10px; overflow-x: auto; }
+.haiphongtech_media_layout_page_jump a { flex-shrink: 0; padding: 6px 14px; border-radius: 999px; background: var(--hptl-surface); color: var(--hptl-blue); font-size: 13px; }
+.haiphongtech_media_layout_page_jump a:hover { background: var(--hptl-blue); color: #fff; }
+.haiphongtech_media_layout_page_jump b { font-weight: 500; opacity: 0.7; }
+.haiphongtech_media_layout_page_toolbar .haiphongtech_media_layout_page_h2 { margin-bottom: 0; }
+.haiphongtech_media_layout_page_filter { width: auto; flex: 0 1 320px; }
+.haiphongtech_media_layout_page_products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.haiphongtech_media_layout_page_product { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--hptl-border); border-radius: 16px; overflow: hidden; box-shadow: var(--hptl-shadow-sm); transition: transform 0.25s ease, border-color 0.25s ease; }
+.haiphongtech_media_layout_page_product:hover { transform: translate3d(0, -4px, 0); border-color: rgba(11, 79, 217, 0.35); }
+.haiphongtech_media_layout_page_product_img { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; padding: 14px; background: #fff; border-bottom: 1px solid var(--hptl-border); }
+.haiphongtech_media_layout_page_product_img img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.haiphongtech_media_layout_page_product_img span { font-family: var(--hptl-display); font-size: 18px; font-weight: 600; color: #cbd5e1; text-align: center; }
+.haiphongtech_media_layout_page_product_body { display: flex; flex-direction: column; flex: 1; gap: 8px; padding: 12px 14px 14px; }
+.haiphongtech_media_layout_page_product_name { font-size: 13.5px; font-weight: 500; line-height: 1.5; color: var(--hptl-navy); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.haiphongtech_media_layout_page_product_text { font-size: 12.5px; font-weight: 300; color: var(--hptl-text-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.haiphongtech_media_layout_page_product_actions { display: flex; gap: 6px; margin-top: auto; }
+.haiphongtech_media_layout_page_product_actions button, .haiphongtech_media_layout_page_product_actions a { flex: 1; text-align: center; padding: 7px 6px; border-radius: 9px; font-size: 12.5px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
+.haiphongtech_media_layout_page_product_actions button { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; }
+.haiphongtech_media_layout_page_product_actions a { background: var(--hptl-surface); color: var(--hptl-blue); }
+.haiphongtech_media_layout_page_showall { display: none; width: 100%; margin-top: 14px; padding: 11px; border-radius: 12px; border: 1px solid var(--hptl-border); background: var(--hptl-surface); color: var(--hptl-blue); font-size: 14px; font-weight: 500; }
+.haiphongtech_media_layout_page_catalog { margin-top: 20px; text-align: center; font-size: 14px; font-weight: 500; color: var(--hptl-blue); }
+.haiphongtech_media_layout_page_otherbrands { display: flex; flex-wrap: wrap; gap: 8px; }
+.haiphongtech_media_layout_page_otherbrands a { padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--hptl-border); font-size: 13px; color: var(--hptl-navy); }
+.haiphongtech_media_layout_page_otherbrands a:hover { border-color: var(--hptl-blue); color: var(--hptl-blue); }
+.haiphongtech_media_layout_page_otherbrands a.haiphongtech_media_layout_page_otherbrands_all { background: var(--hptl-blue); border-color: var(--hptl-blue); color: #fff; }
+
+@media (max-width: 1024px) {
+  .haiphongtech_media_layout_page_brands { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .haiphongtech_media_layout_page_products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .haiphongtech_media_layout_page_section { padding: 30px 0; }
+  .haiphongtech_media_layout_page_brands { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .haiphongtech_media_layout_page_brandcard { padding: 10px 8px; gap: 3px; text-align: center; contain-intrinsic-size: auto 120px; }
+  .haiphongtech_media_layout_page_brandcard strong { font-size: 12.5px; }
+  .haiphongtech_media_layout_page_brandlogo { height: 46px; }
+  .haiphongtech_media_layout_page_brandlogo img { max-height: 42px; }
+  .haiphongtech_media_layout_page_brandlogo .haiphongtech_media_layout_page_wordmark { font-size: 13px; }
+  .haiphongtech_media_layout_page_brandnote, .haiphongtech_media_layout_page_brandmeta { display: none; }
+  .haiphongtech_media_layout_page_brandhead { gap: 12px; }
+  .haiphongtech_media_layout_page_brandhead_logo { width: 104px; height: 60px; padding: 6px 8px; border-radius: 12px; }
+  .haiphongtech_media_layout_page_products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .haiphongtech_media_layout_page_product_body { padding: 9px 9px 10px; gap: 6px; }
+  .haiphongtech_media_layout_page_product_name { font-size: 12.5px; }
+  .haiphongtech_media_layout_page_product_text { display: none; }
+  .haiphongtech_media_layout_page_product_actions { flex-direction: column; gap: 4px; }
+  .haiphongtech_media_layout_page_filter { flex: 1 1 100%; }
+  .hpt_js .haiphongtech_media_layout_page_products:not(.haiphongtech_media_layout_page_products_open) > :nth-child(n+7) { display: none; }
+  .hpt_js .haiphongtech_media_layout_page_showall { display: block; }
 }
