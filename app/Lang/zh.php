@@ -144,6 +144,8 @@ return [
     'pages.videos.brand' => '品牌',
 
     'pages.solutions.title' => 'Hai Phong Tech 的 6 大工业解决方案',
+
+    'pages.solutions.seo_title' => '6 大工业解决方案：供货、安装、编程',
     'pages.solutions.sub' => '从物料供应到 EPC 整包项目：选择领域，查看工厂痛点、所用设备与交付成果。',
     'pages.solutions.detail' => '查看详情',
     'pages.solutions.problem' => '工厂痛点',
@@ -155,7 +157,7 @@ return [
 
     'pages.brands.title' => '正品经销的自动化品牌',
     'pages.brands.sub' => '100% 全新正品，CO/CQ 与增值税发票齐全，12 个月原厂质保。',
-    'pages.brand.seo_title' => ':brand 正品经销 — Hai Phong Tech（越南海防）',
+    'pages.brand.seo_title' => ':brand 正品经销商 – 越南海防',
     'pages.brand.lines' => '现货产品系列',
     'pages.brand.commit' => 'Hai Phong Tech 的承诺',
     'pages.brand.videos' => ':brand 验证视频',
@@ -203,7 +205,7 @@ return [
 
     // Nhịp sống HPT
     'nav.life' => '活动',
-    'life.meta_title' => '活动 – Hai Phong Tech 的美食、旅行与聚会',
+    'life.meta_title' => '活动 – 团队的美食、旅行与聚会',
     'life.meta_description' => 'Hai Phong Tech 团队的聚餐、旅行、生日会与工作花絮，图片与视频。',
     'life.kicker' => '传感器背后的我们',
     'life.title_1' => '认真工作。',
@@ -241,7 +243,7 @@ return [
 
     // Blog
     'nav.blog' => '博客',
-    'blog.meta_title' => 'Hai Phong Tech 技术博客 – PLC、传感器、变频器、电源',
+    'blog.meta_title' => '技术博客 – PLC、传感器、变频器、电源',
     'blog.meta_description' => 'Hai Phong Tech 团队分享接线指南、选型、故障排查与公司故事。',
     'blog.kicker' => '现场笔记',
     'blog.title' => '读得快，接得对',

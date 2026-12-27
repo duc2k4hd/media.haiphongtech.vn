@@ -144,6 +144,8 @@ return [
     'pages.videos.brand' => 'Hãng',
 
     'pages.solutions.title' => '6 giải pháp công nghiệp của Hải Phòng Tech',
+
+    'pages.solutions.seo_title' => '6 giải pháp công nghiệp: cung ứng, lắp đặt, lập trình',
     'pages.solutions.sub' => 'Từ cung cấp vật tư đến trọn gói dự án EPC: chọn lĩnh vực để xem bài toán nhà máy, thiết bị sử dụng và kết quả bàn giao.',
     'pages.solutions.detail' => 'Xem chi tiết',
     'pages.solutions.problem' => 'Bài toán nhà máy',
@@ -155,7 +157,7 @@ return [
 
     'pages.brands.title' => 'Thương hiệu tự động hóa phân phối chính hãng',
     'pages.brands.sub' => 'Hàng mới 100%, đầy đủ CO/CQ và hóa đơn VAT, bảo hành chính hãng 12 tháng.',
-    'pages.brand.seo_title' => ':brand chính hãng — Hải Phòng Tech phân phối tại Hải Phòng',
+    'pages.brand.seo_title' => ':brand chính hãng – nhà phân phối tại Hải Phòng',
     'pages.brand.lines' => 'Dòng sản phẩm sẵn kho',
     'pages.brand.commit' => 'Cam kết từ Hải Phòng Tech',
     'pages.brand.videos' => 'Video kiểm chứng :brand',
@@ -203,7 +205,7 @@ return [
 
     // Nhịp sống HPT
     'nav.life' => 'Hoạt động',
-    'life.meta_title' => 'Hoạt động – Ăn uống, du lịch, tiệc vui của Hải Phòng Tech Media',
+    'life.meta_title' => 'Hoạt động – ăn uống, du lịch, tiệc vui của đội ngũ',
     'life.meta_description' => 'Những bữa ăn, chuyến đi, tiệc sinh nhật và hậu trường công việc của đội ngũ Hải Phòng Tech: ảnh và video theo từng chủ đề.',
     'life.kicker' => 'Đằng sau những con cảm biến',
     'life.title_1' => 'Làm hết mình.',
@@ -241,7 +243,7 @@ return [
 
     // Blog
     'nav.blog' => 'Blog',
-    'blog.meta_title' => 'Blog kỹ thuật Hải Phòng Tech – PLC, cảm biến, biến tần, bộ nguồn',
+    'blog.meta_title' => 'Blog kỹ thuật – PLC, cảm biến, biến tần, bộ nguồn',
     'blog.meta_description' => 'Hướng dẫn đấu nối, chọn thiết bị, xử lý sự cố và chuyện công ty từ đội ngũ Hải Phòng Tech.',
     'blog.kicker' => 'Sổ tay kỹ thuật',
     'blog.title' => 'Đọc nhanh, làm đúng',

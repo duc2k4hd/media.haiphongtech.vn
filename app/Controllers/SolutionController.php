@@ -19,7 +19,7 @@ final class SolutionController extends Controller
             'page'      => 'solutions',
             'solutions' => Cache::remember('page:solutions', Solution::published(...)),
             'meta'      => [
-                'title'       => lang('pages.solutions.title') . ' | ' . brand_name(),
+                'title'       => lang('pages.solutions.seo_title'),
                 'description' => lang('pages.solutions.sub'),
                 'alternates'  => alternates('solutions'),
                 'schema_type' => 'CollectionPage',

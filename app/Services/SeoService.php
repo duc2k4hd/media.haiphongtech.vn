@@ -85,14 +85,21 @@ final class SeoService
         return ['canonical' => $canonical, 'hreflang' => $hreflang, 'x_default' => $xDefault, 'graph' => $graph];
     }
 
-    /** Tiêu đề quá dài: bỏ đuôi tên website trước, vẫn dài thì cắt ở ranh giới từ. */
+    /**
+     * Mọi tiêu đề kết thúc bằng "| Tên thương hiệu". Bỏ đuôi hoặc đầu thương hiệu đã có sẵn để không lặp.
+     * Không cắt tiêu đề: công cụ tìm kiếm tự rút gọn phần hiển thị.
+     */
     public static function title(string $title): string
     {
+        $brand = brand_name();
+        $names = '(?:Hải Phòng Tech|Hai Phong Tech|HPT)(?:\s+Media(?:\s+Lab)?)?';
         $title = trim($title);
-        if (mb_strlen($title) > 65) {
-            $title = trim((string) preg_replace('/\s*\|\s*[^|]*(?:Hải Phòng Tech|Hai Phong Tech|HPT)[^|]*$/u', '', $title)) ?: $title;
+        $title = (string) preg_replace('/(?:\s*\|\s*' . $names . ')+\s*$/u', '', $title);
+        $title = trim((string) preg_replace('/^' . $names . '\s*(?:[–—:|\-]\s*)/u', '', $title));
+        if ($title === '' || preg_match('/^' . $names . '$/u', $title) === 1) {
+            return $brand;
         }
-        return self::clamp($title, 70);
+        return mb_strtoupper(mb_substr($title, 0, 1)) . mb_substr($title, 1) . ' | ' . $brand;
     }
 
     public static function description(string $description): string

@@ -144,6 +144,8 @@ return [
     'pages.videos.brand' => 'Brand',
 
     'pages.solutions.title' => '6 industrial solutions from Hai Phong Tech',
+
+    'pages.solutions.seo_title' => '6 industrial solutions: supply, installation, programming',
     'pages.solutions.sub' => 'From parts supply to turnkey EPC: pick a field to see the factory problem, equipment used and deliverables.',
     'pages.solutions.detail' => 'View details',
     'pages.solutions.problem' => 'The factory problem',
@@ -155,7 +157,7 @@ return [
 
     'pages.brands.title' => 'Genuine automation brands we distribute',
     'pages.brands.sub' => '100% new goods with full CO/CQ and VAT invoices, 12-month genuine warranty.',
-    'pages.brand.seo_title' => 'Genuine :brand distributor — Hai Phong Tech, Vietnam',
+    'pages.brand.seo_title' => 'Genuine :brand distributor in Hai Phong, Vietnam',
     'pages.brand.lines' => 'Product lines in stock',
     'pages.brand.commit' => 'Our commitments',
     'pages.brand.videos' => ':brand verification videos',
@@ -203,7 +205,7 @@ return [
 
     // Nhịp sống HPT
     'nav.life' => 'Activities',
-    'life.meta_title' => 'Activities – Food, trips and parties at Hai Phong Tech Media',
+    'life.meta_title' => 'Activities – food, trips and parties with our team',
     'life.meta_description' => 'Meals, trips, birthdays and behind the scenes with the Hai Phong Tech team, in photos and video.',
     'life.kicker' => 'Behind the sensors',
     'life.title_1' => 'Work hard.',
@@ -241,7 +243,7 @@ return [
 
     // Blog
     'nav.blog' => 'Blog',
-    'blog.meta_title' => 'Hai Phong Tech blog – PLCs, sensors, inverters, power supplies',
+    'blog.meta_title' => 'Technical blog – PLCs, sensors, inverters, power supplies',
     'blog.meta_description' => 'Wiring guides, part selection, troubleshooting and company stories from the Hai Phong Tech team.',
     'blog.kicker' => 'Field notes',
     'blog.title' => 'Read fast, wire right',

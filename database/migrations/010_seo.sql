@@ -247,7 +247,7 @@ UPDATE `site_settings` SET `setting_value` = 'Hải Phòng Tech – Thiết bị
 UPDATE `site_settings` SET `setting_value` = 'Hai Phong Tech – Genuine automation hardware in Hai Phong' WHERE `setting_key` = 'seo_home_title_en';
 UPDATE `site_settings` SET `setting_value` = 'Hai Phong Tech – 海防正品工业自动化设备' WHERE `setting_key` = 'seo_home_title_zh';
 UPDATE `site_settings` SET `setting_value` = 'Hai Phong Tech – 하이퐁 정품 자동화 장비' WHERE `setting_key` = 'seo_home_title_ko';
-UPDATE `site_settings` SET `setting_value` = 'Giới thiệu Công Ty TNHH Hải Phòng Tech – hành trình từ 2018' WHERE `setting_key` = 'seo_intro_title_vi';
-UPDATE `site_settings` SET `setting_value` = 'About Hai Phong Tech Co., Ltd – our story since 2018' WHERE `setting_key` = 'seo_intro_title_en';
-UPDATE `site_settings` SET `setting_value` = '关于 Hai Phong Tech 有限责任公司 – 始于2018' WHERE `setting_key` = 'seo_intro_title_zh';
-UPDATE `site_settings` SET `setting_value` = 'Hai Phong Tech 소개 – 2018년부터' WHERE `setting_key` = 'seo_intro_title_ko';
+UPDATE `site_settings` SET `setting_value` = 'Giới thiệu công ty – hành trình tự động hóa từ 2018' WHERE `setting_key` = 'seo_intro_title_vi';
+UPDATE `site_settings` SET `setting_value` = 'About our company – in automation since 2018' WHERE `setting_key` = 'seo_intro_title_en';
+UPDATE `site_settings` SET `setting_value` = '公司介绍 – 2018年起深耕自动化' WHERE `setting_key` = 'seo_intro_title_zh';
+UPDATE `site_settings` SET `setting_value` = '회사 소개 – 2018년부터 자동화 전문' WHERE `setting_key` = 'seo_intro_title_ko';

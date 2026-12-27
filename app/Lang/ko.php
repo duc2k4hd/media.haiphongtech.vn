@@ -144,6 +144,8 @@ return [
     'pages.videos.brand' => '브랜드',
 
     'pages.solutions.title' => 'Hai Phong Tech의 6대 산업 솔루션',
+
+    'pages.solutions.seo_title' => '6대 산업 솔루션: 공급, 설치, 프로그래밍',
     'pages.solutions.sub' => '자재 공급부터 EPC 일괄 프로젝트까지: 분야를 선택해 공장의 과제, 사용 장비, 결과물을 확인하세요.',
     'pages.solutions.detail' => '자세히 보기',
     'pages.solutions.problem' => '공장의 과제',
@@ -155,7 +157,7 @@ return [
 
     'pages.brands.title' => '정품 유통 자동화 브랜드',
     'pages.brands.sub' => '100% 신품, CO/CQ 및 세금계산서 완비, 12개월 정품 보증.',
-    'pages.brand.seo_title' => ':brand 정품 유통 — Hai Phong Tech (베트남 하이퐁)',
+    'pages.brand.seo_title' => ':brand 정품 유통 – 베트남 하이퐁',
     'pages.brand.lines' => '재고 보유 제품군',
     'pages.brand.commit' => 'Hai Phong Tech의 약속',
     'pages.brand.videos' => ':brand 검증 영상',
@@ -203,7 +205,7 @@ return [
 
     // Nhịp sống HPT
     'nav.life' => '활동',
-    'life.meta_title' => '활동 – Hai Phong Tech의 음식, 여행, 파티',
+    'life.meta_title' => '활동 – 팀의 음식, 여행, 파티',
     'life.meta_description' => 'Hai Phong Tech 팀의 식사, 여행, 생일 파티와 업무 뒷이야기를 사진과 영상으로.',
     'life.kicker' => '센서 뒤의 사람들',
     'life.title_1' => '일할 땐 확실히.',
@@ -241,7 +243,7 @@ return [
 
     // Blog
     'nav.blog' => '블로그',
-    'blog.meta_title' => 'Hai Phong Tech 기술 블로그 – PLC, 센서, 인버터, 전원',
+    'blog.meta_title' => '기술 블로그 – PLC, 센서, 인버터, 전원',
     'blog.meta_description' => 'Hai Phong Tech 팀의 배선 가이드, 선정, 고장 진단, 회사 이야기.',
     'blog.kicker' => '현장 노트',
     'blog.title' => '빨리 읽고, 바르게 배선',
