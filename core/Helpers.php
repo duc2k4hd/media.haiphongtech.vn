@@ -132,10 +132,11 @@ function brand_name(): string
     return locale() === 'vi' ? 'Hải Phòng Tech' : 'Hai Phong Tech';
 }
 
-/** Tên website hiển thị theo ngôn ngữ (tiếng Việt lấy từ Cài đặt). */
+/** Tên thương hiệu của website theo ngôn ngữ, lấy từ Cài đặt trong admin. */
 function site_name(): string
 {
-    return locale() === 'vi' ? (string) \App\Models\Setting::get('site_name', 'Hải Phòng Tech Media') : brand_name() . ' Media';
+    $fallback = locale() === 'vi' ? \App\Models\Setting::get('site_name', 'Hải Phòng Tech Media') : brand_name() . ' Media';
+    return \App\Models\Setting::get('site_name_' . locale(), $fallback);
 }
 
 /** URL tương đương ở mọi ngôn ngữ (dùng cho hreflang và nút chuyển ngôn ngữ). @return array<string, string> */

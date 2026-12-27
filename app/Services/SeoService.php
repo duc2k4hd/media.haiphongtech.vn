@@ -91,8 +91,8 @@ final class SeoService
      */
     public static function title(string $title): string
     {
-        $brand = brand_name();
-        $names = '(?:Hải Phòng Tech|Hai Phong Tech|HPT)(?:\s+Media(?:\s+Lab)?)?';
+        $brand = site_name();
+        $names = '(?:' . preg_quote($brand, '/') . '|(?:Hải Phòng Tech|Hai Phong Tech|HPT)(?:\s+Media(?:\s+Lab)?)?)';
         $title = trim($title);
         $title = (string) preg_replace('/(?:\s*\|\s*' . $names . ')+\s*$/u', '', $title);
         $title = trim((string) preg_replace('/^' . $names . '\s*(?:[–—:|\-]\s*)/u', '', $title));

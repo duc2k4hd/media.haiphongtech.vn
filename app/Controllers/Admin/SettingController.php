@@ -25,7 +25,7 @@ final class SettingController extends AdminController
     public const FIELDS = [
         'general' => [
             'company_name' => ['Tên pháp lý', 'text', true], 'slogan' => ['Slogan', 'text', true],
-            'site_name' => ['Tên website', 'text'], 'tax_code' => ['Mã số thuế', 'text'], 'founded_year' => ['Năm thành lập', 'text'],
+            'site_name' => ['Tên thương hiệu (đuôi mọi tiêu đề trang)', 'text', true], 'tax_code' => ['Mã số thuế', 'text'], 'founded_year' => ['Năm thành lập', 'text'],
             'certification' => ['Chứng nhận', 'text'], 'website' => ['Website chính', 'url'],
         ],
         'contact' => [

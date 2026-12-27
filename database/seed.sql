@@ -2072,3 +2072,9 @@ UPDATE `site_settings` SET `setting_value` = 'Giới thiệu công ty – hành 
 UPDATE `site_settings` SET `setting_value` = 'About our company – in automation since 2018' WHERE `setting_key` = 'seo_intro_title_en';
 UPDATE `site_settings` SET `setting_value` = '公司介绍 – 2018年起深耕自动化' WHERE `setting_key` = 'seo_intro_title_zh';
 UPDATE `site_settings` SET `setting_value` = '회사 소개 – 2018년부터 자동화 전문' WHERE `setting_key` = 'seo_intro_title_ko';
+
+-- Tên thương hiệu
+INSERT IGNORE INTO `site_settings` (`setting_key`, `setting_value`, `setting_group`) VALUES ('site_name_vi', 'Hải Phòng Tech Media', 'general');
+INSERT IGNORE INTO `site_settings` (`setting_key`, `setting_value`, `setting_group`) VALUES ('site_name_en', 'Hai Phong Tech Media', 'general');
+INSERT IGNORE INTO `site_settings` (`setting_key`, `setting_value`, `setting_group`) VALUES ('site_name_zh', 'Hai Phong Tech Media', 'general');
+INSERT IGNORE INTO `site_settings` (`setting_key`, `setting_value`, `setting_group`) VALUES ('site_name_ko', 'Hai Phong Tech Media', 'general');
