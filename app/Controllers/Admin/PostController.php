@@ -39,6 +39,7 @@ final class PostController extends ResourceController
             'status'       => ['rules' => 'required|in:published,draft', 'label' => 'trạng thái'],
             'published_at' => ['rules' => 'max:20', 'label' => 'ngày đăng'],
             'is_featured'  => ['rules' => 'max:1', 'label' => 'nổi bật'],
+            'source_url'   => ['rules' => 'max:500', 'label' => 'link bài gốc'],
         ];
         foreach (locales() as $lang) {
             $code = strtoupper($lang);
@@ -64,6 +65,10 @@ final class PostController extends ResourceController
         $time = $data['published_at'] !== '' ? strtotime($data['published_at']) : false;
         $data['published_at'] = $time !== false ? date('Y-m-d H:i:s', $time) : ($existing['published_at'] ?? date('Y-m-d H:i:s'));
         $data['is_featured'] = $data['is_featured'] === '1' ? 1 : 0;
+        if ($data['source_url'] !== '' && !str_starts_with($data['source_url'], 'https://')) {
+            throw new RuntimeException('Link bài gốc phải bắt đầu bằng https://');
+        }
+        $data['source_url'] = $data['source_url'] === '' ? null : $data['source_url'];
 
         $cover = $this->imageInput('cover', $data['title_vi']);
         $data['cover_path'] = $cover['path'];

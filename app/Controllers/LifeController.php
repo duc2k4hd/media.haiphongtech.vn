@@ -13,6 +13,23 @@ defined('HPT_APP') or exit;
 /** Trang Hoạt động /{locale}/activities */
 final class LifeController extends Controller
 {
+    /**
+     * Trang chỉ toàn ảnh minh họa (assets/images/life) hoặc chưa có ảnh tải lên nào.
+     *
+     * @param list<array<string, mixed>> $moments
+     */
+    public static function onlyDemo(array $moments): bool
+    {
+        foreach ($moments as $moment) {
+            foreach (json_array($moment['images_json']) as $image) {
+                if (str_starts_with((string) $image['path'], 'uploads/')) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     public function index(): void
     {
         $moments = Cache::remember('page:life', static fn (): array => Moment::published());
@@ -64,6 +81,8 @@ final class LifeController extends Controller
                 'breadcrumbs' => [[lang('nav.life'), page_path('life')]],
                 'preload'     => $hero[0]['path'] ?? null,
                 'image'       => $hero[0]['path'] ?? '',
+                // Chưa có ảnh thật thì không cho lập chỉ mục trang toàn ảnh minh họa.
+                'robots'      => self::onlyDemo($moments) ? 'noindex, follow' : null,
             ],
         ]);
     }

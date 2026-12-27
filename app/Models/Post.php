@@ -22,7 +22,7 @@ final class Post extends Model
     protected const ORDER = 'published_at DESC, id DESC';
     protected const FILLABLE = [
         'slug', 'category', 'title_vi', 'title_en', 'title_zh', 'title_ko', 'excerpt_vi', 'excerpt_en', 'excerpt_zh', 'excerpt_ko',
-        'body_vi', 'body_en', 'body_zh', 'body_ko', 'cover_path', 'cover_w', 'cover_h', 'is_featured', 'status', 'published_at',
+        'body_vi', 'body_en', 'body_zh', 'body_ko', 'cover_path', 'cover_w', 'cover_h', 'is_featured', 'status', 'published_at', 'source_url',
     ];
 
     private const VISIBLE = "status = 'published' AND published_at <= NOW()";
@@ -32,7 +32,7 @@ final class Post extends Model
     {
         return self::db()->fetchAll(
             'SELECT id, slug, category, title_vi, title_en, title_zh, title_ko, excerpt_vi, excerpt_en, excerpt_zh, excerpt_ko,
-                    cover_path, cover_w, cover_h, is_featured, views, published_at, updated_at,
+                    cover_path, cover_w, cover_h, is_featured, views, published_at, updated_at, source_url,
                     CHAR_LENGTH(body_vi) AS length, COALESCE(body_en, \'\') <> \'\' AS has_en, COALESCE(body_zh, \'\') <> \'\' AS has_zh,
                     COALESCE(body_ko, \'\') <> \'\' AS has_ko
              FROM posts WHERE ' . self::VISIBLE . ' ORDER BY ' . self::ORDER . ' LIMIT ' . max(1, $limit)
@@ -60,6 +60,17 @@ final class Post extends Model
             }
         }
         return $paths;
+    }
+
+    /**
+     * Bản gốc ở website khác, khi Cài đặt yêu cầu khai báo canonical về đó (mặc định bật).
+     *
+     * @param array<string, mixed> $post
+     */
+    public static function canonicalSource(array $post): ?string
+    {
+        $source = (string) ($post['source_url'] ?? '');
+        return $source !== '' && Setting::get('seo_blog_canonical', '1') === '1' ? $source : null;
     }
 
     /** @return array<string, mixed>|null */

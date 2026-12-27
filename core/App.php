@@ -37,10 +37,23 @@ final class App
             (require HPT_ROOT . '/config/routes.php')($router);
             $router->dispatch(Request::method(), Request::path());
         } catch (HttpException $exception) {
+            if ($exception->status === 404 && ($target = $this->movedTo(Request::path())) !== null) {
+                header('Location: ' . url($target), true, 301);
+                return;
+            }
             $this->renderError($exception->status, $exception->getMessage());
         } catch (Throwable $exception) {
             $this->log($exception);
             $this->renderError(500, Config::get('app.debug') ? $exception::class . ': ' . $exception->getMessage() : '');
+        }
+    }
+
+    private function movedTo(string $path): ?string
+    {
+        try {
+            return \App\Models\Redirect::target($path);
+        } catch (Throwable) {
+            return null; // Chưa chạy migration thì vẫn trả 404 bình thường.
         }
     }
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\Setting;
 use App\Services\SeoService;
+use App\Services\ShareImage;
 use Core\View;
 
 defined('HPT_APP') or exit;
@@ -28,10 +29,13 @@ $script = match ($page) {
 };
 $extraFonts = $page === 'intro' ? '&family=Anton&family=Patrick+Hand' : '';
 $fonts = 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600' . $extraFonts . '&display=swap';
+$title = SeoService::title($title);
+$description = SeoService::description($description);
 $seo = (new SeoService())->head($meta, $title, $description);
 $info = locale_info();
 $ogType = (string) ($meta['og_type'] ?? 'website');
-$ogImageUrl = preg_match('#^https?://#', $ogImage) ? $ogImage : absolute_url('/' . ltrim($ogImage, '/'));
+$share = preg_match('#^https?://#', $ogImage) ? ['path' => $ogImage, 'w' => null, 'h' => null] : ShareImage::for($ogImage);
+$ogImageUrl = preg_match('#^https?://#', $share['path']) ? $share['path'] : absolute_url('/' . $share['path']);
 ?>
 <!DOCTYPE html>
 <html lang="<?= e($info['html']) ?>">
@@ -58,6 +62,15 @@ $ogImageUrl = preg_match('#^https?://#', $ogImage) ? $ogImage : absolute_url('/'
   <meta property="og:title" content="<?= e($title) ?>" />
   <meta property="og:description" content="<?= e($description) ?>" />
   <meta property="og:image" content="<?= e($ogImageUrl) ?>" />
+<?php if ($share['w'] !== null): ?>
+  <meta property="og:image:width" content="<?= (int) $share['w'] ?>" />
+  <meta property="og:image:height" content="<?= (int) $share['h'] ?>" />
+<?php endif; ?>
+  <meta property="og:image:alt" content="<?= e($title) ?>" />
+<?php if (!empty($meta['published'])): ?>
+  <meta property="article:published_time" content="<?= e($meta['published']) ?>" />
+  <meta property="article:modified_time" content="<?= e($meta['modified'] ?? $meta['published']) ?>" />
+<?php endif; ?>
   <meta property="og:locale" content="<?= e($info['og']) ?>" />
 <?php foreach (locales() as $code): ?>
 <?php if ($code !== locale() && isset($seo['hreflang'][locale_info($code)['hreflang']])): ?>

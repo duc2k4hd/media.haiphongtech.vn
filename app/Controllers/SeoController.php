@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Models\Brand;
+use App\Models\Moment;
 use App\Models\Post;
 use App\Models\Solution;
 use App\Models\Video;
@@ -38,16 +39,26 @@ final class SeoController extends Controller
     private function build(): string
     {
         $entries = [];
-        foreach (['home', 'intro', 'videos', 'solutions', 'brands', 'life', 'blogs'] as $page) {
+        $pages = ['home', 'intro', 'videos', 'solutions', 'brands', 'blogs'];
+        if (!LifeController::onlyDemo(Moment::published())) {
+            $pages[] = 'life';
+        }
+        foreach ($pages as $page) {
             $entries[] = [alternates($page), null];
         }
         foreach (Video::published([], 5000) as $video) {
+            if ((string) $video['video_url'] === '') {
+                continue;
+            }
             $entries[] = [alternates('video', $video), $video['updated_at'] ?? $video['created_at']];
         }
         foreach (Solution::published() as $solution) {
             $entries[] = [alternates('solution', $solution), $solution['updated_at'] ?? null];
         }
         foreach (Post::published() as $post) {
+            if (Post::canonicalSource($post) !== null) {
+                continue;
+            }
             $entries[] = [Post::alternatePaths($post), $post['updated_at']];
         }
         foreach (Brand::published() as $brand) {

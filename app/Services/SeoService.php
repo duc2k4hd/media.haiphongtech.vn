@@ -20,6 +20,11 @@ final class SeoService
     {
         $alternates = (array) ($meta['alternates'] ?? []);
         $canonical = isset($alternates[locale()]) ? absolute_url((string) $alternates[locale()]) : null;
+        // Bài lấy từ website khác: canonical trỏ về bản gốc, khi đó không khai báo hreflang.
+        if (!empty($meta['canonical'])) {
+            $canonical = (string) $meta['canonical'];
+            $alternates = [];
+        }
 
         $hreflang = [];
         foreach ($alternates as $code => $path) {
@@ -80,12 +85,43 @@ final class SeoService
         return ['canonical' => $canonical, 'hreflang' => $hreflang, 'x_default' => $xDefault, 'graph' => $graph];
     }
 
+    /** Tiêu đề quá dài: bỏ đuôi tên website trước, vẫn dài thì cắt ở ranh giới từ. */
+    public static function title(string $title): string
+    {
+        $title = trim($title);
+        if (mb_strlen($title) > 65) {
+            $title = trim((string) preg_replace('/\s*\|\s*[^|]*(?:Hải Phòng Tech|Hai Phong Tech|HPT)[^|]*$/u', '', $title)) ?: $title;
+        }
+        return self::clamp($title, 70);
+    }
+
+    public static function description(string $description): string
+    {
+        return self::clamp(trim((string) preg_replace('/\s+/u', ' ', $description)), 160);
+    }
+
+    private static function clamp(string $text, int $max): string
+    {
+        if (mb_strlen($text) <= $max) {
+            return $text;
+        }
+        $cut = mb_substr($text, 0, $max - 1);
+        $space = mb_strrpos($cut, ' ');
+        // Tiếng Trung/Nhật không có dấu cách: cắt thẳng.
+        if ($space !== false && $space > $max * 0.6) {
+            $cut = mb_substr($cut, 0, $space);
+        }
+        return rtrim($cut, " ,.;:–—-|") . '…';
+    }
+
     /** @return array<string, mixed> */
     private function organization(string $id): array
     {
         $phone = (string) preg_replace('/\D/', '', Setting::get('hotline_primary', '0866555212'));
         return [
-            '@type'         => 'Organization',
+            '@type'         => ['Organization', 'LocalBusiness'],
+            'image'         => absolute_url('/assets/images/factory.webp'),
+            'areaServed'    => ['Hải Phòng', 'Việt Nam'],
             '@id'           => $id,
             'name'          => Setting::localized('company_name', 'Công Ty TNHH Hải Phòng Tech'),
             'alternateName' => ['Hải Phòng Tech', 'Hai Phong Tech'],

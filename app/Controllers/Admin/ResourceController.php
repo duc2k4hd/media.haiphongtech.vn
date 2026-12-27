@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers\Admin;
 
+use App\Models\Redirect;
 use Core\Model;
 use Core\Request;
 use RuntimeException;
@@ -158,6 +159,19 @@ abstract class ResourceController extends AdminController
         ] + $this->formData(), $status);
     }
 
+    /** Đổi slug thì ghi chuyển hướng 301 từ URL cũ sang URL mới cho cả 4 ngôn ngữ. */
+    private function rememberMovedUrls(array $old, array $record): void
+    {
+        $page = ['posts' => 'post', 'videos' => 'video', 'solutions' => 'solution', 'brands' => 'brand'][$this->slug()] ?? null;
+        if ($page === null) {
+            return;
+        }
+        $new = $record + $old;
+        foreach (locales() as $code) {
+            Redirect::record(page_path($page, item_slug($old, $code), $code), page_path($page, item_slug($new, $code), $code));
+        }
+    }
+
     /** @param array<string, mixed>|null $existing */
     private function save(?array $existing): void
     {
@@ -172,6 +186,7 @@ abstract class ResourceController extends AdminController
                 } else {
                     $id = (int) $existing['id'];
                     $model::update($id, $record);
+                    $this->rememberMovedUrls($existing, $record);
                     $this->changed('update', $this->slug(), $id);
                 }
                 $this->respond('Đã lưu thành công.', '/admin/' . $this->slug() . "/{$id}/edit");

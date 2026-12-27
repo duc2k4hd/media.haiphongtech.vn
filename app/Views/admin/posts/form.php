@@ -46,6 +46,7 @@ $snippets = [
         <?= adm_input('published_at', 'Ngày đăng', $v('published_at') !== '' ? date('Y-m-d\TH:i', (int) strtotime((string) $v('published_at'))) : '', ['type' => 'datetime-local']) ?>
         <?= adm_input('slug', 'Slug tiếng Anh (/blog/…)', $v('slug'), ['maxlength' => 160, 'placeholder' => 'Tự sinh từ tiêu đề EN'], $err('slug')) ?>
         <?= adm_switch('is_featured', 'Bài nổi bật đầu trang', (int) $v('is_featured', 0) === 1) ?>
+        <?= adm_input('source_url', 'Link bài gốc (nếu đăng lại)', $v('source_url'), ['maxlength' => 500, 'placeholder' => 'https://…'], $err('source_url')) ?>
       </div>
       <div class="adm-card"><?= adm_image('cover', 'Ảnh bìa', $v('cover_path', null) ?: null) ?></div>
     </aside>

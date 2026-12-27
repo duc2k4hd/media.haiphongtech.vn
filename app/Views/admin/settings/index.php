@@ -88,6 +88,7 @@ $isAdmin = Auth::isAdmin();
 <?php if ($isAdmin): ?>
     <input type="hidden" name="cache_enabled_present" value="1">
     <?= adm_switch('cache_enabled', 'Bật Full-Page Cache', $cacheEnabled) ?>
+    <?= adm_switch('seo_blog_canonical', 'Bài đăng lại: khai báo canonical về bài gốc (tránh trùng nội dung với website chính)', ($values['seo_blog_canonical'] ?? '1') === '1') ?>
     <div class="adm-savebar"><span class="adm-savebar-hint adm-hide-sm">Ctrl + S để lưu</span><button type="submit" class="adm-btn adm-btn-primary">Lưu cài đặt</button></div>
 <?php else: ?>
     <p class="adm-muted">Chỉ quản trị viên (admin) được sửa cài đặt.</p>

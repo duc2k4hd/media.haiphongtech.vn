@@ -90,6 +90,8 @@ final class VideoController extends Controller
                 'alternates'  => alternates('video', $video),
                 'breadcrumbs' => [[lang('nav.videos'), page_path('videos')], [$title, page_path('video', item_slug($video))]],
                 'og_type'     => 'video.other',
+                // Chưa có video để phát thì trang quá mỏng, không lập chỉ mục.
+                'robots'      => $source === null ? 'noindex, follow' : null,
                 'image'       => $video['poster_path'],
                 'preload'     => $video['poster_path'],
                 'schema'      => $schema,

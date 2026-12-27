@@ -366,9 +366,18 @@ CREATE TABLE IF NOT EXISTS `posts` (
   `views` INT UNSIGNED NOT NULL DEFAULT 0,
   `status` ENUM('published','draft') NOT NULL DEFAULT 'draft',
   `published_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `source_url` VARCHAR(500) NULL,
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_posts_slug` (`slug`),
   KEY `idx_posts_list` (`status`, `published_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- SEO
+CREATE TABLE IF NOT EXISTS `redirects` (
+  `from_path` VARCHAR(190) NOT NULL,
+  `to_path` VARCHAR(190) NOT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`from_path`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

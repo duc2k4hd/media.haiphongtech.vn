@@ -47,6 +47,10 @@ final class PostFormatter
             };
 
             if (preg_match('/^(##|###)\s+(.+)$/u', $line, $m) === 1) {
+                // Chưa có mục lớn nào thì mục nhỏ được nâng lên, tránh nhảy từ H1 xuống H3.
+                if ($this->headings === []) {
+                    $m[1] = '##';
+                }
                 if ($m[1] === '##') {
                     $id = 'muc-' . (count($this->headings) + 1);
                     $this->headings[] = ['id' => $id, 'text' => str_replace('**', '', $m[2])];

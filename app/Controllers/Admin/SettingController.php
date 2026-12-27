@@ -87,6 +87,7 @@ final class SettingController extends AdminController
             }
         }
         if (array_key_exists('cache_enabled_present', $input)) {
+            Setting::put('seo_blog_canonical', ($input['seo_blog_canonical'] ?? '') === '1' ? '1' : '0', 'seo');
             Cache::setEnabled(($input['cache_enabled'] ?? '') === '1');
         }
         $this->changed('update', 'site_settings');

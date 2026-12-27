@@ -67,7 +67,7 @@ Sau khi cài, hãy thử `https://ten-mien/.env` và `https://ten-mien/database/
 
 ## Nâng cấp database đã cài
 
-Cài mới chỉ cần `schema.sql` + `seed.sql`. Database cài trước đó: import `database/migrations/004_home_content.sql`, `005_milestones.sql`, `006_hpt_life.sql`, `007_about_interactive.sql`, `008_blog.sql`, `009_blog_import.sql` (kèm thư mục `uploads/blog`)
+Cài mới chỉ cần `schema.sql` + `seed.sql`. Database cài trước đó: import `database/migrations/004_home_content.sql`, `005_milestones.sql`, `006_hpt_life.sql`, `007_about_interactive.sql`, `008_blog.sql`, `009_blog_import.sql` (kèm thư mục `uploads/blog`), `010_seo.sql`
 (khối danh mục thiết bị, thư viện video, tường hãng, giới thiệu, thêm FAQ) rồi bấm **Xóa Cache** trong admin.
 
 ## Email báo giá
