@@ -247,6 +247,8 @@
     const input = document.getElementById(id);
     const preview = document.getElementById(id + '-preview');
     input.value = path;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    if (!preview) return;
     preview.classList.toggle('is-empty', !path);
     preview.replaceChildren(path ? el('img', { src: url, alt: '', width: 160, height: 100 }) : el('span', { textContent: 'Chưa có ảnh' }));
     const file = input.parentElement.querySelector('input[type="file"]');
@@ -480,4 +482,28 @@
     if (modal === confirmBox) answer(false);
     else modal.hidden = true;
   }));
+})();
+
+/* Soạn bài viết: chèn cú pháp và ảnh vào đúng ô nội dung của ngôn ngữ đang mở */
+(function () {
+  'use strict';
+  const editor = document.querySelector('[data-post-editor]');
+  if (!editor) return;
+  const area = () => Array.from(editor.querySelectorAll('textarea[data-body]')).find((t) => !t.closest('[data-pane]').hidden);
+  const insert = (text) => {
+    const target = area();
+    if (!target) return;
+    const start = target.selectionStart;
+    target.setRangeText(text, start, target.selectionEnd, 'end');
+    target.focus();
+  };
+  editor.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-snippet]');
+    if (button) insert(button.dataset.snippet);
+  });
+  const picked = document.getElementById('post-insert');
+  picked.addEventListener('change', () => {
+    if (picked.value) insert('\n![Chú thích ảnh](' + picked.value + ')\n');
+    picked.value = '';
+  });
 })();

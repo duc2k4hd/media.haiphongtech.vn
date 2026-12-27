@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Models\Brand;
+use App\Models\Post;
 use App\Models\Solution;
 use App\Models\Video;
 use Core\Cache;
@@ -37,7 +38,7 @@ final class SeoController extends Controller
     private function build(): string
     {
         $entries = [];
-        foreach (['home', 'intro', 'videos', 'solutions', 'brands', 'life'] as $page) {
+        foreach (['home', 'intro', 'videos', 'solutions', 'brands', 'life', 'blogs'] as $page) {
             $entries[] = [alternates($page), null];
         }
         foreach (Video::published([], 5000) as $video) {
@@ -45,6 +46,9 @@ final class SeoController extends Controller
         }
         foreach (Solution::published() as $solution) {
             $entries[] = [alternates('solution', $solution), $solution['updated_at'] ?? null];
+        }
+        foreach (Post::published(5000) as $post) {
+            $entries[] = [alternates('post', $post), $post['updated_at']];
         }
         foreach (Brand::published() as $brand) {
             $entries[] = [alternates('brand', $brand), $brand['updated_at'] ?? null];

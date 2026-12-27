@@ -5,6 +5,7 @@ declare(strict_types=1);
 defined('HPT_APP') or exit;
 
 use App\Controllers\Admin;
+use App\Controllers\BlogController;
 use App\Controllers\BrandController;
 use App\Controllers\HomeController;
 use App\Controllers\IntroController;
@@ -30,6 +31,9 @@ return static function (Router $router): void {
         $router->get(page_path('brands', locale: $code), [BrandController::class, 'index']);
         $router->get(page_path('brand', '{slug}', $code), [BrandController::class, 'show']);
         $router->get(page_path('life', locale: $code), [LifeController::class, 'index']);
+        $router->get(page_path('blogs', locale: $code), [BlogController::class, 'index']);
+        $router->get(page_path('post', '{slug}', $code), [BlogController::class, 'show']);
+        $router->get("/{$code}/blog", [LocaleController::class, "blog_{$code}"]);
         $router->get("/{$code}/hpt-life", [LocaleController::class, "life_{$code}"]);
     }
 
@@ -60,6 +64,9 @@ return static function (Router $router): void {
     $router->get('/brands', [LocaleController::class, 'brands']);
     $router->get('/hpt-life', [LocaleController::class, 'life_vi']);
     $router->get('/activities', [LocaleController::class, 'life_vi']);
+    $router->get('/blogs', [LocaleController::class, 'blog_vi']);
+    $router->get('/blog', [LocaleController::class, 'blog_vi']);
+    $router->get('/blog/{slug}', [LocaleController::class, 'post']);
 
     // ===== API AJAX công khai =====
     $router->get('/api/csrf', [LeadController::class, 'token']);
@@ -99,6 +106,7 @@ return static function (Router $router): void {
         'products'     => Admin\ProductController::class,
         'milestones'   => Admin\MilestoneController::class,
         'moments'      => Admin\MomentController::class,
+        'posts'        => Admin\PostController::class,
     ] as $resource => $controller) {
         $router->get("/admin/{$resource}", [$controller, 'index'], $auth);
         $router->get("/admin/{$resource}/create", [$controller, 'create'], $auth);

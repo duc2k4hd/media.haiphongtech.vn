@@ -342,3 +342,33 @@ CREATE TABLE IF NOT EXISTS `moments` (
   PRIMARY KEY (`id`),
   KEY `idx_moments_list` (`status`, `sort_order`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `posts` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `slug` VARCHAR(160) NOT NULL,
+  `category` VARCHAR(20) NOT NULL DEFAULT 'guide',
+  `title_vi` VARCHAR(200) NOT NULL,
+  `title_en` VARCHAR(200) NULL,
+  `title_zh` VARCHAR(200) NULL,
+  `title_ko` VARCHAR(200) NULL,
+  `excerpt_vi` VARCHAR(400) NULL,
+  `excerpt_en` VARCHAR(400) NULL,
+  `excerpt_zh` VARCHAR(400) NULL,
+  `excerpt_ko` VARCHAR(400) NULL,
+  `body_vi` MEDIUMTEXT NULL,
+  `body_en` MEDIUMTEXT NULL,
+  `body_zh` MEDIUMTEXT NULL,
+  `body_ko` MEDIUMTEXT NULL,
+  `cover_path` VARCHAR(255) NULL,
+  `cover_w` INT UNSIGNED NULL,
+  `cover_h` INT UNSIGNED NULL,
+  `is_featured` TINYINT(1) NOT NULL DEFAULT 0,
+  `views` INT UNSIGNED NOT NULL DEFAULT 0,
+  `status` ENUM('published','draft') NOT NULL DEFAULT 'draft',
+  `published_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_posts_slug` (`slug`),
+  KEY `idx_posts_list` (`status`, `published_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

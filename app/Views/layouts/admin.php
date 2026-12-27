@@ -22,6 +22,7 @@ $menu = [
     ['/admin/products', 'products', 'Sản phẩm'],
     ['/admin/milestones', 'sections', 'Mốc theo năm'],
     ['/admin/moments', 'media', 'Hoạt động'],
+    ['/admin/posts', 'sections', 'Bài viết'],
     ['/admin/testimonials', 'testimonials', 'Đánh giá'],
     ['/admin/media', 'media', 'Thư viện Media'],
     ['/admin/settings', 'settings', 'Cài đặt'],
@@ -33,7 +34,7 @@ foreach ($menu as [$href, , $label]) {
     }
 }
 $commands = array_map(static fn (array $item): array => ['group' => 'Điều hướng', 'label' => $item[2], 'url' => url($item[0])], $menu);
-foreach (['videos' => 'Thêm video mới', 'solutions' => 'Thêm giải pháp', 'brands' => 'Thêm hãng', 'products' => 'Thêm sản phẩm', 'testimonials' => 'Thêm đánh giá', 'milestones' => 'Thêm mốc theo năm', 'moments' => 'Thêm hoạt động'] as $slug => $label) {
+foreach (['videos' => 'Thêm video mới', 'solutions' => 'Thêm giải pháp', 'brands' => 'Thêm hãng', 'products' => 'Thêm sản phẩm', 'testimonials' => 'Thêm đánh giá', 'milestones' => 'Thêm mốc theo năm', 'moments' => 'Thêm hoạt động', 'posts' => 'Viết bài mới'] as $slug => $label) {
     $commands[] = ['group' => 'Tạo mới', 'label' => $label, 'url' => url("/admin/{$slug}/create")];
 }
 $commands[] = ['group' => 'Thao tác', 'label' => 'Chuyển chế độ Sáng / Tối', 'action' => 'theme'];

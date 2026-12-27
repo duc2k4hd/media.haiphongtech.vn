@@ -110,6 +110,7 @@ function page_path(string $page, ?string $slug = null, ?string $locale = null): 
         'video'    => "/{$locale}/{$paths['video']}/{$slug}",
         'solution' => "/{$locale}/{$paths['solutions']}/{$slug}",
         'brand'    => "/{$locale}/{$paths['brands']}/{$slug}",
+        'post'     => "/{$locale}/{$paths['post']}/{$slug}",
         default    => "/{$locale}/{$paths[$page]}",
     };
 }
@@ -408,6 +409,7 @@ function page_stylesheets(string $page): array
 {
     $own = match ($page) {
         'home', 'intro', 'life' => $page,
+        'blogs', 'blog_detail'  => 'blog',
         default         => 'pages',
     };
     return ['assets/css/layout.css', "assets/css/{$own}.css"];

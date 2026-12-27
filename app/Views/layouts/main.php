@@ -22,6 +22,7 @@ $bodyClass = match ($page) {
 };
 $script = match ($page) {
     'home', 'intro', 'life'  => "assets/js/{$page}.js",
+    'blogs', 'blog_detail'   => 'assets/js/blog.js',
     'videos', 'video_detail', 'brands', 'brand_detail' => 'assets/js/pages.js',
     default                  => null,
 };

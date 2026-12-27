@@ -76,6 +76,31 @@ final class LocaleController extends Controller
         $this->permanent(page_path('life', locale: 'ko'));
     }
 
+    public function blog_vi(): void
+    {
+        $this->permanent(page_path('blogs', locale: 'vi'));
+    }
+
+    public function blog_en(): void
+    {
+        $this->permanent(page_path('blogs', locale: 'en'));
+    }
+
+    public function blog_zh(): void
+    {
+        $this->permanent(page_path('blogs', locale: 'zh'));
+    }
+
+    public function blog_ko(): void
+    {
+        $this->permanent(page_path('blogs', locale: 'ko'));
+    }
+
+    public function post(string $slug): void
+    {
+        $this->permanent(page_path('post', $slug, 'vi'));
+    }
+
     private function permanent(string $path): never
     {
         header('Cache-Control: public, max-age=3600');

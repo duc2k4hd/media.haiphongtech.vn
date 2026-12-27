@@ -75,7 +75,7 @@ final class LeadController extends Controller
     {
         $type = Request::input('type');
         $id = (int) Request::input('id');
-        if (!in_array($type, ['video', 'solution'], true) || $id <= 0) {
+        if (!in_array($type, ['video', 'solution', 'post'], true) || $id <= 0) {
             $this->json(['ok' => false], 422);
             return;
         }

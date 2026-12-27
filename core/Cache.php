@@ -56,6 +56,7 @@ final class Cache
             'giai-phap', 'solutions'            => 'solution',
             'thuong-hieu', 'brands'             => 'brand',
             'activities'                        => 'life',
+            'blogs', 'blog'                     => 'blog',
             default                             => 'misc',
         };
     }

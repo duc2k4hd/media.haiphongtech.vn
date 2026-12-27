@@ -13,9 +13,13 @@ final class Stat extends Model
 {
     protected const TABLE = 'daily_stats';
 
-    /** @param 'video'|'solution' $type */
+    /** @param 'video'|'solution'|'post' $type */
     public static function addView(string $type, int $id): bool
     {
+        // Bài viết chỉ đếm trên từng bài; daily_stats chỉ có video và giải pháp.
+        if ($type === 'post') {
+            return self::db()->run("UPDATE posts SET views = views + 1, updated_at = updated_at WHERE id = :id AND status = 'published'", ['id' => $id])->rowCount() > 0;
+        }
         $table = $type === 'video' ? 'videos' : 'solutions';
         $updated = self::db()->run("UPDATE {$table} SET views = views + 1 WHERE id = :id AND status = 'published'", ['id' => $id])->rowCount();
         if ($updated === 0) {
