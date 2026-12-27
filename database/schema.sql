@@ -295,3 +295,26 @@ CREATE TABLE IF NOT EXISTS `brand_products` (
   KEY `idx_brand_products_list` (`brand_id`, `status`, `sort_order`),
   CONSTRAINT `fk_brand_products_brand` FOREIGN KEY (`brand_id`) REFERENCES `brands` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `milestones` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `year` SMALLINT UNSIGNED NOT NULL,
+  `month` TINYINT UNSIGNED NULL,
+  `title_vi` VARCHAR(200) NOT NULL,
+  `title_en` VARCHAR(200) NULL,
+  `title_zh` VARCHAR(200) NULL,
+  `title_ko` VARCHAR(200) NULL,
+  `text_vi` TEXT NULL,
+  `text_en` TEXT NULL,
+  `text_zh` TEXT NULL,
+  `text_ko` TEXT NULL,
+  `images_json` TEXT NULL,
+  `video_urls` TEXT NULL,
+  `link_url` VARCHAR(500) NULL,
+  `sort_order` INT NOT NULL DEFAULT 0,
+  `status` ENUM('published','draft') NOT NULL DEFAULT 'published',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_milestones_list` (`status`, `year`, `sort_order`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

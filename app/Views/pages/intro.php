@@ -9,7 +9,7 @@ defined('HPT_APP') or exit;
 /** Trang giới thiệu: render các section đang bật theo đúng thứ tự trong CSDL. */
 $allowed = [
     'hero', 'stage', 'origin', 'timeline', 'bento', 'turning', 'structure', 'method', 'team', 'market',
-    'resilience', 'now', 'subbrand', 'lab', 'ecosystem', 'culture', 'solutions', 'gallery', 'partners', 'cta',
+    'resilience', 'now', 'subbrand', 'lab', 'ecosystem', 'culture', 'journal', 'solutions', 'gallery', 'partners', 'cta',
 ];
 $stylesPrinted = false;
 foreach ($sections as $section) {
@@ -24,6 +24,7 @@ foreach ($sections as $section) {
         'section'   => $section,
         'brands'    => $brands,
         'labVideos' => $labVideos,
+        'milestones' => $milestones,
     ]);
     if (!$stylesPrinted) {
         echo stylesheet_tags('intro');

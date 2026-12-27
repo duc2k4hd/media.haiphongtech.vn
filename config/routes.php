@@ -80,6 +80,7 @@ return static function (Router $router): void {
         'brands'       => Admin\BrandController::class,
         'testimonials' => Admin\TestimonialController::class,
         'products'     => Admin\ProductController::class,
+        'milestones'   => Admin\MilestoneController::class,
     ] as $resource => $controller) {
         $router->get("/admin/{$resource}", [$controller, 'index'], $auth);
         $router->get("/admin/{$resource}/create", [$controller, 'create'], $auth);

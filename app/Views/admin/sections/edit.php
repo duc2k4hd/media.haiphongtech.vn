@@ -24,7 +24,7 @@ $labels = [
     'rows' => 'Hàng ma trận', 'group' => 'Nhóm', 'col_left' => 'Cột trái', 'col_right' => 'Cột phải', 'upgrade_pills' => 'Nhãn nâng cấp',
     'upgrade_title' => 'Tiêu đề nâng cấp', 'upgrade_text' => 'Mô tả nâng cấp', 'more_heading' => 'Tiêu đề phụ',
     'button_explore' => 'Nút khám phá', 'button_contact' => 'Nút liên hệ',
-    'button_all' => 'Nút xem tất cả', 'button_quote' => 'Nút báo giá',
+    'button_all' => 'Nút xem tất cả', 'link_label' => 'Chữ của liên kết', 'button_quote' => 'Nút báo giá',
 ];
 // Các danh sách gắn với bố cục/ảnh cố định: chỉ sửa, không thêm bớt.
 $fixed = ['statements', 'blocks', 'cards', 'eras', 'ribbon', 'years', 'rows', 'stats', 'kpis'];
