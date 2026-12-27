@@ -68,6 +68,9 @@ $used = array_unique(array_column($posts, 'category'));
         <div class="haiphongtech_media_blog_row_img haiphongtech_media_layout_photo"><?= $cover($post) ?></div>
       </article>
 <?php endforeach; ?>
+<?php if ($number > 20): ?>
+      <button type="button" class="haiphongtech_media_blog_btn haiphongtech_media_blog_more" data-step="20"><?= e(lang('blog.more')) ?></button>
+<?php endif; ?>
       <p class="haiphongtech_media_blog_empty" hidden><?= e(lang('blog.empty')) ?></p>
     </section>
 

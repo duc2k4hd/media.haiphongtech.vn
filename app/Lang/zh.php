@@ -269,5 +269,6 @@ return [
     'blog.cat.guide' => '指南',
     'blog.cat.troubleshoot' => '故障排查',
     'blog.cat.product' => '设备',
+    'blog.more' => '加载更多',
     'blog.cat.company' => '公司动态',
 ];

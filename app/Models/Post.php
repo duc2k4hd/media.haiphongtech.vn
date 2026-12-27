@@ -28,14 +28,38 @@ final class Post extends Model
     private const VISIBLE = "status = 'published' AND published_at <= NOW()";
 
     /** Danh sách cho trang blog, không kèm thân bài. @return list<array<string, mixed>> */
-    public static function published(int $limit = 200): array
+    public static function published(int $limit = 5000): array
     {
         return self::db()->fetchAll(
             'SELECT id, slug, category, title_vi, title_en, title_zh, title_ko, excerpt_vi, excerpt_en, excerpt_zh, excerpt_ko,
                     cover_path, cover_w, cover_h, is_featured, views, published_at, updated_at,
-                    CHAR_LENGTH(body_vi) AS length
+                    CHAR_LENGTH(body_vi) AS length, COALESCE(body_en, \'\') <> \'\' AS has_en, COALESCE(body_zh, \'\') <> \'\' AS has_zh,
+                    COALESCE(body_ko, \'\') <> \'\' AS has_ko
              FROM posts WHERE ' . self::VISIBLE . ' ORDER BY ' . self::ORDER . ' LIMIT ' . max(1, $limit)
         );
+    }
+
+    /**
+     * Bài có bản viết cho ngôn ngữ này không. Tiếng Việt là bản gốc; ngôn ngữ khác chỉ hiện khi đã dịch,
+     * tránh đưa nội dung tiếng Việt vào URL ngôn ngữ khác.
+     *
+     * @param array<string, mixed> $post
+     */
+    public static function available(array $post, string $locale): bool
+    {
+        return $locale === 'vi' || (isset($post["has_{$locale}"]) ? (bool) $post["has_{$locale}"] : trim((string) ($post["body_{$locale}"] ?? '')) !== '');
+    }
+
+    /** @param array<string, mixed> $post @return array<string, string> đường dẫn theo các ngôn ngữ có bản viết */
+    public static function alternatePaths(array $post): array
+    {
+        $paths = [];
+        foreach (locales() as $code) {
+            if (self::available($post, $code)) {
+                $paths[$code] = page_path('post', (string) $post['slug'], $code);
+            }
+        }
+        return $paths;
     }
 
     /** @return array<string, mixed>|null */

@@ -46,7 +46,7 @@ final class PostController extends ResourceController
                 $rules["title_{$lang}"] = ['rules' => 'max:200', 'label' => "tiêu đề ({$code})"];
             }
             $rules["excerpt_{$lang}"] = ['rules' => 'max:400', 'label' => "mô tả ngắn ({$code})"];
-            $rules["body_{$lang}"] = ['rules' => 'max:40000', 'label' => "nội dung ({$code})"];
+            $rules["body_{$lang}"] = ['rules' => 'max:200000', 'label' => "nội dung ({$code})"];
         }
         return $rules;
     }

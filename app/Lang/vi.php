@@ -269,5 +269,6 @@ return [
     'blog.cat.guide' => 'Hướng dẫn',
     'blog.cat.troubleshoot' => 'Xử lý sự cố',
     'blog.cat.product' => 'Thiết bị',
+    'blog.more' => 'Xem thêm bài',
     'blog.cat.company' => 'Chuyện công ty',
 ];

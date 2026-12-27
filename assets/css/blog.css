@@ -184,3 +184,8 @@
   .haiphongtech_media_blog_page * { animation: none !important; transition: none !important; }
   .hpt_js .haiphongtech_media_blog_page [data-fx] { opacity: 1; transform: none; clip-path: none; }
 }
+.haiphongtech_media_blog_more { display: flex; margin: 24px auto 0; }
+.haiphongtech_media_blog_more[hidden] { display: none; }
+/* Ảnh bìa thường có chữ sẵn: làm mờ nhẹ để tiêu đề dễ đọc */
+.haiphongtech_media_blog_hero_img img { filter: blur(5px); transform: scale(1.04); }
+.haiphongtech_media_blog_hero_img { opacity: 0.35; }

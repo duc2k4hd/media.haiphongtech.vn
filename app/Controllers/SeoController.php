@@ -47,8 +47,8 @@ final class SeoController extends Controller
         foreach (Solution::published() as $solution) {
             $entries[] = [alternates('solution', $solution), $solution['updated_at'] ?? null];
         }
-        foreach (Post::published(5000) as $post) {
-            $entries[] = [alternates('post', $post), $post['updated_at']];
+        foreach (Post::published() as $post) {
+            $entries[] = [Post::alternatePaths($post), $post['updated_at']];
         }
         foreach (Brand::published() as $brand) {
             $entries[] = [alternates('brand', $brand), $brand['updated_at'] ?? null];

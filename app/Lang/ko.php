@@ -269,5 +269,6 @@ return [
     'blog.cat.guide' => '가이드',
     'blog.cat.troubleshoot' => '문제 해결',
     'blog.cat.product' => '장비',
+    'blog.more' => '더 보기',
     'blog.cat.company' => '회사 소식',
 ];

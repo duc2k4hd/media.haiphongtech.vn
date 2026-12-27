@@ -11,6 +11,12 @@ $title = tr($post, 'title');
 $url = absolute_url(page_path('post', $post['slug']));
 $zalo = phone_digits(Setting::get('zalo_support'));
 $hotline = Setting::get('hotline_primary', '0866 555 212');
+// Bài nhập từ website công ty thường có mô tả trùng đoạn mở đầu: khi đó không in lại.
+$normalize = static fn (string $text): string => mb_substr((string) preg_replace('/[^\p{L}\p{N}]+/u', '', $text), 0, 60);
+$intro = tr($post, 'excerpt');
+if ($intro !== '' && str_contains($normalize(html_entity_decode(strip_tags(mb_substr($content['html'], 0, 1500)))), $normalize($intro))) {
+    $intro = '';
+}
 ?>
 <div class="haiphongtech_media_blog_page" id="haiphongtech_media_blog_page">
   <div class="haiphongtech_media_blog_progress" id="haiphongtech_media_blog_progress"></div>
@@ -44,8 +50,8 @@ $hotline = Setting::get('hotline_primary', '0866 555 212');
       </aside>
 
       <div class="haiphongtech_media_blog_body">
-<?php if (tr($post, 'excerpt') !== ''): ?>
-        <p class="haiphongtech_media_blog_intro" data-fx="up"><?= e(tr($post, 'excerpt')) ?></p>
+<?php if ($intro !== ''): ?>
+        <p class="haiphongtech_media_blog_intro" data-fx="up"><?= e($intro) ?></p>
 <?php endif; ?>
         <?= $content['html'] ?>
         <div class="haiphongtech_media_blog_ask haiphongtech_media_blog_ask_wide" data-fx="zoom">

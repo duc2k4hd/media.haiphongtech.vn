@@ -30,31 +30,41 @@
   const buttons = all('.' + P + 'filters button');
   const posts = all('[data-post]');
   const empty = page.querySelector('.' + P + 'empty');
+  const more = page.querySelector('.' + P + 'more');
+  const step = Number(more?.dataset.step || 0) || Infinity;
+  let limit = step;
   let category = '';
   function filter() {
     const query = (search?.value || '').trim().toLowerCase();
     let shown = 0;
+    let rows = 0;
     posts.forEach((post) => {
       const feature = !post.dataset.search;
       const visible = (!category || post.dataset.cat === category) && (!query || (!feature && post.dataset.search.includes(query)));
-      post.hidden = !visible;
-      if (visible) {
-        shown += 1;
+      // Danh sách dài hiện theo từng đợt; bài nổi bật không tính vào đợt.
+      const overflow = visible && !feature && ++rows > limit;
+      post.hidden = !visible || overflow;
+      if (visible) shown += 1;
+      if (visible && !overflow && (category || query || rows > step)) {
         post.classList.add(P + 'in');
         post.querySelectorAll('[data-fx]').forEach((element) => element.classList.add(P + 'in'));
       }
     });
     if (empty) empty.hidden = shown > 0;
+    if (more) more.hidden = rows <= limit;
   }
+  more?.addEventListener('click', () => { limit += step; filter(); });
+  if (more) filter();
   buttons.forEach((button) => button.addEventListener('click', () => {
     category = button.dataset.cat;
+    limit = step;
     buttons.forEach((other) => {
       other.classList.toggle(P + 'on', other === button);
       other.setAttribute('aria-pressed', String(other === button));
     });
     filter();
   }));
-  search?.addEventListener('input', filter);
+  search?.addEventListener('input', () => { limit = step; filter(); });
 
   /* Cuộn: tiến độ đọc, ảnh trôi, mục lục, nút lên đầu trang */
   const progress = document.getElementById(P + 'progress');

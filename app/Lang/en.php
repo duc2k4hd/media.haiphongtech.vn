@@ -269,5 +269,6 @@ return [
     'blog.cat.guide' => 'Guides',
     'blog.cat.troubleshoot' => 'Troubleshooting',
     'blog.cat.product' => 'Hardware',
+    'blog.more' => 'Load more',
     'blog.cat.company' => 'Company',
 ];

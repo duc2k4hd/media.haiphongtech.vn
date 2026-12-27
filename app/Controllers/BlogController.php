@@ -48,6 +48,9 @@ final class BlogController extends Controller
     public function show(string $slug): void
     {
         $post = Post::publishedBySlug($slug) ?? $this->notFound();
+        if (!Post::available($post, locale())) {
+            $this->redirect(page_path('post', (string) $post['slug'], 'vi'), 302);
+        }
         $posts = $this->posts();
         $ids = array_map('intval', array_column($posts, 'id'));
         $at = (int) array_search((int) $post['id'], $ids, true);
@@ -72,7 +75,7 @@ final class BlogController extends Controller
             'meta'     => [
                 'title'       => $title . ' | ' . site_name(),
                 'description' => mb_substr(tr($post, 'excerpt'), 0, 160),
-                'alternates'  => alternates('post', $post),
+                'alternates'  => Post::alternatePaths($post),
                 'breadcrumbs' => [[lang('nav.blog'), page_path('blogs')], [$title, $path]],
                 'og_type'     => 'article',
                 'image'       => $post['cover_path'],
@@ -102,6 +105,7 @@ final class BlogController extends Controller
     /** @return list<array<string, mixed>> */
     private function posts(): array
     {
-        return Cache::remember('page:blogs', static fn (): array => Post::published());
+        $all = Cache::remember('page:blogs', static fn (): array => Post::published());
+        return array_values(array_filter($all, static fn (array $post): bool => Post::available($post, locale())));
     }
 }

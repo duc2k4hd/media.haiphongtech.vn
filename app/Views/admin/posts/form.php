@@ -35,7 +35,7 @@ $snippets = [
       <div data-pane="<?= $lang ?>"<?= $lang === 'vi' ? '' : ' hidden' ?> lang="<?= $lang ?>">
         <?= adm_input("title_{$lang}", "Tiêu đề ({$short})" . ($lang === 'vi' ? ' *' : ''), $v("title_{$lang}"), ['maxlength' => 200], $err("title_{$lang}")) ?>
         <?= adm_textarea("excerpt_{$lang}", "Mô tả ngắn ({$short})", $v("excerpt_{$lang}"), ['rows' => 2, 'maxlength' => 400], $err("excerpt_{$lang}")) ?>
-        <?= adm_textarea("body_{$lang}", "Nội dung ({$short})", $v("body_{$lang}"), ['rows' => 20, 'maxlength' => 40000, 'data-body' => $lang], $err("body_{$lang}")) ?>
+        <?= adm_textarea("body_{$lang}", "Nội dung ({$short})", $v("body_{$lang}"), ['rows' => 20, 'maxlength' => 200000, 'data-body' => $lang], $err("body_{$lang}")) ?>
       </div>
 <?php endforeach; ?>
     </div>
