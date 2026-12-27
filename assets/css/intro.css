@@ -1093,3 +1093,108 @@ body.haiphongtech_media_intro_body {
   .haiphongtech_media_intro_journal { padding: 40px 0; }
   .haiphongtech_media_intro_journal_item { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
 }
+
+/* ==================== Hiện theo hướng ==================== */
+.hpt_js [data-fx] { opacity: 0; transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1.2, 0.36, 1); }
+.hpt_js [data-fx="up"] { transform: translate3d(0, 56px, 0); }
+.hpt_js [data-fx="left"] { transform: translate3d(-44px, 0, 0); }
+.hpt_js [data-fx="right"] { transform: translate3d(44px, 0, 0); }
+.hpt_js [data-fx="zoom"] { transform: scale(0.7); }
+.hpt_js [data-fx].haiphongtech_media_intro_fx_in { opacity: 1; transform: rotate(var(--r, 0deg)); }
+
+/* Dấu năm kiểu đóng tem */
+.haiphongtech_media_intro_stamp { position: absolute; z-index: 3; left: 12px; bottom: 6px; font-family: 'Anton', 'Plus Jakarta Sans', sans-serif; font-size: clamp(34px, 5vw, 62px); line-height: 1; letter-spacing: 2px; color: #fff; text-shadow: 3px 3px 0 rgba(7, 18, 38, 0.65); pointer-events: none; }
+
+/* ==================== Góc dán ảnh ==================== */
+.haiphongtech_media_intro_scrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 44px; align-items: center; }
+.haiphongtech_media_intro_scrap_photos { position: relative; height: 470px; }
+.haiphongtech_media_intro_scrap_photo { position: absolute; border-radius: 16px; cursor: zoom-in; box-shadow: 0 18px 40px rgba(7, 18, 38, 0.2); }
+.haiphongtech_media_intro_scrap_1 { left: 0; top: 34%; width: 38%; height: 36%; --r: -5deg; }
+.haiphongtech_media_intro_scrap_2 { left: 30%; top: 0; width: 70%; height: 66%; --r: 2deg; }
+.haiphongtech_media_intro_scrap_3 { left: 18%; bottom: 0; width: 52%; height: 44%; --r: -2deg; z-index: 2; }
+.haiphongtech_media_intro_circled { position: relative; width: fit-content; max-width: 100%; padding: 26px 44px; margin-bottom: 6px; font-family: 'Patrick Hand', 'Be Vietnam Pro', cursive; font-size: 21px; line-height: 1.5; text-align: center; transform: rotate(-3deg); }
+.hpt_js .haiphongtech_media_intro_circled[data-fx] { opacity: 1; transform: rotate(-3deg); }
+.haiphongtech_media_intro_circled svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.haiphongtech_media_intro_circled path { fill: none; stroke: #f97316; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hpt_js .haiphongtech_media_intro_circled path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s ease 0.3s; }
+.hpt_js .haiphongtech_media_intro_circled.haiphongtech_media_intro_fx_in path { stroke-dashoffset: 0; }
+
+/* ==================== Chồng mốc ghim theo cuộn ==================== */
+.haiphongtech_media_intro_pile_section { padding: 70px 0; background: #f3f0fb; background: linear-gradient(180deg, #eef4ff, #f8f5ff); }
+.haiphongtech_media_intro_pile { max-width: 1000px; margin: 0 auto; }
+.haiphongtech_media_intro_pile_card { position: sticky; top: calc(92px + var(--i) * 13px); margin-bottom: 9vh; }
+.haiphongtech_media_intro_pile_inner { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 26px; min-height: 410px; padding: 16px; background: #fff; border: 1px solid rgba(11, 79, 217, 0.12); border-radius: 24px; box-shadow: 0 -8px 34px rgba(7, 18, 38, 0.14); transform-origin: center top; will-change: transform; }
+.haiphongtech_media_intro_pile_photos { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: 8px; min-height: 0; }
+.haiphongtech_media_intro_pile_photo { border-radius: 14px; cursor: zoom-in; min-height: 0; }
+.haiphongtech_media_intro_pile_photo:first-child { grid-row: span 2; }
+.haiphongtech_media_intro_pile_count_1 { grid-template-columns: minmax(0, 1fr); }
+.haiphongtech_media_intro_pile_count_2 .haiphongtech_media_intro_pile_photo:nth-child(2) { grid-row: span 2; }
+.haiphongtech_media_intro_pile_text { align-self: center; padding-right: 10px; min-width: 0; }
+.haiphongtech_media_intro_pile_date { display: inline-block; padding: 3px 12px; border-radius: 999px; background: #0b4fd9; color: #fff; font-size: 13px; font-weight: 600; }
+.haiphongtech_media_intro_pile_text h3 { margin: 12px 0 10px; font-size: clamp(20px, 2.3vw, 28px); font-weight: 600; line-height: 1.35; color: #0f172a; }
+.haiphongtech_media_intro_pile_text p { font-size: 15px; color: #334155; }
+.haiphongtech_media_intro_pile_links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.haiphongtech_media_intro_pile_links > * { padding: 7px 14px; border-radius: 999px; background: #0f172a; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+/* ==================== Quạt ảnh Hiện tại ==================== */
+.haiphongtech_media_intro_fan { position: relative; display: flex; gap: 4px; min-width: 0; height: 100%; min-height: 240px; border-radius: 16px; overflow: hidden; grid-column: span 2; }
+.haiphongtech_media_intro_era_strip:has(.haiphongtech_media_intro_fan) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.haiphongtech_media_intro_fan_slice { flex: 1 1 0; min-width: 0; height: 100%; border-radius: 8px; border: 2px solid #fff; cursor: pointer; transition: flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.haiphongtech_media_intro_fan_open { flex-grow: 9; }
+.haiphongtech_media_intro_fan .haiphongtech_media_intro_era_label { z-index: 3; pointer-events: none; }
+
+/* ==================== Tường ảnh ==================== */
+.haiphongtech_media_intro_wall_section { padding: 26px 0; overflow: hidden; background: #f5f0ff; }
+.haiphongtech_media_intro_wall_dark { background: linear-gradient(160deg, #0b3a9c, #3b1d8f); }
+.haiphongtech_media_intro_wall_plain { background: #fff; }
+.haiphongtech_media_intro_wall_wrap { max-width: 1500px; margin: 0 auto; padding: 0 16px; }
+.haiphongtech_media_intro_wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.haiphongtech_media_intro_wall_col { display: flex; flex-direction: column; gap: 16px; min-width: 0; will-change: transform; }
+.haiphongtech_media_intro_wall_photo { width: 100%; border-radius: 16px; cursor: zoom-in; box-shadow: 0 12px 26px rgba(7, 18, 38, 0.12); }
+.haiphongtech_media_intro_wall_photo img { transition: transform 0.6s ease; }
+.haiphongtech_media_intro_wall_photo:hover img { transform: scale(1.09); }
+.haiphongtech_media_intro_wall_tall { aspect-ratio: 3 / 4; }
+.haiphongtech_media_intro_wall_wide { aspect-ratio: 4 / 3; }
+.haiphongtech_media_intro_wall_square { aspect-ratio: 1; }
+.haiphongtech_media_intro_wall_text { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-height: 250px; padding: 24px 20px; border-radius: 16px; color: #fff; font-size: 17px; font-weight: 600; line-height: 1.55; }
+.haiphongtech_media_intro_wall_text b { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 44px; line-height: 1.1; }
+.haiphongtech_media_intro_wall_tone_0 { background: #6d28d9; }
+.haiphongtech_media_intro_wall_tone_1 { background: #c2410c; }
+.haiphongtech_media_intro_wall_tone_2 { background: #0369a1; }
+.haiphongtech_media_intro_wall_tone_3 { background: #be185d; }
+
+/* ==================== Năm lớn ==================== */
+.haiphongtech_media_intro_big_2026 { font-family: 'Anton', 'Plus Jakarta Sans', sans-serif; font-size: clamp(90px, 19vw, 240px) !important; line-height: 1.05; letter-spacing: 4px; font-variant-numeric: tabular-nums; }
+.haiphongtech_media_intro_turning_year { font-family: 'Anton', 'Plus Jakarta Sans', sans-serif; font-size: clamp(70px, 12vw, 150px) !important; line-height: 1.05; font-variant-numeric: tabular-nums; }
+
+/* ==================== Xem ảnh lớn ==================== */
+.haiphongtech_media_intro_zoom { width: 100%; height: 100%; max-width: 100%; max-height: 100%; border: 0; padding: 16px; background: rgba(5, 10, 26, 0.95); color: #fff; }
+.haiphongtech_media_intro_zoom[open] { display: flex; align-items: center; justify-content: center; }
+.haiphongtech_media_intro_zoom figure { text-align: center; }
+.haiphongtech_media_intro_zoom img { max-width: 100%; max-height: 82vh; width: auto; height: auto; min-width: min(420px, 90vw); object-fit: contain; border-radius: 12px; }
+.haiphongtech_media_intro_zoom button { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+@media (max-width: 900px) {
+  .haiphongtech_media_intro_scrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .haiphongtech_media_intro_scrap_photos { height: 340px; }
+  .haiphongtech_media_intro_pile_inner { grid-template-columns: minmax(0, 1fr); gap: 12px; min-height: 0; padding: 12px; }
+  .haiphongtech_media_intro_pile_photos { height: 210px; }
+  .haiphongtech_media_intro_pile_text { padding: 0 4px 6px; }
+  .haiphongtech_media_intro_pile_card { top: calc(72px + var(--i) * 9px); }
+  .haiphongtech_media_intro_wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .haiphongtech_media_intro_wall_col { display: contents; }
+  .haiphongtech_media_intro_wall_text { min-height: 0; aspect-ratio: 1; padding: 14px; font-size: 14px; }
+  .haiphongtech_media_intro_wall_text b { font-size: 30px; }
+  .haiphongtech_media_intro_wall_photo { aspect-ratio: 1; }
+  .haiphongtech_media_intro_era_strip:has(.haiphongtech_media_intro_fan) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .haiphongtech_media_intro_fan { height: 220px; }
+}
+@media (max-height: 620px) { .haiphongtech_media_intro_pile_card { position: static; } }
+@media (prefers-reduced-motion: reduce) { .hpt_js [data-fx] { opacity: 1; transform: none; } .hpt_js .haiphongtech_media_intro_circled path { stroke-dashoffset: 0; } }
+.haiphongtech_media_intro_fan { height: auto; align-self: stretch; }
+.haiphongtech_media_intro_fan_slice .haiphongtech_media_layout_photo_img { object-position: center 70%; }
+.haiphongtech_media_intro_fan::after { content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 58%; background: linear-gradient(180deg, transparent, rgba(7, 18, 38, 0.92)); pointer-events: none; }
+.haiphongtech_media_intro_scrap_2 .haiphongtech_media_intro_stamp { top: 10px; bottom: auto; left: auto; right: 14px; }
+.haiphongtech_media_intro_scrap_photo .haiphongtech_media_layout_photo_img { object-position: center 65%; }
+.haiphongtech_media_intro_origin_section { overflow: hidden; }
+.haiphongtech_media_intro_scrap_copy { min-width: 0; }

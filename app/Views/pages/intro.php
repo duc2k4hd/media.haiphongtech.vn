@@ -31,3 +31,8 @@ foreach ($sections as $section) {
         $stylesPrinted = true;
     }
 }
+?>
+  <dialog class="haiphongtech_media_intro_zoom" id="haiphongtech_media_intro_zoom">
+    <button type="button" aria-label="<?= e(lang('modal.close')) ?>">✕</button>
+    <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="900" height="900"><figcaption></figcaption></figure>
+  </dialog>

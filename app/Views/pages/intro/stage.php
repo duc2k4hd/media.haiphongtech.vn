@@ -38,7 +38,17 @@ $images = $section['images'];
       <p class="haiphongtech_media_intro_stage_quote haiphongtech_media_intro_reveal"><?= rich($data['quote'] ?? '', 'intro') ?></p>
 
       <div class="haiphongtech_media_intro_era_strip haiphongtech_media_intro_reveal">
-<?php foreach (array_values((array) ($data['eras'] ?? [])) as $index => $era): ?>
+<?php
+$eras = array_values((array) ($data['eras'] ?? []));
+$now = array_pop($eras);
+$fan = [];
+foreach ($images as $slot => $image) {
+    if ($slot === 'era_3' || str_starts_with((string) $slot, 'now_')) {
+        $fan[] = $image;
+    }
+}
+?>
+<?php foreach ($eras as $index => $era): ?>
         <div class="haiphongtech_media_intro_era_item haiphongtech_media_layout_photo<?= $index === 0 ? ' haiphongtech_media_intro_crop_left' : '' ?>">
           <?= photo($images['era_' . ($index + 1)] ?? null, (string) ($era['text'] ?? '')) ?>
           <div class="haiphongtech_media_intro_era_label">
@@ -47,6 +57,17 @@ $images = $section['images'];
           </div>
         </div>
 <?php endforeach; ?>
+<?php if ($now !== null && $fan !== []): ?>
+        <div class="haiphongtech_media_intro_fan" data-fan>
+<?php foreach ($fan as $index => $image): ?>
+          <button type="button" class="haiphongtech_media_intro_fan_slice haiphongtech_media_layout_photo<?= $index === intdiv(count($fan), 2) ? ' haiphongtech_media_intro_fan_open' : '' ?>" aria-label="<?= e($now['year'] . ' ' . ($index + 1)) ?>"><?= photo($image, (string) ($now['text'] ?? '')) ?></button>
+<?php endforeach; ?>
+          <div class="haiphongtech_media_intro_era_label">
+            <span class="haiphongtech_media_intro_era_year"><?= e($now['year'] ?? '') ?></span>
+            <span class="haiphongtech_media_intro_era_desc"><?= e($now['text'] ?? '') ?></span>
+          </div>
+        </div>
+<?php endif; ?>
       </div>
     </div>
   </section>
