@@ -40,11 +40,8 @@ $hotline = Setting::get('hotline_primary', '0866 555 212');
   <header class="haiphongtech_media_layout_header" id="haiphongtech_media_layout_header">
     <div class="haiphongtech_media_layout_container haiphongtech_media_layout_header_inner">
       <a href="<?= e(page_url('home')) ?>" class="haiphongtech_media_layout_logo">
-        <span class="haiphongtech_media_layout_logo_mark">HPT</span>
-        <span class="haiphongtech_media_layout_logo_text">
-          <span class="haiphongtech_media_layout_logo_name"><?= e(brand_name()) ?></span>
-          <span class="haiphongtech_media_layout_logo_sub">MEDIA.HAIPHONGTECH.VN</span>
-        </span>
+<?php $logo = brand_image('logo'); ?>
+        <img class="haiphongtech_media_layout_logo_img" src="<?= e(asset($logo['path'])) ?>" width="<?= $logo['w'] ?>" height="<?= $logo['h'] ?>" alt="<?= e(site_name()) ?>" />
       </a>
       <nav class="haiphongtech_media_layout_nav" aria-label="<?= e(lang('nav.label')) ?>">
 <?php foreach ($navigation as $item): ?>

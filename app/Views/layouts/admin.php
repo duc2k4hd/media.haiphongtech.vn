@@ -60,7 +60,7 @@ $json = static fn (mixed $value): string => (string) json_encode($value, JSON_UN
   <meta name="robots" content="noindex, nofollow" />
   <meta name="csrf-token" content="<?= e(Csrf::token()) ?>" />
   <title><?= e($title ?? 'Quản trị') ?> · HPT Admin</title>
-  <link rel="icon" href="<?= e(asset('assets/images/favicon.svg')) ?>" type="image/svg+xml" />
+  <link rel="icon" href="<?= e(asset(brand_image('favicon')['path'])) ?>" type="<?= e(brand_image('favicon')['type']) ?>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -77,7 +77,7 @@ $json = static fn (mixed $value): string => (string) json_encode($value, JSON_UN
 <body data-base="<?= e(url('/')) ?>"<?php if (!empty($flash)): ?> data-flash="<?= e($flash['message']) ?>" data-flash-type="<?= e($flash['type']) ?>"<?php endif; ?>>
   <aside class="adm-sidebar" id="adm-sidebar">
     <a class="adm-brand" href="<?= e(url('/admin')) ?>">
-      <span class="adm-brand-mark">HPT</span>
+      <img class="adm-brand-mark" src="<?= e(asset(brand_image('favicon')['path'])) ?>" width="32" height="32" alt="">
       <span class="adm-brand-text"><strong>Hải Phòng Tech</strong><small>Media Admin</small></span>
     </a>
     <nav class="adm-nav" aria-label="Phân hệ quản trị">

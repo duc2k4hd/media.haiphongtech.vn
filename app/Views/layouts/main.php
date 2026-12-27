@@ -87,7 +87,9 @@ $ogImageUrl = preg_match('#^https?://#', $share['path']) ? $share['path'] : abso
 <?php endforeach; ?>
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0b4fd9" />
-  <link rel="icon" href="<?= e(asset('assets/images/favicon.svg')) ?>" type="image/svg+xml" />
+<?php $favicon = brand_image('favicon'); ?>
+  <link rel="icon" href="<?= e(asset($favicon['path'])) ?>" type="<?= e($favicon['type']) ?>" />
+  <link rel="apple-touch-icon" href="<?= e(asset($favicon['path'])) ?>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="<?= e($fonts) ?>" rel="stylesheet" />

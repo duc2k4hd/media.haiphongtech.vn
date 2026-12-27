@@ -545,3 +545,6 @@ body.haiphongtech_media_home_body {
   .haiphongtech_media_home_brands { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 30%; grid-template-rows: repeat(3, 62px); overflow-x: auto; margin: 0 -20px; padding: 0 20px 8px; scrollbar-width: none; }
   .haiphongtech_media_home_brand { height: 62px; }
 }
+
+/* Khối đang chờ trượt vào từ bên phải không được làm trang rộng hơn màn hình */
+#haiphongtech_media_home_lab { overflow-x: clip; }

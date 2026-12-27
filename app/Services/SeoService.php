@@ -133,7 +133,7 @@ final class SeoService
             'name'          => Setting::localized('company_name', 'Công Ty TNHH Hải Phòng Tech'),
             'alternateName' => ['Hải Phòng Tech', 'Hai Phong Tech'],
             'url'           => Setting::get('website', 'https://haiphongtech.vn'),
-            'logo'          => absolute_url('/assets/images/favicon.svg'),
+            'logo'          => absolute_url('/' . brand_image('logo')['path']),
             'taxID'         => Setting::get('tax_code'),
             'foundingDate'  => Setting::get('founded_year'),
             'email'         => Setting::get('email_primary'),

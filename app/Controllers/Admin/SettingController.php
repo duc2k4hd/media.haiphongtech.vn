@@ -25,6 +25,7 @@ final class SettingController extends AdminController
     public const FIELDS = [
         'general' => [
             'company_name' => ['Tên pháp lý', 'text', true], 'slogan' => ['Slogan', 'text', true],
+            'logo_path' => ['Logo đầu trang (nên dùng logo ngang, nền trắng hoặc trong suốt)', 'image'], 'favicon_path' => ['Favicon (ảnh vuông, hiện trên tab trình duyệt)', 'image'],
             'site_name' => ['Tên thương hiệu (đuôi mọi tiêu đề trang)', 'text', true], 'tax_code' => ['Mã số thuế', 'text'], 'founded_year' => ['Năm thành lập', 'text'],
             'certification' => ['Chứng nhận', 'text'], 'website' => ['Website chính', 'url'],
         ],
@@ -75,6 +76,14 @@ final class SettingController extends AdminController
         foreach (self::FIELDS as $group => $fields) {
             foreach ($fields as $name => $field) {
                 [$label, $type] = $field;
+                if ($type === 'image') {
+                    $error = $this->saveBrandImage($name, $group);
+                    if ($error !== null) {
+                        $this->respond("{$label}: {$error}", '/admin/settings', false);
+                        return;
+                    }
+                    continue;
+                }
                 $keys = empty($field[2]) ? [$name] : array_map(static fn (string $lang): string => "{$name}_{$lang}", locales());
                 foreach ($keys as $key) {
                     if (!array_key_exists($key, $input)) {
@@ -105,6 +114,24 @@ final class SettingController extends AdminController
         }
         $this->changed('update', 'site_settings');
         $this->respond('Đã lưu cài đặt.', '/admin/settings');
+    }
+
+    /** Lưu logo/favicon: tải tệp mới, chọn từ thư viện, hoặc bỏ để dùng ảnh mặc định. */
+    private function saveBrandImage(string $name, string $group): ?string
+    {
+        $upload = $_FILES[$name . '_file'] ?? null;
+        $hasUpload = is_array($upload) && (int) ($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+        // Không gửi trường này, hoặc giữ nguyên đường dẫn đang dùng: không đổi gì.
+        if (!$hasUpload && (!array_key_exists($name, Request::all()) || Request::input($name) === Setting::get($name))) {
+            return null;
+        }
+        try {
+            $image = $this->imageInput($name, 'Hải Phòng Tech');
+        } catch (RuntimeException $exception) {
+            return $exception->getMessage();
+        }
+        Setting::put($name, (string) ($image['path'] ?? ''), $group);
+        return null;
     }
 
     public function updateMail(): void

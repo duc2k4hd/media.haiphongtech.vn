@@ -65,6 +65,29 @@ function media_url(?string $path): string
     return preg_match('#^https://#i', $path) ? $path : '';
 }
 
+/**
+ * Logo hoặc favicon đang dùng (đổi được trong Cài đặt), kèm kích thước thật để không nhảy bố cục.
+ *
+ * @param 'logo'|'favicon' $kind
+ * @return array{path: string, w: int, h: int, type: string}
+ */
+function brand_image(string $kind): array
+{
+    $default = $kind === 'logo' ? 'assets/images/logo.webp' : 'assets/images/favicon.png';
+    $path = ltrim(\App\Models\Setting::get($kind . '_path', $default), '/');
+    if (preg_match('#^(assets|uploads)/[A-Za-z0-9_\-./]+$#', $path) !== 1 || str_contains($path, '..') || !is_file(HPT_ROOT . '/' . $path)) {
+        $path = $default;
+    }
+    $size = @getimagesize(HPT_ROOT . '/' . $path);
+    $svg = str_ends_with(strtolower($path), '.svg');
+    return [
+        'path' => $path,
+        'w'    => $size[0] ?? ($kind === 'logo' ? 240 : 192),
+        'h'    => $size[1] ?? ($kind === 'logo' ? 48 : 192),
+        'type' => $svg ? 'image/svg+xml' : (string) ($size['mime'] ?? 'image/png'),
+    ];
+}
+
 /** @return list<string> Mã ngôn ngữ được hỗ trợ. */
 function locales(): array
 {

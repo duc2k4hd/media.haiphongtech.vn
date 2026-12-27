@@ -25,6 +25,7 @@ h1, h2, h3, strong, th, b { font-weight: 600; }
 .adm-sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar); background: var(--card); border-right: 1px solid var(--line); display: flex; flex-direction: column; z-index: 40; }
 .adm-brand { display: flex; align-items: center; gap: 10px; height: var(--top); padding: 0 12px; border-bottom: 1px solid var(--line); }
 .adm-brand-mark { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #0b4fd9, #0ea5e9); color: #fff; font-size: 12.5px; font-weight: 600; display: grid; place-items: center; flex-shrink: 0; }
+img.adm-brand-mark { object-fit: contain; background: #fff; border-radius: 50%; }
 .adm-brand-text { display: flex; flex-direction: column; line-height: 1.25; white-space: nowrap; }
 .adm-brand-text small { font-size: 11px; color: var(--muted); }
 .adm-nav { padding: 8px; display: flex; flex-direction: column; gap: 1px; overflow-y: auto; flex: 1; }

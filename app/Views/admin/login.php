@@ -15,7 +15,7 @@ require_once HPT_ROOT . '/app/Views/admin/partials/fields.php';
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Đăng nhập · HPT Admin</title>
-  <link rel="icon" href="<?= e(asset('assets/images/favicon.svg')) ?>" type="image/svg+xml" />
+  <link rel="icon" href="<?= e(asset(brand_image('favicon')['path'])) ?>" type="<?= e(brand_image('favicon')['type']) ?>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -25,7 +25,7 @@ require_once HPT_ROOT . '/app/Views/admin/partials/fields.php';
 <body>
   <main class="adm-login">
     <form class="adm-card" method="post" action="<?= e(url('/admin/login')) ?>">
-      <span class="adm-brand-mark">HPT</span>
+      <img class="adm-brand-mark" src="<?= e(asset(brand_image('favicon')['path'])) ?>" width="32" height="32" alt="">
       <h1>Đăng nhập quản trị</h1>
       <p class="adm-muted" style="margin-bottom:18px;">Hải Phòng Tech Media</p>
 <?php if ($error !== ''): ?>

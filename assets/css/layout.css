@@ -59,6 +59,10 @@ img { max-width: 100%; }
 .haiphongtech_media_layout_header.haiphongtech_media_layout_scrolled { background: rgba(255, 255, 255, 0.98); box-shadow: 0 10px 30px rgba(7, 18, 38, 0.08); }
 .haiphongtech_media_layout_header_inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 68px; }
 .haiphongtech_media_layout_logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.haiphongtech_media_layout_logo_img { display: block; width: auto; height: 38px; max-width: 232px; object-fit: contain; }
+@media (max-width: 1190px) { .haiphongtech_media_layout_logo_img { height: 30px; max-width: 176px; } }
+@media (max-width: 1024px) { .haiphongtech_media_layout_logo_img { height: 36px; max-width: 220px; } }
+@media (max-width: 370px) { .haiphongtech_media_layout_logo_img { height: 28px; max-width: 168px; } }
 .haiphongtech_media_layout_logo_mark {
   width: 36px; height: 36px; border-radius: 10px;
   background: linear-gradient(135deg, var(--hptl-blue), var(--hptl-cyan));
@@ -302,3 +306,18 @@ body.haiphongtech_media_intro_body .haiphongtech_media_layout_submit:hover { tra
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Đầu trang: logo ngang + nhiều mục menu cần khung rộng hơn nội dung */
+.haiphongtech_media_layout_header_inner { max-width: 1400px; }
+.haiphongtech_media_layout_nav_link { white-space: nowrap; }
+@media (max-width: 1420px) {
+  .haiphongtech_media_layout_hotline_pill { display: none; }
+  .haiphongtech_media_layout_nav_link { padding: 7px 8px; font-size: 13px; }
+  .haiphongtech_media_layout_logo_img { height: 32px; max-width: 194px; }
+}
+@media (max-width: 1190px) {
+  .haiphongtech_media_layout_nav { display: none; }
+  .haiphongtech_media_layout_burger { display: inline-flex; }
+  .haiphongtech_media_layout_logo_img { height: 36px; max-width: 220px; }
+}
+@media (max-width: 370px) { .haiphongtech_media_layout_logo_img { height: 28px; max-width: 168px; } }

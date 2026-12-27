@@ -58,7 +58,7 @@ $isAdmin = Auth::isAdmin();
     </div>
   </form>
 <?php endif; ?>
-  <form class="adm-card<?= $mail !== null ? ' adm-mt' : '' ?>" method="post" action="<?= e(url('/admin/settings')) ?>" data-save>
+  <form class="adm-card<?= $mail !== null ? ' adm-mt' : '' ?>" method="post" action="<?= e(url('/admin/settings')) ?>" enctype="multipart/form-data" data-save>
     <?= Csrf::field() ?>
 <?php foreach (SettingController::FIELDS as $group => $fields): ?>
     <fieldset class="adm-group" id="set-<?= e($group) ?>"<?= $isAdmin ? '' : ' disabled' ?>><legend><?= e($groups[$group]) ?></legend>
@@ -78,6 +78,8 @@ $isAdmin = Auth::isAdmin();
           </label>
 <?php endforeach; ?>
         </div>
+<?php elseif ($type === 'image'): ?>
+        <?= adm_image($name, $label, ($values[$name] ?? '') !== '' ? $values[$name] : null) ?>
 <?php elseif ($type === 'gtm'): ?>
         <?= adm_input($name, $label, $values[$name] ?? '', ['maxlength' => 1000, 'placeholder' => 'GTM-XXXXXXX', 'autocomplete' => 'off', 'spellcheck' => 'false'], null, 'Dán mã rồi bấm Lưu là chạy ngay trên mọi trang. Để trống để tắt.') ?>
 <?php else: ?>
