@@ -31,7 +31,7 @@ final class LocaleController extends Controller
     public function video(string $slug): void
     {
         $video = Video::publishedBySlug($slug) ?? $this->notFound();
-        $this->permanent(page_path('video', (string) $video['slug'], 'vi'));
+        $this->permanent(page_path('video', item_slug($video, 'vi'), 'vi'));
     }
 
     public function solutions(): void
@@ -42,7 +42,7 @@ final class LocaleController extends Controller
     public function solution(string $slug): void
     {
         $solution = Solution::publishedBySlug($slug) ?? $this->notFound();
-        $this->permanent(page_path('solution', (string) $solution['slug'], 'vi'));
+        $this->permanent(page_path('solution', item_slug($solution, 'vi'), 'vi'));
     }
 
     public function brands(): void
@@ -55,7 +55,7 @@ final class LocaleController extends Controller
         $this->permanent(page_path('brand', $slug, 'vi'));
     }
 
-    /** /{locale}/activities và /activities: chuyển về trang Nhịp sống HPT. */
+    /** /activities và slug cũ hpt-life: chuyển về trang Hoạt động. */
     public function life_vi(): void
     {
         $this->permanent(page_path('life', locale: 'vi'));

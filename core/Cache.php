@@ -55,7 +55,7 @@ final class Cache
             'thu-vien-video', 'videos', 'video' => 'video',
             'giai-phap', 'solutions'            => 'solution',
             'thuong-hieu', 'brands'             => 'brand',
-            'hpt-life'                          => 'life',
+            'activities'                        => 'life',
             default                             => 'misc',
         };
     }

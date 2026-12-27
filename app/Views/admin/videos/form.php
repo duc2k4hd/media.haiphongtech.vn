@@ -50,8 +50,8 @@ $view = $row !== null && $row['status'] === 'published' ? page_url('video', $row
         <?= adm_switch('is_featured', 'Video nổi bật', (bool) (int) ($old === [] ? ($row['is_featured'] ?? 0) : ($old['is_featured'] ?? 0))) ?>
         <details class="adm-advanced">
           <summary>Đường dẫn &amp; thứ tự</summary>
-          <?= adm_input('slug', 'Slug tiếng Việt', $v('slug'), ['maxlength' => 160, 'placeholder' => 'Tự sinh từ tiêu đề'], $err('slug')) ?>
-          <?= adm_input('slug_en', 'Slug EN / 中 / KO', $v('slug_en'), ['maxlength' => 160, 'placeholder' => 'Tự sinh từ tiêu đề EN'], $err('slug_en')) ?>
+          <?= adm_input('slug', 'Slug dự phòng (khi chưa có bản EN)', $v('slug'), ['maxlength' => 160, 'placeholder' => 'Tự sinh từ tiêu đề'], $err('slug')) ?>
+          <?= adm_input('slug_en', 'Slug trên web (tiếng Anh, dùng cho cả 4 ngôn ngữ)', $v('slug_en'), ['maxlength' => 160, 'placeholder' => 'Tự sinh từ tiêu đề EN'], $err('slug_en')) ?>
           <?= adm_input('sort_order', 'Thứ tự', $v('sort_order', 0), ['type' => 'number'], $err('sort_order')) ?>
         </details>
       </div>

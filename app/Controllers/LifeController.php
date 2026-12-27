@@ -10,7 +10,7 @@ use Core\Controller;
 
 defined('HPT_APP') or exit;
 
-/** Trang Nhịp sống HPT /{locale}/hpt-life */
+/** Trang Hoạt động /{locale}/activities */
 final class LifeController extends Controller
 {
     public function index(): void

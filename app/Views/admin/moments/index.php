@@ -6,7 +6,7 @@ use App\Models\Moment;
 
 defined('HPT_APP') or exit;
 ?>
-<div class="adm-head"><div><h1>Nhịp sống HPT</h1><p>Ảnh và video hoạt động ở trang /hpt-life. Ảnh trong thư mục assets là ảnh minh họa, hãy thay bằng ảnh thật.</p></div></div>
+<div class="adm-head"><div><h1>Hoạt động</h1><p>Ảnh và video hoạt động ở trang /activities. Ảnh trong thư mục assets là ảnh minh họa, hãy thay bằng ảnh thật.</p></div></div>
 <?= adm_toolbar($resource, $query, 'Thêm khoảnh khắc', $chips, $counts, $current) ?>
 <div class="adm-card adm-card-flush">
   <div class="adm-table-wrap">

@@ -202,8 +202,8 @@ return [
     'error.home' => 'Về trang chủ',
 
     // Nhịp sống HPT
-    'nav.life' => 'Nhịp sống HPT',
-    'life.meta_title' => 'Nhịp sống HPT – Ăn uống, du lịch, tiệc vui của Hải Phòng Tech Media',
+    'nav.life' => 'Hoạt động',
+    'life.meta_title' => 'Hoạt động – Ăn uống, du lịch, tiệc vui của Hải Phòng Tech Media',
     'life.meta_description' => 'Những bữa ăn, chuyến đi, tiệc sinh nhật và hậu trường công việc của đội ngũ Hải Phòng Tech: ảnh và video theo từng chủ đề.',
     'life.kicker' => 'Đằng sau những con cảm biến',
     'life.title_1' => 'Làm hết mình.',

@@ -202,8 +202,8 @@ return [
     'error.home' => '返回首页',
 
     // Nhịp sống HPT
-    'nav.life' => 'HPT 生活',
-    'life.meta_title' => 'HPT 生活 – Hai Phong Tech 的美食、旅行与聚会',
+    'nav.life' => '活动',
+    'life.meta_title' => '活动 – Hai Phong Tech 的美食、旅行与聚会',
     'life.meta_description' => 'Hai Phong Tech 团队的聚餐、旅行、生日会与工作花絮，图片与视频。',
     'life.kicker' => '传感器背后的我们',
     'life.title_1' => '认真工作。',

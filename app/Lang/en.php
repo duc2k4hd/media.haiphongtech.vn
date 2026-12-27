@@ -202,8 +202,8 @@ return [
     'error.home' => 'Back to home',
 
     // Nhịp sống HPT
-    'nav.life' => 'HPT Life',
-    'life.meta_title' => 'HPT Life – Food, trips and parties at Hai Phong Tech Media',
+    'nav.life' => 'Activities',
+    'life.meta_title' => 'Activities – Food, trips and parties at Hai Phong Tech Media',
     'life.meta_description' => 'Meals, trips, birthdays and behind the scenes with the Hai Phong Tech team, in photos and video.',
     'life.kicker' => 'Behind the sensors',
     'life.title_1' => 'Work hard.',

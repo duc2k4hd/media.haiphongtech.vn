@@ -119,11 +119,10 @@ function page_url(string $page, ?string $slug = null, ?string $locale = null): s
     return url(page_path($page, $slug, $locale));
 }
 
-/** Slug của video/giải pháp: tiếng Việt dùng slug, các ngôn ngữ khác ưu tiên slug tiếng Anh. */
+/** Slug của video/giải pháp: mọi ngôn ngữ dùng slug tiếng Anh, chưa có thì dùng slug gốc. */
 function item_slug(array $row, ?string $locale = null): string
 {
-    $locale ??= locale();
-    return $locale !== 'vi' && !empty($row['slug_en']) ? (string) $row['slug_en'] : (string) ($row['slug'] ?? '');
+    return !empty($row['slug_en']) ? (string) $row['slug_en'] : (string) ($row['slug'] ?? '');
 }
 
 /** Tên thương hiệu: có dấu cho tiếng Việt, chữ Latin không dấu cho ngôn ngữ khác. */

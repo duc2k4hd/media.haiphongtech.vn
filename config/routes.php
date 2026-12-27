@@ -30,7 +30,7 @@ return static function (Router $router): void {
         $router->get(page_path('brands', locale: $code), [BrandController::class, 'index']);
         $router->get(page_path('brand', '{slug}', $code), [BrandController::class, 'show']);
         $router->get(page_path('life', locale: $code), [LifeController::class, 'index']);
-        $router->get("/{$code}/activities", [LocaleController::class, "life_{$code}"]);
+        $router->get("/{$code}/hpt-life", [LocaleController::class, "life_{$code}"]);
     }
 
     // Slug tiếng Việt cũ: chuyển 301 sang slug tiếng Anh.

@@ -13,7 +13,7 @@ final class MomentController extends MilestoneController
 {
     protected function model(): string { return Moment::class; }
     protected function slug(): string { return 'moments'; }
-    protected function title(): string { return 'Nhịp sống HPT'; }
+    protected function title(): string { return 'Hoạt động'; }
 
     protected function chips(): array
     {

@@ -202,8 +202,8 @@ return [
     'error.home' => '홈으로',
 
     // Nhịp sống HPT
-    'nav.life' => 'HPT 라이프',
-    'life.meta_title' => 'HPT 라이프 – Hai Phong Tech의 음식, 여행, 파티',
+    'nav.life' => '활동',
+    'life.meta_title' => '활동 – Hai Phong Tech의 음식, 여행, 파티',
     'life.meta_description' => 'Hai Phong Tech 팀의 식사, 여행, 생일 파티와 업무 뒷이야기를 사진과 영상으로.',
     'life.kicker' => '센서 뒤의 사람들',
     'life.title_1' => '일할 땐 확실히.',
