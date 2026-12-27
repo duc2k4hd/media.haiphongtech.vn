@@ -21,6 +21,7 @@ $navigation = [
     ['label' => lang('nav.videos'), 'href' => page_url('videos'), 'active' => $path === page_path('videos') || str_starts_with($path, $videoBase)],
     ['label' => lang('nav.solutions'), 'href' => page_url('solutions'), 'active' => str_starts_with($path, page_path('solutions'))],
     ['label' => lang('nav.brands'), 'href' => page_url('brands'), 'active' => str_starts_with($path, page_path('brands'))],
+    ['label' => lang('nav.life'), 'href' => page_url('life'), 'active' => $path === page_path('life')],
     ['label' => lang('nav.contact'), 'href' => $contactAnchor, 'active' => false],
 ];
 // Liên kết thật sang đúng trang tương ứng của từng ngôn ngữ (Google theo dõi được, không cần JS).
@@ -71,7 +72,7 @@ $hotline = Setting::get('hotline_primary', '0866 555 212');
     <a href="#haiphongtech_media_<?= e($page) ?>_<?= e($anchor) ?>"><?= e(lang("{$page}.anchor.{$anchor}")) ?></a>
 <?php endforeach; ?>
 <?php else: ?>
-<?php foreach (array_slice($navigation, 1, 4) as $item): ?>
+<?php foreach (array_slice($navigation, 1, 5) as $item): ?>
     <a href="<?= e($item['href']) ?>"<?= $item['active'] ? ' class="haiphongtech_media_layout_chips_active" aria-current="page"' : '' ?>><?= e($item['label']) ?></a>
 <?php endforeach; ?>
 <?php endif; ?>

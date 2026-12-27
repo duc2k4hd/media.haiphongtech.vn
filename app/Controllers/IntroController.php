@@ -10,7 +10,7 @@ use Core\Controller;
 
 defined('HPT_APP') or exit;
 
-/** Trang giới thiệu /{locale}/about (vi: /vi/gioi-thieu) */
+/** Trang giới thiệu /{locale}/about */
 final class IntroController extends Controller
 {
     public function index(): void

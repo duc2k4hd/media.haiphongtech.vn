@@ -55,6 +55,27 @@ final class LocaleController extends Controller
         $this->permanent(page_path('brand', $slug, 'vi'));
     }
 
+    /** /{locale}/activities và /activities: chuyển về trang Nhịp sống HPT. */
+    public function life_vi(): void
+    {
+        $this->permanent(page_path('life', locale: 'vi'));
+    }
+
+    public function life_en(): void
+    {
+        $this->permanent(page_path('life', locale: 'en'));
+    }
+
+    public function life_zh(): void
+    {
+        $this->permanent(page_path('life', locale: 'zh'));
+    }
+
+    public function life_ko(): void
+    {
+        $this->permanent(page_path('life', locale: 'ko'));
+    }
+
     private function permanent(string $path): never
     {
         header('Cache-Control: public, max-age=3600');

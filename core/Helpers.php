@@ -408,7 +408,7 @@ function critical_css(string ...$files): string
 function page_stylesheets(string $page): array
 {
     $own = match ($page) {
-        'home', 'intro' => $page,
+        'home', 'intro', 'life' => $page,
         default         => 'pages',
     };
     return ['assets/css/layout.css', "assets/css/{$own}.css"];

@@ -12,7 +12,7 @@ use RuntimeException;
 defined('HPT_APP') or exit;
 
 /** Quản lý mốc theo năm của trang Giới thiệu. */
-final class MilestoneController extends ResourceController
+class MilestoneController extends ResourceController
 {
     public const MAX_IMAGES = 12;
     private const MAX_VIDEOS = 8;

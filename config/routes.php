@@ -9,6 +9,7 @@ use App\Controllers\BrandController;
 use App\Controllers\HomeController;
 use App\Controllers\IntroController;
 use App\Controllers\LeadController;
+use App\Controllers\LifeController;
 use App\Controllers\LocaleController;
 use App\Controllers\SeoController;
 use App\Controllers\SolutionController;
@@ -28,7 +29,17 @@ return static function (Router $router): void {
         $router->get(page_path('solution', '{slug}', $code), [SolutionController::class, 'show']);
         $router->get(page_path('brands', locale: $code), [BrandController::class, 'index']);
         $router->get(page_path('brand', '{slug}', $code), [BrandController::class, 'show']);
+        $router->get(page_path('life', locale: $code), [LifeController::class, 'index']);
+        $router->get("/{$code}/activities", [LocaleController::class, "life_{$code}"]);
     }
+
+    // Slug tiếng Việt cũ: chuyển 301 sang slug tiếng Anh.
+    $router->get('/vi/gioi-thieu', [LocaleController::class, 'intro']);
+    $router->get('/vi/thu-vien-video', [LocaleController::class, 'videos']);
+    $router->get('/vi/giai-phap', [LocaleController::class, 'solutions']);
+    $router->get('/vi/giai-phap/{slug}', [LocaleController::class, 'solution']);
+    $router->get('/vi/thuong-hieu', [LocaleController::class, 'brands']);
+    $router->get('/vi/thuong-hieu/{slug}', [LocaleController::class, 'brand']);
 
     // ===== SEO =====
     $router->get('/sitemap.xml', [SeoController::class, 'sitemap']);
@@ -43,6 +54,12 @@ return static function (Router $router): void {
     $router->get('/giai-phap/{slug}', [LocaleController::class, 'solution']);
     $router->get('/thuong-hieu', [LocaleController::class, 'brands']);
     $router->get('/thuong-hieu/{slug}', [LocaleController::class, 'brand']);
+    $router->get('/about', [LocaleController::class, 'intro']);
+    $router->get('/videos', [LocaleController::class, 'videos']);
+    $router->get('/solutions', [LocaleController::class, 'solutions']);
+    $router->get('/brands', [LocaleController::class, 'brands']);
+    $router->get('/hpt-life', [LocaleController::class, 'life_vi']);
+    $router->get('/activities', [LocaleController::class, 'life_vi']);
 
     // ===== API AJAX công khai =====
     $router->get('/api/csrf', [LeadController::class, 'token']);
@@ -81,6 +98,7 @@ return static function (Router $router): void {
         'testimonials' => Admin\TestimonialController::class,
         'products'     => Admin\ProductController::class,
         'milestones'   => Admin\MilestoneController::class,
+        'moments'      => Admin\MomentController::class,
     ] as $resource => $controller) {
         $router->get("/admin/{$resource}", [$controller, 'index'], $auth);
         $router->get("/admin/{$resource}/create", [$controller, 'create'], $auth);

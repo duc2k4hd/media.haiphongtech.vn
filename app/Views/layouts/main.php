@@ -21,7 +21,7 @@ $bodyClass = match ($page) {
     default => 'haiphongtech_media_layout_body',
 };
 $script = match ($page) {
-    'home', 'intro'          => "assets/js/{$page}.js",
+    'home', 'intro', 'life'  => "assets/js/{$page}.js",
     'videos', 'video_detail', 'brands', 'brand_detail' => 'assets/js/pages.js',
     default                  => null,
 };

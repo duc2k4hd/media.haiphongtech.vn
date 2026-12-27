@@ -1,0 +1,218 @@
+/* =====================================================================
+   Nhịp sống HPT — tiền tố haiphongtech_media_life_
+   Chỉ animate transform / opacity / clip-path để cuộn mượt.
+   ===================================================================== */
+/*@critical*/
+.haiphongtech_media_life_page { --navy: #0a1430; --hot: #ff5a1f; --sun: #ffc53d; --mint: #12b981; --ink: #111a2e; --paper: #fffaf3; background: var(--paper); color: var(--ink); overflow-x: clip; }
+.haiphongtech_media_life_container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.haiphongtech_media_life_hero { position: relative; background: var(--navy); color: #fff; padding: 56px 0 120px; overflow: hidden; }
+.haiphongtech_media_life_hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(520px 380px at 8% 0%, rgba(255, 90, 31, 0.34), transparent 70%), radial-gradient(600px 420px at 100% 100%, rgba(29, 100, 242, 0.45), transparent 70%); pointer-events: none; }
+.haiphongtech_media_life_hero_grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.haiphongtech_media_life_kicker { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--sun); color: var(--navy); font-size: 13px; font-weight: 600; transform: rotate(-2deg); }
+.haiphongtech_media_life_h1 { margin: 16px 0 10px; font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif; font-size: clamp(40px, 6.4vw, 82px); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; }
+.haiphongtech_media_life_h1 span { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.haiphongtech_media_life_h1 i { display: block; font-style: normal; }
+.haiphongtech_media_life_h1 span:last-child i { color: var(--sun); }
+.haiphongtech_media_life_rotator { display: grid; margin-bottom: 14px; font-size: clamp(22px, 3vw, 34px); color: var(--hot); overflow: hidden; }
+.haiphongtech_media_life_rotator b { grid-area: 1 / 1; font-weight: 600; opacity: 0; transform: translateY(100%); transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s; }
+.haiphongtech_media_life_rotator b.haiphongtech_media_life_on { opacity: 1; transform: none; }
+.haiphongtech_media_life_rotator b.haiphongtech_media_life_off { opacity: 0; transform: translateY(-100%); }
+.haiphongtech_media_life_lead { max-width: 500px; margin-bottom: 24px; font-size: 16px; color: rgba(255, 255, 255, 0.92); }
+.haiphongtech_media_life_buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.haiphongtech_media_life_btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.45); color: #fff; font-size: 14.5px; font-weight: 600; transition: transform 0.2s, background 0.2s, color 0.2s; }
+.haiphongtech_media_life_btn:hover { transform: translateY(-3px) rotate(-1.5deg); background: #fff; color: var(--navy); }
+.haiphongtech_media_life_btn_hot { background: #d9480f; border-color: #d9480f; }
+.haiphongtech_media_life_collage { position: relative; height: 500px; }
+.haiphongtech_media_life_float { position: absolute; will-change: transform; }
+.haiphongtech_media_life_frame { width: 100%; height: 100%; border: 6px solid #fff; border-radius: 14px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35); transform: rotate(var(--r, 0deg)); background: #fff; }
+.haiphongtech_media_life_float_1 { left: 17%; top: 16%; width: 58%; height: 62%; z-index: 3; --r: -3deg; }
+.haiphongtech_media_life_float_2 { left: 0; top: 0; width: 36%; height: 32%; z-index: 2; --r: -9deg; }
+.haiphongtech_media_life_float_3 { right: 0; top: 2%; width: 34%; height: 38%; z-index: 4; --r: 8deg; }
+.haiphongtech_media_life_float_4 { right: 4%; bottom: 0; width: 40%; height: 34%; z-index: 4; --r: -6deg; }
+.haiphongtech_media_life_float_5 { left: 2%; bottom: 4%; width: 34%; height: 34%; z-index: 2; --r: 7deg; }
+.haiphongtech_media_life_ribbons { position: relative; z-index: 2; height: 92px; margin-top: -54px; pointer-events: none; }
+.haiphongtech_media_life_ribbon { position: absolute; left: -5%; width: 110%; overflow: hidden; padding: 10px 0; }
+.haiphongtech_media_life_ribbon_a { top: 14px; background: var(--hot); color: #fff; transform: rotate(-2.2deg); }
+.haiphongtech_media_life_ribbon_b { top: 22px; background: var(--sun); color: var(--navy); transform: rotate(1.8deg); opacity: 0.95; z-index: -1; }
+.haiphongtech_media_life_track { display: flex; width: max-content; align-items: center; }
+.haiphongtech_media_life_ribbon .haiphongtech_media_life_track { gap: 22px; padding-right: 22px; font-size: 19px; font-weight: 600; text-transform: uppercase; white-space: nowrap; animation: haiphongtech_media_life_left 34s linear infinite; }
+.haiphongtech_media_life_ribbon_b .haiphongtech_media_life_track { animation-direction: reverse; }
+.haiphongtech_media_life_ribbon em { font-style: normal; }
+@keyframes haiphongtech_media_life_left { to { transform: translate3d(-50%, 0, 0); } }
+.hpt_js .haiphongtech_media_life_h1 i { animation: haiphongtech_media_life_rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hpt_js .haiphongtech_media_life_h1 span:last-child i { animation-delay: 0.18s; }
+.hpt_js .haiphongtech_media_life_frame { animation: haiphongtech_media_life_drop 0.9s cubic-bezier(0.22, 1.3, 0.36, 1) both; }
+.hpt_js .haiphongtech_media_life_float_2 .haiphongtech_media_life_frame { animation-delay: 0.15s; }
+.hpt_js .haiphongtech_media_life_float_3 .haiphongtech_media_life_frame { animation-delay: 0.3s; }
+.hpt_js .haiphongtech_media_life_float_4 .haiphongtech_media_life_frame { animation-delay: 0.45s; }
+.hpt_js .haiphongtech_media_life_float_5 .haiphongtech_media_life_frame { animation-delay: 0.6s; }
+@keyframes haiphongtech_media_life_rise { from { transform: translateY(105%) rotate(4deg); } }
+@keyframes haiphongtech_media_life_drop { from { opacity: 0; transform: translate3d(0, -50px, 0) rotate(calc(var(--r, 0deg) * -2)) scale(0.8); } }
+@media (max-width: 940px) {
+  .haiphongtech_media_life_hero { padding: 34px 0 96px; }
+  .haiphongtech_media_life_hero_grid { grid-template-columns: minmax(0, 1fr); }
+  .haiphongtech_media_life_collage { height: 360px; max-width: 560px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 520px) {
+  .haiphongtech_media_life_collage { height: 290px; }
+  .haiphongtech_media_life_btn { padding: 10px 16px; font-size: 13.5px; }
+  .haiphongtech_media_life_frame { border-width: 4px; }
+}
+/*@endcritical*/
+
+/* ==================== Thanh chuyên mục ==================== */
+.haiphongtech_media_life_nav { position: sticky; top: 68px; z-index: 40; display: flex; justify-content: center; gap: 8px; padding: 10px 14px; margin-top: 18px; background: rgba(255, 250, 243, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(17, 26, 46, 0.1); overflow-x: auto; scrollbar-width: none; }
+.haiphongtech_media_life_nav::-webkit-scrollbar { display: none; }
+.haiphongtech_media_life_nav a { flex-shrink: 0; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; transition: background 0.2s, color 0.2s, transform 0.2s; }
+.haiphongtech_media_life_nav a:hover { transform: translateY(-2px); background: rgba(255, 90, 31, 0.12); }
+.haiphongtech_media_life_nav a.haiphongtech_media_life_on { background: var(--navy); color: #fff; }
+.haiphongtech_media_life_empty { padding: 60px 20px; text-align: center; }
+[id^="haiphongtech_media_life_"] { scroll-margin-top: 128px; }
+
+/* ==================== Chương ==================== */
+.haiphongtech_media_life_chapter { position: relative; padding: 74px 0 40px; }
+.haiphongtech_media_life_tone_food { --tone: #d9480f; }
+.haiphongtech_media_life_tone_trip { --tone: #0369a1; background: #eef7ff; }
+.haiphongtech_media_life_tone_party { --tone: #be185d; background: #fff1f6; }
+.haiphongtech_media_life_tone_team { --tone: #b45309; background: #fff7e6; }
+.haiphongtech_media_life_tone_work { --tone: #047857; background: #ecfdf5; }
+.haiphongtech_media_life_head { display: flex; align-items: center; gap: 22px; margin-bottom: 38px; }
+.haiphongtech_media_life_num { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(64px, 10vw, 128px); font-weight: 600; line-height: 1; color: transparent; -webkit-text-stroke: 2px var(--tone); }
+.haiphongtech_media_life_tag { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--tone); color: #fff; font-size: 12.5px; font-weight: 600; text-transform: uppercase; }
+.haiphongtech_media_life_h2 { margin-top: 8px; font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif; font-size: clamp(26px, 4vw, 46px); font-weight: 600; line-height: 1.2; }
+.haiphongtech_media_life_story { display: grid; gap: 34px; align-items: center; margin-bottom: 56px; }
+.haiphongtech_media_life_date { font-size: 13px; font-weight: 600; color: var(--tone); }
+.haiphongtech_media_life_h3 { margin: 4px 0 10px; font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; line-height: 1.35; }
+.haiphongtech_media_life_copy p { font-size: 15.5px; color: #334155; }
+.haiphongtech_media_life_links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.haiphongtech_media_life_link { padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 0.2s, background 0.2s; }
+.haiphongtech_media_life_link:hover { transform: translateY(-2px) rotate(-1.5deg); background: var(--tone); }
+
+.haiphongtech_media_life_media { display: grid; gap: 14px; min-width: 0; }
+.haiphongtech_media_life_shot { display: block; position: relative; width: 100%; min-height: 0; border-radius: 18px; overflow: hidden; cursor: zoom-in; background: #e5e7eb; }
+.haiphongtech_media_life_shot img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.haiphongtech_media_life_shot:hover img { transform: scale(1.08) rotate(1deg); }
+.haiphongtech_media_life_demo { position: absolute; z-index: 2; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 6px; background: rgba(10, 20, 48, 0.7); color: #fff; font-size: 11px; }
+
+/* Kiểu 1: một ảnh lớn, các ảnh nhỏ xếp cạnh */
+.haiphongtech_media_life_story_split { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); }
+.haiphongtech_media_life_story_split.haiphongtech_media_life_flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
+.haiphongtech_media_life_story_split.haiphongtech_media_life_flip .haiphongtech_media_life_copy { order: 2; }
+.haiphongtech_media_life_story_split .haiphongtech_media_life_media { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-auto-rows: 148px; }
+.haiphongtech_media_life_story_split .haiphongtech_media_life_m1 { grid-row: span 3; border-radius: 180px 180px 18px 18px; }
+.haiphongtech_media_life_story_split .haiphongtech_media_life_media_1 { grid-template-columns: minmax(0, 1fr); }
+.haiphongtech_media_life_story_split .haiphongtech_media_life_media_2 .haiphongtech_media_life_m2 { grid-row: span 3; }
+.haiphongtech_media_life_story_split .haiphongtech_media_life_media_3 { grid-auto-rows: 215px; }
+.haiphongtech_media_life_story_split .haiphongtech_media_life_media_3 .haiphongtech_media_life_m1 { grid-row: span 2; }
+
+/* Kiểu 2: ảnh ngang tràn khung, chữ nổi đè lên */
+.haiphongtech_media_life_story_bleed { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.haiphongtech_media_life_story_bleed .haiphongtech_media_life_media { order: -1; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 180px; }
+.haiphongtech_media_life_story_bleed .haiphongtech_media_life_m1 { grid-column: 1 / -1; grid-row: span 2; }
+.haiphongtech_media_life_story_bleed .haiphongtech_media_life_media_2 .haiphongtech_media_life_m2 { grid-column: 1 / -1; }
+.haiphongtech_media_life_story_bleed .haiphongtech_media_life_media_3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.haiphongtech_media_life_story_bleed .haiphongtech_media_life_copy { position: relative; z-index: 3; max-width: 520px; margin: -120px 0 0 28px; padding: 22px 26px; background: #fff; border-radius: 20px; box-shadow: 0 20px 44px rgba(10, 20, 48, 0.16); }
+.haiphongtech_media_life_story_bleed.haiphongtech_media_life_flip .haiphongtech_media_life_copy { margin-left: auto; margin-right: 28px; }
+.haiphongtech_media_life_story_bleed .haiphongtech_media_life_media_1 ~ .haiphongtech_media_life_copy { margin-top: 0; }
+
+/* Kiểu 3: ảnh polaroid rải lệch */
+.haiphongtech_media_life_story_scatter { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); }
+.haiphongtech_media_life_story_scatter .haiphongtech_media_life_copy { order: 2; }
+.haiphongtech_media_life_story_scatter .haiphongtech_media_life_media { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 10px; }
+.haiphongtech_media_life_story_scatter .haiphongtech_media_life_shot { aspect-ratio: 4 / 3; border: 10px solid #fff; border-bottom-width: 30px; border-radius: 6px; background: #fff; box-shadow: 0 16px 34px rgba(10, 20, 48, 0.2); --r: -4deg; }
+.haiphongtech_media_life_story_scatter .haiphongtech_media_life_m2 { --r: 3.5deg; margin-top: 34px; }
+.haiphongtech_media_life_story_scatter .haiphongtech_media_life_m3 { --r: 2.5deg; margin-top: -14px; }
+.haiphongtech_media_life_story_scatter .haiphongtech_media_life_m4 { --r: -3deg; margin-top: 16px; }
+.haiphongtech_media_life_story_scatter .haiphongtech_media_life_shot:hover { z-index: 3; }
+
+/* ==================== Video ==================== */
+.haiphongtech_media_life_videos { padding: 66px 0; background: var(--navy); color: #fff; }
+.haiphongtech_media_life_bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+.haiphongtech_media_life_arrows { display: flex; gap: 8px; }
+.haiphongtech_media_life_arrows button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.4); color: #fff; font-size: 17px; }
+.haiphongtech_media_life_arrows button:hover { background: var(--hot); border-color: var(--hot); }
+.haiphongtech_media_life_reel { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px max(20px, calc((100% - 1140px) / 2)) 16px; scroll-padding-inline: max(20px, calc((100% - 1140px) / 2)); }
+.haiphongtech_media_life_reel::-webkit-scrollbar { display: none; }
+.haiphongtech_media_life_clip { flex: 0 0 240px; height: 390px; border-radius: 22px; cursor: pointer; scroll-snap-align: start; background: #1b2747; }
+.haiphongtech_media_life_clip:nth-child(even) { margin-top: 26px; }
+.haiphongtech_media_life_clip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(5, 10, 26, 0.9)); }
+.haiphongtech_media_life_play { position: absolute; z-index: 2; top: 42%; left: 50%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; background: var(--hot); display: flex; align-items: center; justify-content: center; transition: transform 0.25s; }
+.haiphongtech_media_life_clip:hover .haiphongtech_media_life_play { transform: translate(-50%, -50%) scale(1.18) rotate(8deg); }
+.haiphongtech_media_life_clip_title { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; font-size: 14px; font-weight: 600; line-height: 1.45; }
+
+/* ==================== Tường ảnh ==================== */
+.haiphongtech_media_life_wall { padding: 66px 0; overflow: hidden; }
+.haiphongtech_media_life_strip { overflow: hidden; margin-bottom: 14px; }
+.haiphongtech_media_life_strip .haiphongtech_media_life_track { gap: 14px; padding-right: 14px; animation: haiphongtech_media_life_left 70s linear infinite; }
+.haiphongtech_media_life_strip_1 .haiphongtech_media_life_track { animation-direction: reverse; animation-duration: 84s; }
+.haiphongtech_media_life_strip:hover .haiphongtech_media_life_track { animation-play-state: paused; }
+.haiphongtech_media_life_tile { width: 260px; height: 180px; flex-shrink: 0; border-radius: 14px; cursor: zoom-in; }
+.haiphongtech_media_life_strip_1 .haiphongtech_media_life_tile { width: 210px; }
+.haiphongtech_media_life_tile img { transition: transform 0.5s; }
+.haiphongtech_media_life_tile:hover img { transform: scale(1.1); }
+
+/* ==================== Lời mời ==================== */
+.haiphongtech_media_life_join { padding: 80px 0 90px; background: linear-gradient(150deg, #d9480f 0%, #b91c5c 55%, #3b1d8f 100%); color: #fff; text-align: center; }
+.haiphongtech_media_life_join_h2 { margin-bottom: 12px; font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif; font-size: clamp(28px, 4.6vw, 54px); font-weight: 600; line-height: 1.22; }
+.haiphongtech_media_life_join p { max-width: 560px; margin: 0 auto 26px; font-size: 16px; }
+.haiphongtech_media_life_join .haiphongtech_media_life_buttons { justify-content: center; }
+.haiphongtech_media_life_join .haiphongtech_media_life_btn_hot { background: #fff; border-color: #fff; color: #9a3412; }
+.haiphongtech_media_life_btn_fun { background: var(--sun); border-color: var(--sun); color: #0a1430; }
+.haiphongtech_media_life_piece { position: fixed; z-index: 3000; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; }
+
+/* ==================== Xem ảnh lớn ==================== */
+.haiphongtech_media_life_lightbox { width: 100%; height: 100%; max-width: 100%; max-height: 100%; border: 0; background: rgba(5, 10, 26, 0.95); color: #fff; padding: 16px; }
+.haiphongtech_media_life_lightbox[open] { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; animation: haiphongtech_media_life_fade 0.25s; }
+.haiphongtech_media_life_lightbox figure { min-width: 0; text-align: center; }
+.haiphongtech_media_life_lightbox img { max-width: 100%; max-height: 80vh; width: auto; height: auto; border-radius: 10px; }
+.haiphongtech_media_life_lightbox figcaption { margin-top: 10px; font-size: 14px; }
+.haiphongtech_media_life_lightbox button { width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 22px; }
+.haiphongtech_media_life_lightbox button[data-close] { position: absolute; top: 14px; right: 14px; font-size: 16px; }
+@keyframes haiphongtech_media_life_fade { from { opacity: 0; } }
+
+/* ==================== Hiệu ứng khi cuộn (chỉ khi có JS) ==================== */
+.hpt_js .haiphongtech_media_life_page [data-motion] { opacity: 0; transition: opacity 0.8s ease var(--d, 0ms), transform 0.9s cubic-bezier(0.22, 1.2, 0.36, 1) var(--d, 0ms), clip-path 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms); }
+.hpt_js [data-motion="up"] { transform: translate3d(0, 60px, 0); }
+.hpt_js [data-motion="left"] { transform: translate3d(-50px, 0, 0) rotate(-2deg); }
+.hpt_js [data-motion="right"] { transform: translate3d(50px, 0, 0) rotate(2deg); }
+.hpt_js [data-motion="zoom"] { transform: scale(0.6) rotate(-6deg); }
+.hpt_js [data-motion="spin"] { transform: translate3d(0, 70px, 0) rotate(16deg) scale(0.75); }
+.hpt_js [data-motion="clip"] { clip-path: inset(100% 0 0 0); transform: translate3d(0, 30px, 0); }
+.hpt_js .haiphongtech_media_life_page [data-motion].haiphongtech_media_life_in { opacity: 1; transform: rotate(var(--r, 0deg)); clip-path: inset(0 0 0 0); }
+.hpt_js .haiphongtech_media_life_page .haiphongtech_media_life_story_scatter .haiphongtech_media_life_shot.haiphongtech_media_life_in:hover { transform: rotate(0deg) scale(1.05); transition-delay: 0ms; }
+
+@media (max-width: 900px) {
+  .haiphongtech_media_life_story_split,
+  .haiphongtech_media_life_story_split.haiphongtech_media_life_flip,
+  .haiphongtech_media_life_story_scatter { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .haiphongtech_media_life_story .haiphongtech_media_life_copy { order: -1; }
+  .haiphongtech_media_life_story_bleed .haiphongtech_media_life_copy { order: 0; }
+  .haiphongtech_media_life_nav { justify-content: flex-start; }
+}
+@media (max-width: 720px) {
+  .haiphongtech_media_life_nav { top: 60px; margin-top: 8px; }
+  .haiphongtech_media_life_chapter { padding: 46px 0 14px; }
+  .haiphongtech_media_life_head { gap: 14px; margin-bottom: 24px; }
+  .haiphongtech_media_life_story { margin-bottom: 36px; }
+  .haiphongtech_media_life_story_split .haiphongtech_media_life_media { grid-auto-rows: 104px; }
+  .haiphongtech_media_life_story_split .haiphongtech_media_life_m1 { border-radius: 110px 110px 14px 14px; }
+  .haiphongtech_media_life_story_split .haiphongtech_media_life_media_3 { grid-auto-rows: 150px; }
+  .haiphongtech_media_life_story_bleed .haiphongtech_media_life_media { grid-auto-rows: 110px; gap: 8px; }
+  .haiphongtech_media_life_story_bleed .haiphongtech_media_life_copy,
+  .haiphongtech_media_life_story_bleed.haiphongtech_media_life_flip .haiphongtech_media_life_copy { margin: -54px 10px 0; padding: 16px 18px; }
+  .haiphongtech_media_life_story_scatter .haiphongtech_media_life_media { padding: 0 4px; }
+  .haiphongtech_media_life_story_scatter .haiphongtech_media_life_shot { border-width: 6px; border-bottom-width: 18px; }
+  .haiphongtech_media_life_videos, .haiphongtech_media_life_wall { padding: 44px 0; }
+  .haiphongtech_media_life_clip { flex-basis: 68vw; height: 360px; }
+  .haiphongtech_media_life_tile { width: 180px; height: 128px; }
+  .haiphongtech_media_life_strip_1 .haiphongtech_media_life_tile { width: 150px; }
+  .haiphongtech_media_life_arrows { display: none; }
+  .haiphongtech_media_life_join { padding: 52px 0 60px; }
+  .haiphongtech_media_life_lightbox[open] { grid-template-columns: 1fr 1fr; }
+  .haiphongtech_media_life_lightbox figure { grid-column: 1 / -1; order: -1; }
+  .haiphongtech_media_life_lightbox button[data-step] { justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .haiphongtech_media_life_page *, .haiphongtech_media_life_page *::before { animation: none !important; transition: none !important; }
+  .hpt_js .haiphongtech_media_life_page [data-motion] { opacity: 1; transform: none; clip-path: none; }
+}

@@ -56,6 +56,7 @@ $emails = array_filter([Setting::get('email_primary'), Setting::get('email_sales
         <a href="<?= e(page_url('videos')) ?>"><?= e(lang('nav.videos')) ?></a>
         <a href="<?= e(page_url('solutions')) ?>"><?= e(lang('nav.solutions')) ?></a>
         <a href="<?= e(page_url('brands')) ?>"><?= e(lang('nav.brands')) ?></a>
+        <a href="<?= e(page_url('life')) ?>"><?= e(lang('nav.life')) ?></a>
         <a href="<?= e(Setting::get('website', 'https://haiphongtech.vn')) ?>" target="_blank" rel="noopener"><?= e(lang('footer.main_site')) ?></a>
       </nav>
       <nav class="haiphongtech_media_layout_footer_langs" aria-label="<?= e(lang('lang.label')) ?>">

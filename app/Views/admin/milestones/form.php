@@ -9,7 +9,7 @@ defined('HPT_APP') or exit;
 
 $v = static fn (string $key, mixed $default = ''): mixed => $old[$key] ?? $row[$key] ?? $default;
 $err = static fn (string $key): ?string => $errors[$key] ?? null;
-$action = $row === null ? '/admin/milestones' : '/admin/milestones/' . (int) $row['id'];
+$action = $row === null ? "/admin/{$resource}" : "/admin/{$resource}/" . (int) $row['id'];
 $images = json_array($row['images_json'] ?? '');
 ?>
 <div class="adm-head"><h1><?= e($title) ?></h1></div>
@@ -54,6 +54,9 @@ $images = json_array($row['images_json'] ?? '');
     </div>
     <aside>
       <div class="adm-card">
+<?php if (isset($categories)): ?>
+        <?= adm_select('category', 'Chuyên mục *', $categories, $v('category', 'food'), $err('category')) ?>
+<?php endif; ?>
         <?= adm_input('year', 'Năm *', $v('year', date('Y')), ['type' => 'number', 'min' => 1990, 'max' => 2100, 'required' => true], $err('year')) ?>
         <?= adm_select('month', 'Tháng', ['' => '— không ghi —'] + array_combine(range(1, 12), array_map(static fn (int $m): string => "Tháng {$m}", range(1, 12))), $v('month')) ?>
         <?= adm_select('status', 'Trạng thái', ['published' => 'Hiển thị', 'draft' => 'Bản nháp'], $v('status', 'published')) ?>
@@ -61,5 +64,5 @@ $images = json_array($row['images_json'] ?? '');
       </div>
     </aside>
   </div>
-  <?= adm_save_bar('Lưu mốc', '/admin/milestones') ?>
+  <?= adm_save_bar('Lưu', "/admin/{$resource}") ?>
 </form>

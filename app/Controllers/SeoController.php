@@ -37,7 +37,7 @@ final class SeoController extends Controller
     private function build(): string
     {
         $entries = [];
-        foreach (['home', 'intro', 'videos', 'solutions', 'brands'] as $page) {
+        foreach (['home', 'intro', 'videos', 'solutions', 'brands', 'life'] as $page) {
             $entries[] = [alternates($page), null];
         }
         foreach (Video::published([], 5000) as $video) {

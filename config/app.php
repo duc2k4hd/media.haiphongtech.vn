@@ -17,19 +17,19 @@ return [
     'locales'        => [
         'vi' => [
             'html' => 'vi', 'hreflang' => 'vi', 'og' => 'vi_VN', 'label' => 'Tiếng Việt', 'short' => 'VI',
-            'paths' => ['intro' => 'gioi-thieu', 'videos' => 'thu-vien-video', 'video' => 'video', 'solutions' => 'giai-phap', 'brands' => 'thuong-hieu'],
+            'paths' => ['intro' => 'about', 'videos' => 'videos', 'video' => 'video', 'solutions' => 'solutions', 'brands' => 'brands', 'life' => 'hpt-life'],
         ],
         'en' => [
             'html' => 'en', 'hreflang' => 'en', 'og' => 'en_US', 'label' => 'English', 'short' => 'EN',
-            'paths' => ['intro' => 'about', 'videos' => 'videos', 'video' => 'video', 'solutions' => 'solutions', 'brands' => 'brands'],
+            'paths' => ['intro' => 'about', 'videos' => 'videos', 'video' => 'video', 'solutions' => 'solutions', 'brands' => 'brands', 'life' => 'hpt-life'],
         ],
         'zh' => [
             'html' => 'zh-Hans', 'hreflang' => 'zh-Hans', 'og' => 'zh_CN', 'label' => '简体中文', 'short' => '中文',
-            'paths' => ['intro' => 'about', 'videos' => 'videos', 'video' => 'video', 'solutions' => 'solutions', 'brands' => 'brands'],
+            'paths' => ['intro' => 'about', 'videos' => 'videos', 'video' => 'video', 'solutions' => 'solutions', 'brands' => 'brands', 'life' => 'hpt-life'],
         ],
         'ko' => [
             'html' => 'ko', 'hreflang' => 'ko', 'og' => 'ko_KR', 'label' => '한국어', 'short' => 'KO',
-            'paths' => ['intro' => 'about', 'videos' => 'videos', 'video' => 'video', 'solutions' => 'solutions', 'brands' => 'brands'],
+            'paths' => ['intro' => 'about', 'videos' => 'videos', 'video' => 'video', 'solutions' => 'solutions', 'brands' => 'brands', 'life' => 'hpt-life'],
         ],
     ],
     'cache_enabled'  => env_bool('CACHE_ENABLED', true),
