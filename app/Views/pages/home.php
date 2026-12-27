@@ -10,7 +10,7 @@ defined('HPT_APP') or exit;
 ?>
   <div class="haiphongtech_media_home_progress" id="haiphongtech_media_home_progress"></div>
 <?php
-$allowed = ['hero', 'partners', 'services', 'results', 'lab', 'shorts', 'testimonials', 'faq', 'cta'];
+$allowed = ['hero', 'partners', 'products', 'services', 'results', 'lab', 'shorts', 'videos', 'brandwall', 'testimonials', 'about', 'faq', 'cta'];
 $stylesPrinted = false;
 foreach ($sections as $section) {
     if (!in_array($section['key'], $allowed, true)) {
@@ -27,6 +27,10 @@ foreach ($sections as $section) {
         'solutions'    => $solutions,
         'shorts'       => $shorts,
         'testimonials' => $testimonials,
+        'productGroups' => $productGroups,
+        'longVideos'    => $longVideos,
+        'moreShorts'    => $moreShorts,
+        'allBrands'     => $allBrands,
     ]);
     if (!$stylesPrinted) {
         echo stylesheet_tags('home');

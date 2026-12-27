@@ -120,6 +120,21 @@
     });
   });
 
+  /* Danh mục thiết bị: bấm ô nhóm để đổi lưới sản phẩm */
+  const groupButtons = document.querySelectorAll('.' + P + 'cat');
+  groupButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      groupButtons.forEach((other) => {
+        other.classList.toggle(P + 'cat_active', other === button);
+        other.setAttribute('aria-pressed', String(other === button));
+      });
+      document.querySelectorAll('[data-group-panel]').forEach((panel) => {
+        panel.classList.toggle(P + 'hidden', panel.dataset.groupPanel !== button.dataset.group);
+        panel.scrollLeft = 0;
+      });
+    });
+  });
+
   /* 5. Carousel Shorts: nút điều hướng + kéo chuột (mobile vuốt tự nhiên) */
   const track = byId('shorts_track');
   if (track) {

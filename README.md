@@ -65,6 +65,11 @@ chown -R www-data:www-data storage uploads && chmod -R 775 storage uploads
 
 Sau khi cài, hãy thử `https://ten-mien/.env` và `https://ten-mien/database/seed.sql` — phải trả về **403**.
 
+## Nâng cấp database đã cài
+
+Cài mới chỉ cần `schema.sql` + `seed.sql`. Database cài trước đó: import `database/migrations/004_home_content.sql`
+(khối danh mục thiết bị, thư viện video, tường hãng, giới thiệu, thêm FAQ) rồi bấm **Xóa Cache** trong admin.
+
 ## Email báo giá
 
 Mỗi yêu cầu từ form báo giá, Trợ lý HPT hoặc nút trên video được lưu vào **Lead** và gửi email.
