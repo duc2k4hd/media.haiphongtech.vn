@@ -100,6 +100,8 @@
       payload.source_page = location.pathname;
       const data = await post('api/leads', payload);
       if (data.ok) {
+        // Sự kiện cho Google Tag Manager (không kèm thông tin cá nhân của khách).
+        window.dataLayer?.push({ event: 'generate_lead', lead_channel: payload.source_channel || 'form' });
         form.reset();
         closeModal();
         chatBox?.classList.remove(P + 'open');

@@ -9,11 +9,11 @@ use Core\Csrf;
 
 defined('HPT_APP') or exit;
 
-$groups = ['general' => 'Thông tin chung', 'contact' => 'Liên hệ', 'seo' => 'SEO', 'social' => 'Mạng xã hội'];
+$groups = ['general' => 'Thông tin chung', 'contact' => 'Liên hệ', 'seo' => 'SEO', 'social' => 'Mạng xã hội', 'tracking' => 'Đo lường (Google Tag Manager)'];
 $isAdmin = Auth::isAdmin();
 ?>
 <div class="adm-head"><h1>Cài đặt hệ thống</h1>
-  <nav class="adm-chips" aria-label="Đi tới"><?php if ($isAdmin): ?><a class="adm-chip" href="#set-mail">Email báo giá</a><?php endif; ?><a class="adm-chip" href="#set-general">Chung</a><a class="adm-chip" href="#set-contact">Liên hệ</a><a class="adm-chip" href="#set-seo">SEO</a><a class="adm-chip" href="#set-social">Mạng xã hội</a><a class="adm-chip" href="#account">Mật khẩu</a></nav>
+  <nav class="adm-chips" aria-label="Đi tới"><?php if ($isAdmin): ?><a class="adm-chip" href="#set-mail">Email báo giá</a><?php endif; ?><a class="adm-chip" href="#set-general">Chung</a><a class="adm-chip" href="#set-contact">Liên hệ</a><a class="adm-chip" href="#set-seo">SEO</a><a class="adm-chip" href="#set-social">Mạng xã hội</a><a class="adm-chip" href="#set-tracking">GTM</a><a class="adm-chip" href="#account">Mật khẩu</a></nav>
 </div>
 
 <div class="adm-grid adm-grid-main">
@@ -78,6 +78,8 @@ $isAdmin = Auth::isAdmin();
           </label>
 <?php endforeach; ?>
         </div>
+<?php elseif ($type === 'gtm'): ?>
+        <?= adm_input($name, $label, $values[$name] ?? '', ['maxlength' => 1000, 'placeholder' => 'GTM-XXXXXXX', 'autocomplete' => 'off', 'spellcheck' => 'false'], null, 'Dán mã rồi bấm Lưu là chạy ngay trên mọi trang. Để trống để tắt.') ?>
 <?php else: ?>
         <?= $type === 'textarea' ? adm_textarea($name, $label, $values[$name] ?? '', ['rows' => 2]) : adm_input($name, $label, $values[$name] ?? '', ['type' => $type, 'maxlength' => 1000]) ?>
 <?php endif; ?>

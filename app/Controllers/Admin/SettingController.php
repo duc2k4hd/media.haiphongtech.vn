@@ -39,6 +39,9 @@ final class SettingController extends AdminController
             'seo_intro_title' => ['Tiêu đề Giới thiệu', 'text', true], 'seo_intro_description' => ['Mô tả Giới thiệu', 'textarea', true],
             'og_image' => ['Ảnh chia sẻ mạng xã hội (đường dẫn)', 'text'],
         ],
+        'tracking' => [
+            'gtm_id' => ['Mã Google Tag Manager (GTM-XXXXXXX)', 'gtm'],
+        ],
         'social' => [
             'zalo_url' => ['Link Zalo', 'url'], 'facebook_url' => ['Facebook', 'url'],
             'youtube_url' => ['YouTube', 'url'], 'tiktok_url' => ['TikTok', 'url'],
@@ -78,11 +81,21 @@ final class SettingController extends AdminController
                         continue;
                     }
                     $value = mb_substr(Request::input($key), 0, 1000);
+                    // Nhận mã GTM hoặc cả đoạn mã dán vào; chỉ lưu đúng mã để không chèn được script lạ.
+                    if ($type === 'gtm' && $value !== '') {
+                        $value = Request::raw($key);
+                        if (preg_match('/GTM-[A-Z0-9]{4,12}(?![A-Z0-9])/i', $value, $match) !== 1) {
+                            $this->respond("{$label}: mã không hợp lệ, ví dụ GTM-AB12CD3.", '/admin/settings', false);
+                            return;
+                        }
+                        $value = strtoupper($match[0]);
+                    }
                     if ($value !== '' && $type === 'url' && !preg_match('#^https?://#i', $value)) {
                         $this->respond("{$label}: liên kết phải bắt đầu bằng http:// hoặc https://", '/admin/settings', false);
                         return;
                     }
-                    Setting::put($key, $value, $group);
+                    // Cột setting_group là ENUM, không có 'tracking': lưu chung nhóm general.
+                    Setting::put($key, $value, $group === 'tracking' ? 'general' : $group);
                 }
             }
         }
